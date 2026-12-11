@@ -134,8 +134,9 @@ struct MetricCard: View {
                     Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
-            Sparkline(samples: history, tint: kind.tint, maxValue: kind == .gpu ? nil : 100)
+            Sparkline(samples: history, tint: kind.tint, maxValue: 100)
                 .frame(height: 34)
+                .opacity(kind == .gpu ? 0 : 1)
         }
         .glassCard(tint: kind.tint, interactive: true)
     }
@@ -145,9 +146,8 @@ struct MetricCard: View {
         case .cpu: monitor.cpu.map { $0.total / 100 }
         case .memory: monitor.memory?.fraction
         case .battery: monitor.battery.level
-        case .gpu: monitor.gpu.map { gpu in
-            gpu.recommendedWorkingSet > 0 ? Double(gpu.allocatedBytes) / Double(gpu.recommendedWorkingSet) : 0
-        }
+        // Anillo = cuadros por segundo respecto al máximo, solo si se están midiendo.
+        case .gpu: monitor.frameRate.map { $0 / monitor.maxFrameRate }
         }
     }
 
@@ -156,7 +156,9 @@ struct MetricCard: View {
         case .cpu: monitor.cpu.map { Fmt.percent($0.total) } ?? "…"
         case .memory: Fmt.percent(monitor.memory.map { $0.fraction * 100 })
         case .battery: monitor.battery.level.map { Fmt.percent($0 * 100) } ?? "—"
-        case .gpu: monitor.gpu.map { Fmt.bytes($0.allocatedBytes) } ?? "—"
+        // La interfaz la dibuja iOS fuera de la app, así que su memoria de GPU suele ser 0:
+        // en la tarjeta se muestra la prueba de rendimiento, que sí dice algo útil.
+        case .gpu: monitor.hasGPU ? (monitor.benchmark.map { String(format: "%.0f Mop/s", $0.mops) } ?? "Medir") : "—"
         }
     }
 
@@ -165,7 +167,7 @@ struct MetricCard: View {
         case .cpu: monitor.cpu == nil ? "Midiendo…" : "\(monitor.cpu?.cores.count ?? 0) núcleos"
         case .memory: monitor.memory.map { "de \(Fmt.bytes($0.total))" } ?? "No disponible"
         case .battery: monitor.battery.level == nil ? "No disponible" : monitor.battery.state.label
-        case .gpu: monitor.gpu == nil ? "No disponible" : "memoria de esta app"
+        case .gpu: monitor.gpu?.family ?? "No disponible"
         }
     }
 
@@ -174,7 +176,7 @@ struct MetricCard: View {
         case .cpu: monitor.cpuHistory
         case .memory: monitor.memoryHistory
         case .battery: monitor.batteryHistory
-        case .gpu: monitor.gpuMemoryHistory
+        case .gpu: []
         }
     }
 }
