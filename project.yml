@@ -16,6 +16,11 @@ targets:
     platform: iOS
     sources:
       - path: iOptimize
+        excludes:
+          - "PrivacyInfo.xcprivacy"
+      # Manifiesto de privacidad: va en la raíz del paquete de la app
+      - path: iOptimize/PrivacyInfo.xcprivacy
+        buildPhase: resources
     info:
       path: iOptimize/Info.plist
       properties:

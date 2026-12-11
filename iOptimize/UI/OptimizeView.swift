@@ -42,6 +42,10 @@ struct OptimizeView: View {
                     }
                     .glassCard()
 
+                    Label("Ningún dato sale de tu iPhone: todo se mide y se queda aquí.", systemImage: "hand.raised.fill")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+
                     Text("Ninguna app de iOS puede cerrar otras apps ni liberar su memoria: por eso iOptimize te dice qué está frenando el iPhone y dónde arreglarlo, en vez de prometer un «acelerador».")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
