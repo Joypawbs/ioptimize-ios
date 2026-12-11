@@ -141,6 +141,14 @@ enum Fmt {
         return ByteCountFormatter.string(fromByteCount: Int64(v), countStyle: .memory)
     }
 
+    /// «3 días, 4 h» o «5 h 12 min».
+    static func uptime(_ seconds: TimeInterval) -> String {
+        let minutes = Int(seconds / 60)
+        let days = minutes / 1440, hours = (minutes % 1440) / 60
+        if days > 0 { return "\(days) \(days == 1 ? "día" : "días"), \(hours) h" }
+        return "\(hours) h \(minutes % 60) min"
+    }
+
     static func hours(_ h: Double?) -> String {
         guard let h else { return "Calculando…" }
         let total = Int((h * 60).rounded())

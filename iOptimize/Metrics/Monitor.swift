@@ -31,6 +31,7 @@ final class Monitor {
     private(set) var appCPU: Double?
     private(set) var memory: MemoryReading?
     private(set) var storage: StorageReading?
+    private(set) var uptime: TimeInterval = timeSinceBoot()
     private(set) var battery: BatteryReading
     private(set) var gpu: GPUInfo?
     private(set) var frameRate: Double?
@@ -101,6 +102,7 @@ final class Monitor {
             append(&memoryHistory, now, mem.fraction * 100)
         }
         storage = readStorage()
+        uptime = timeSinceBoot()
         battery = batteryTracker.read()
         if let level = battery.level { append(&batteryHistory, now, level * 100) }
         gpu = probe.info

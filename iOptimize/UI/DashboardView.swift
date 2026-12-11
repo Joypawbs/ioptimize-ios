@@ -56,6 +56,7 @@ struct DashboardView: View {
                             }
                         }
                     }
+                    uptimeCard
                     storageCard
                 }
                 .padding(.horizontal)
@@ -85,13 +86,31 @@ struct DashboardView: View {
         }
     }
 
+    private var uptimeCard: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "power.circle.fill")
+                .font(.title)
+                .foregroundStyle(monitor.uptime >= 7 * 86_400 ? Color.orange : Color.teal)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Sin reiniciar").font(.headline)
+                Text("Desde el último encendido").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(Fmt.uptime(monitor.uptime))
+                .font(.title3.weight(.bold)).monospacedDigit()
+                .contentTransition(.numericText())
+        }
+        .glassCard()
+        .accessibilityElement(children: .combine)
+    }
+
     private var storageCard: some View {
         let storage = monitor.storage
         return VStack(alignment: .leading, spacing: 10) {
             Label("Almacenamiento", systemImage: "internaldrive").font(.headline)
             if let storage {
                 ProgressView(value: 1 - storage.freeFraction)
-                    .tint(storage.freeFraction < 0.12 ? .orange : .teal)
+                    .tint(storage.freeFraction < 0.12 ? Color.orange : Color.teal)
                 Text("\(Fmt.bytes(UInt64(max(storage.available, 0)))) libres de \(Fmt.bytes(UInt64(max(storage.total, 0))))")
                     .font(.footnote).foregroundStyle(.secondary)
             } else {
