@@ -4,7 +4,7 @@ import SwiftUI
 // Piezas visuales compartidas. El fondo es FIJO a propósito: un degradado animado pondría a
 // trabajar la GPU todo el tiempo y la app terminaría midiendo su propio consumo.
 
-struct PulsoBackground: View {
+struct AppBackground: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {

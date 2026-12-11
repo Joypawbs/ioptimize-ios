@@ -16,7 +16,7 @@ struct MetricDetailView: View {
             }
             .padding()
         }
-        .background { PulsoBackground() }
+        .background { AppBackground() }
         .navigationTitle(kind.title)
         .navigationBarTitleDisplayMode(.large)
     }

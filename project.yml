@@ -1,7 +1,7 @@
-name: Pulso
+name: iOptimize
 # Monitor de rendimiento para iOS (Swift + SwiftUI, Liquid Glass). Se genera con XcodeGen.
 options:
-  bundleIdPrefix: com.joypawbs.pulso
+  bundleIdPrefix: com.joypawbs.ioptimize
   deploymentTarget:
     iOS: "26.0"   # Liquid Glass existe desde iOS 26; corre igual en iOS 27
   createIntermediateGroups: true
@@ -11,15 +11,15 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
 targets:
-  Pulso:
+  iOptimize:
     type: application
     platform: iOS
     sources:
-      - path: Pulso
+      - path: iOptimize
     info:
-      path: Pulso/Info.plist
+      path: iOptimize/Info.plist
       properties:
-        CFBundleDisplayName: Pulso
+        CFBundleDisplayName: iOptimize
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [es]
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -32,6 +32,6 @@ targets:
         ITSAppUsesNonExemptEncryption: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.pulso
+        PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.ioptimize
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO

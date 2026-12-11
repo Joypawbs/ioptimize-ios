@@ -26,13 +26,13 @@ struct OptimizeView: View {
                             ForEach(SamplingSpeed.allCases) { Text($0.label).tag($0) }
                         }
                         .pickerStyle(.menu)
-                        Text("Medir menos seguido hace que Pulso gaste menos batería.")
+                        Text("Medir menos seguido hace que iOptimize gaste menos batería.")
                             .font(.footnote).foregroundStyle(.secondary)
                         Button {
                             let freed = Advisor.clearOwnCaches()
-                            freedMessage = "Se liberaron \(ByteCountFormatter.string(fromByteCount: freed, countStyle: .file)) de Pulso."
+                            freedMessage = "Se liberaron \(ByteCountFormatter.string(fromByteCount: freed, countStyle: .file)) de iOptimize."
                         } label: {
-                            Label("Vaciar la caché de Pulso", systemImage: "trash")
+                            Label("Vaciar la caché de iOptimize", systemImage: "trash")
                                 .frame(maxWidth: .infinity).padding(.vertical, 4)
                         }
                         .buttonStyle(.glass)
@@ -42,13 +42,13 @@ struct OptimizeView: View {
                     }
                     .glassCard()
 
-                    Text("Ninguna app de iOS puede cerrar otras apps ni liberar su memoria: por eso Pulso te dice qué está frenando el iPhone y dónde arreglarlo, en vez de prometer un «acelerador».")
+                    Text("Ninguna app de iOS puede cerrar otras apps ni liberar su memoria: por eso iOptimize te dice qué está frenando el iPhone y dónde arreglarlo, en vez de prometer un «acelerador».")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .background { PulsoBackground() }
+            .background { AppBackground() }
             .navigationTitle("Optimizar")
         }
     }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct PulsoApp: App {
+struct iOptimizeApp: App {
     @State private var monitor = Monitor()
     @Environment(\.scenePhase) private var phase
 

@@ -1,4 +1,4 @@
-# Pulso
+# iOptimize
 
 Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño **Liquid Glass** (iOS 26 y 27).
 
@@ -7,7 +7,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Métrica | De dónde sale | Nota |
 |---|---|---|
 | CPU total y por núcleo | `host_processor_info` (diferencia de ticks entre lecturas) | La primera lectura no da % |
-| CPU de Pulso | `task_threads` + `thread_info` | |
+| CPU de iOptimize | `task_threads` + `thread_info` | |
 | Memoria | `host_statistics64` + `task_info(TASK_VM_INFO)` | |
 | GPU | Metal: chip, familia, memoria de GPU de la app, prueba de rendimiento | iOS no publica el % de GPU |
 | Cuadros por segundo | `CADisplayLink` | Solo en la pantalla de GPU |
@@ -23,14 +23,14 @@ qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay boto
 ## Estructura
 
 ```
-Pulso/App        PulsoApp (ciclo de vida, pestañas)
-Pulso/Metrics    SystemMetrics (CPU/memoria/almacenamiento), GPUProbe (Metal), BatteryTracker, Monitor
-Pulso/Optimize   Advisor (recomendaciones)
-Pulso/UI         Glass (fondo, tarjetas, gráficas), Dashboard, detalles, Optimizar
+iOptimize/App        iOptimizeApp (ciclo de vida, pestañas)
+iOptimize/Metrics    SystemMetrics (CPU/memoria/almacenamiento), GPUProbe (Metal), BatteryTracker, Monitor
+iOptimize/Optimize   Advisor (recomendaciones)
+iOptimize/UI         Glass (fondo, tarjetas, gráficas), Dashboard, detalles, Optimizar
 ```
 
 ## Compilar
 
-Se genera con [XcodeGen](https://github.com/yonaskolb/XcodeGen): `xcodegen generate` y abrir `Pulso.xcodeproj`.
+Se genera con [XcodeGen](https://github.com/yonaskolb/XcodeGen): `xcodegen generate` y abrir `iOptimize.xcodeproj`.
 El CI (`.github/workflows/ios.yml`) compila una IPA sin firmar y saca capturas del simulador en cada push;
 con una etiqueta `vX.Y.Z` crea el release.

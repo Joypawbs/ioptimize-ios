@@ -61,8 +61,8 @@ struct DashboardView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .background { PulsoBackground() }
-            .navigationTitle("Pulso")
+            .background { AppBackground() }
+            .navigationTitle("iOptimize")
             .navigationDestination(for: MetricKind.self) { kind in
                 MetricDetailView(kind: kind)
                     .navigationTransition(.zoom(sourceID: kind, in: zoom))
