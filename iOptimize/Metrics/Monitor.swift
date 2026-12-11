@@ -46,7 +46,11 @@ final class Monitor {
         didSet { if loop != nil { start() } }
     }
 
-    let maxFrameRate = Double(UIScreen.main.maximumFramesPerSecond)
+    /// Tasa máxima de la pantalla donde está la app (UIScreen.main está obsoleto desde iOS 26).
+    var maxFrameRate: Double {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        return Double(scene?.screen.maximumFramesPerSecond ?? 60)
+    }
 
     private let cpuReader = CPUReader()
     private let batteryTracker: BatteryTracker
