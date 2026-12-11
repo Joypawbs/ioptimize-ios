@@ -37,7 +37,12 @@ struct DashboardView: View {
     @Namespace private var zoom
     private let model = modelIdentifier()
 
-    private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Con letra de accesibilidad las tarjetas van de a una por fila para que quepa el texto.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 14), count: typeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         NavigationStack {
@@ -80,7 +85,8 @@ struct DashboardView: View {
             Label(thermal.label, systemImage: "thermometer.medium")
                 .font(.subheadline.weight(.semibold))
                 .padding(.horizontal, 14).padding(.vertical, 8)
-                .glassEffect(.regular.tint(thermalTint(thermal).opacity(0.35)))
+                .adaptiveGlass(tint: thermalTint(thermal))
+                .accessibilityLabel("Temperatura: \(thermal.label)")
         }
     }
 
@@ -144,6 +150,16 @@ func thermalTint(_ state: ProcessInfo.ThermalState) -> Color {
 struct MetricCard: View {
     @Environment(Monitor.self) private var monitor
     let kind: MetricKind
+    @ScaledMetric(relativeTo: .title2) private var ringSize: CGFloat = 52
+
+    private var ringLabel: String {
+        switch kind {
+        case .cpu: "Uso de CPU"
+        case .gpu: "Cuadros por segundo respecto al máximo"
+        case .battery: "Nivel de batería"
+        case .memory: "Memoria en uso"
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -153,21 +169,24 @@ struct MetricCard: View {
                 Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
             }
             HStack(spacing: 12) {
-                RingGauge(value: fraction, tint: kind.tint)
-                    .frame(width: 52, height: 52)
+                RingGauge(value: fraction, tint: kind.tint, label: ringLabel)
+                    .frame(width: ringSize, height: ringSize)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(value)
                         .font(.title2.weight(.bold)).monospacedDigit()
                         .contentTransition(.numericText())
                         .minimumScaleFactor(0.6).lineLimit(1)
-                    Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 }
             }
-            Sparkline(samples: history, tint: kind.tint, maxValue: 100)
+            Sparkline(samples: history, tint: kind.tint, label: "Historial de \(kind.title)")
                 .frame(height: 34)
                 .opacity(kind == .gpu ? 0 : 1)
+                .accessibilityHidden(kind == .gpu)
         }
         .glassCard(tint: kind.tint, interactive: true)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Abre el detalle de \(kind.title)")
     }
 
     private var fraction: Double? {

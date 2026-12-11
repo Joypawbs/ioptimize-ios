@@ -51,7 +51,8 @@ struct WelcomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Image(systemName: icon)
-                    .font(.system(size: 48))
+                    .font(.largeTitle)
+                    .imageScale(.large)
                     .foregroundStyle(.tint)
                     .accessibilityHidden(true)
                 Text(title).font(.largeTitle.bold())

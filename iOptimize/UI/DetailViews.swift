@@ -30,7 +30,7 @@ private struct CPUDetail: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Uso total").font(.headline)
-            HistoryChart(samples: monitor.cpuHistory, tint: .blue, unit: "%")
+            HistoryChart(samples: monitor.cpuHistory, tint: .blue, unit: "%", label: "Historial de uso de CPU")
         }
         .glassCard(tint: .blue)
 
@@ -41,9 +41,12 @@ private struct CPUDetail: View {
                     BarMark(x: .value("Núcleo", "\(item.offset + 1)"), y: .value("%", item.element))
                         .foregroundStyle(Color.blue.gradient)
                         .cornerRadius(6)
+                        .accessibilityLabel("Núcleo \(item.offset + 1)")
+                        .accessibilityValue(Fmt.percent(item.element))
                 }
                 .chartYScale(domain: 0...100)
                 .frame(height: 150)
+                .accessibilityLabel("Uso por núcleo")
             }
             .glassCard()
         }
@@ -72,7 +75,7 @@ private struct GPUDetail: View {
         } else {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Memoria de GPU de esta app").font(.headline)
-                HistoryChart(samples: monitor.gpuMemoryHistory, tint: .purple, unit: "MB", maxValue: nil)
+                HistoryChart(samples: monitor.gpuMemoryHistory, tint: .purple, unit: "MB", label: "Historial de memoria de GPU", maxValue: nil)
             }
             .glassCard(tint: .purple)
 
@@ -98,7 +101,7 @@ private struct GPUDetail: View {
             Label("Prueba de rendimiento", systemImage: "flame").font(.headline)
             if let result = monitor.benchmark {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(String(format: "%.0f", result.mops)).font(.system(size: 44, weight: .bold, design: .rounded))
+                    Text(String(format: "%.0f", result.mops)).font(.system(.largeTitle, design: .rounded, weight: .bold))
                     Text("millones de op/s").foregroundStyle(.secondary)
                 }
                 Text(String(format: "Mediana de %d pasadas: %.1f ms", result.runs.count, result.medianMs))
@@ -135,7 +138,7 @@ private struct BatteryDetail: View {
         } else {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Nivel").font(.headline)
-                HistoryChart(samples: monitor.batteryHistory, tint: .green, unit: "%")
+                HistoryChart(samples: monitor.batteryHistory, tint: .green, unit: "%", label: "Historial del nivel de batería")
             }
             .glassCard(tint: .green)
         }
@@ -165,7 +168,7 @@ private struct MemoryDetail: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Memoria en uso").font(.headline)
-            HistoryChart(samples: monitor.memoryHistory, tint: .orange, unit: "%")
+            HistoryChart(samples: monitor.memoryHistory, tint: .orange, unit: "%", label: "Historial de memoria en uso")
         }
         .glassCard(tint: .orange)
 

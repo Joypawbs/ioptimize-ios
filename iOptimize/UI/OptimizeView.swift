@@ -58,7 +58,9 @@ struct OptimizeView: View {
         let issues = items.filter { $0.severity >= .warning }.count
         return HStack(spacing: 16) {
             Image(systemName: worst >= .warning ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
-                .font(.system(size: 40))
+                .font(.largeTitle)
+                .imageScale(.large)
+                .accessibilityHidden(true)
                 .foregroundStyle(worst.tint)
                 .symbolEffect(.bounce, value: issues)
             VStack(alignment: .leading, spacing: 4) {
@@ -80,6 +82,7 @@ private struct RecommendationCard: View {
                 .font(.title2)
                 .foregroundStyle(item.severity.tint)
                 .frame(width: 32)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 Text(item.title).font(.headline)
                 Text(item.detail).font(.subheadline).foregroundStyle(.secondary)
@@ -88,10 +91,11 @@ private struct RecommendationCard: View {
                     Label(path, systemImage: "gear")
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 10).padding(.vertical, 6)
-                        .glassEffect(.regular.tint(item.severity.tint.opacity(0.25)))
+                        .adaptiveGlass(tint: item.severity.tint)
                 }
             }
         }
         .glassCard(tint: item.severity == .ok ? nil : item.severity.tint)
+        .accessibilityElement(children: .combine)
     }
 }
