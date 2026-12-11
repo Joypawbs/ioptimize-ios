@@ -20,6 +20,10 @@ Ninguna app de la App Store puede ver el consumo por app, el % de GPU del sistem
 ni cerrar apps, liberar su RAM o activar el Modo de bajo consumo. Por eso **Optimizar** revisa los datos y te dice
 qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.
 
+## Ícono
+
+Sale de `ioptimize-logo-medidor.svg`, con variantes oscura y tintada de iOS 26 (ver `diseno/LEEME.md`).
+
 ## Estructura
 
 ```

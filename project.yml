@@ -33,5 +33,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.ioptimize
+        # Assets.xcassets entra solo por estar dentro de iOptimize/; aquí se elige el ícono
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO

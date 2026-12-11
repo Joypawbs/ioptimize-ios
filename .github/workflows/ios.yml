@@ -30,6 +30,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 \
             || { grep -E "error:" build.log | sort -u | head -60; exit 1; }
           grep -E "warning:" build.log | grep iOptimize/ | sort -u | head -30 || true
+          ls build/device/Build/Products/Release-iphoneos/iOptimize.app/Assets.car >/dev/null || { echo "::error::Falta el catálogo de recursos (ícono) en la app"; exit 1; }
           mkdir -p Payload dist && cp -R build/device/Build/Products/Release-iphoneos/iOptimize.app Payload/
           zip -qry "dist/iOptimize-${GITHUB_REF_NAME//\//-}-ios-sin-firmar.ipa" Payload
       - name: Capturas en el simulador
