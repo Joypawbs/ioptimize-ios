@@ -1,0 +1,126 @@
+import Foundation
+import Observation
+import UIKit
+
+struct Sample: Identifiable {
+    let id = UUID()
+    let date: Date
+    let value: Double
+}
+
+enum SamplingSpeed: Double, CaseIterable, Identifiable {
+    case fast = 1, normal = 2, saver = 5
+    var id: Double { rawValue }
+    var label: String {
+        switch self {
+        case .fast: "Cada 1 s"
+        case .normal: "Cada 2 s"
+        case .saver: "Cada 5 s (ahorro)"
+        }
+    }
+}
+
+/// Fuente única de datos de la app. Lee todo en un bucle mientras la app está en primer plano
+/// y se detiene al pasar a segundo plano (iOS no deja usar la GPU ahí y medir gastaría batería).
+@MainActor
+@Observable
+final class Monitor {
+    static let historyLength = 90
+
+    private(set) var cpu: CPUReading?
+    private(set) var appCPU: Double?
+    private(set) var memory: MemoryReading?
+    private(set) var storage: StorageReading?
+    private(set) var battery: BatteryReading
+    private(set) var gpu: GPUInfo?
+    private(set) var frameRate: Double?
+    private(set) var benchmark: GPUBenchmarkResult?
+    private(set) var benchmarkRunning = false
+
+    private(set) var cpuHistory: [Sample] = []
+    private(set) var memoryHistory: [Sample] = []
+    private(set) var gpuMemoryHistory: [Sample] = []
+    private(set) var batteryHistory: [Sample] = []
+
+    var speed: SamplingSpeed = .normal {
+        didSet { if loop != nil { start() } }
+    }
+
+    let maxFrameRate = Double(UIScreen.main.maximumFramesPerSecond)
+
+    private let cpuReader = CPUReader()
+    private let batteryTracker: BatteryTracker
+    private let probe = GPUProbe()
+    private let frameMeter = FrameRateMeter()
+    private var loop: Task<Void, Never>?
+
+    init() {
+        batteryTracker = BatteryTracker()
+        battery = batteryTracker.read()
+        frameMeter.onUpdate = { [weak self] fps in
+            MainActor.assumeIsolated { self?.frameRate = fps }
+        }
+    }
+
+    func start() {
+        loop?.cancel()
+        loop = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                self.sample()
+                try? await Task.sleep(for: .seconds(self.speed.rawValue))
+            }
+        }
+    }
+
+    func stop() {
+        loop?.cancel()
+        loop = nil
+        frameMeter.stop()
+    }
+
+    /// El contador de cuadros obliga a la pantalla a refrescar a su máximo: solo se enciende
+    /// mientras se mira la pantalla de GPU.
+    func setFrameMeter(_ on: Bool) {
+        if on { frameMeter.start() } else { frameMeter.stop(); frameRate = nil }
+    }
+
+    private func sample() {
+        let now = Date()
+        if let reading = cpuReader.read() {
+            cpu = reading
+            append(&cpuHistory, now, reading.total)
+        }
+        appCPU = appCPUUsage()
+        if let mem = readMemory() {
+            memory = mem
+            append(&memoryHistory, now, mem.fraction * 100)
+        }
+        storage = readStorage()
+        battery = batteryTracker.read()
+        if let level = battery.level { append(&batteryHistory, now, level * 100) }
+        gpu = probe.info
+        if let gpu { append(&gpuMemoryHistory, now, Double(gpu.allocatedBytes) / 1_048_576) }
+    }
+
+    private func append(_ history: inout [Sample], _ date: Date, _ value: Double) {
+        history.append(Sample(date: date, value: value))
+        if history.count > Self.historyLength { history.removeFirst(history.count - Self.historyLength) }
+    }
+
+    func runBenchmark() async {
+        guard !benchmarkRunning else { return }
+        benchmarkRunning = true
+        defer { benchmarkRunning = false }
+        benchmark = await probe.benchmark()
+    }
+
+    var hasGPU: Bool { probe.device != nil }
+
+    /// Promedio de CPU de los últimos `count` puntos (para no alarmar por un pico aislado).
+    func averageCPU(last count: Int) -> Double? {
+        let slice = cpuHistory.suffix(count)
+        guard slice.count >= min(count, 5) else { return nil }
+        return slice.map(\.value).reduce(0, +) / Double(slice.count)
+    }
+}

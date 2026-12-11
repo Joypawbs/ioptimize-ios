@@ -1,0 +1,97 @@
+import SwiftUI
+
+struct OptimizeView: View {
+    @Environment(Monitor.self) private var monitor
+    @State private var freedMessage: String?
+
+    var body: some View {
+        @Bindable var monitor = monitor
+        let items = Advisor.recommendations(for: monitor)
+
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    summary(items)
+
+                    GlassEffectContainer(spacing: 12) {
+                        VStack(spacing: 12) {
+                            ForEach(items) { RecommendationCard(item: $0) }
+                        }
+                    }
+                    .animation(.smooth, value: items.map(\.id))
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        Label("Esta app", systemImage: "app.badge").font(.headline)
+                        Picker("Frecuencia de medición", selection: $monitor.speed) {
+                            ForEach(SamplingSpeed.allCases) { Text($0.label).tag($0) }
+                        }
+                        .pickerStyle(.menu)
+                        Text("Medir menos seguido hace que Pulso gaste menos batería.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                        Button {
+                            let freed = Advisor.clearOwnCaches()
+                            freedMessage = "Se liberaron \(ByteCountFormatter.string(fromByteCount: freed, countStyle: .file)) de Pulso."
+                        } label: {
+                            Label("Vaciar la caché de Pulso", systemImage: "trash")
+                                .frame(maxWidth: .infinity).padding(.vertical, 4)
+                        }
+                        .buttonStyle(.glass)
+                        if let freedMessage {
+                            Text(freedMessage).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    .glassCard()
+
+                    Text("Ninguna app de iOS puede cerrar otras apps ni liberar su memoria: por eso Pulso te dice qué está frenando el iPhone y dónde arreglarlo, en vez de prometer un «acelerador».")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 24)
+            }
+            .background { PulsoBackground() }
+            .navigationTitle("Optimizar")
+        }
+    }
+
+    private func summary(_ items: [Recommendation]) -> some View {
+        let worst = items.map(\.severity).max() ?? .ok
+        let issues = items.filter { $0.severity >= .warning }.count
+        return HStack(spacing: 16) {
+            Image(systemName: worst >= .warning ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                .font(.system(size: 40))
+                .foregroundStyle(worst.tint)
+                .symbolEffect(.bounce, value: issues)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(issues == 0 ? "Rendimiento bien" : "\(issues) \(issues == 1 ? "cosa" : "cosas") por revisar")
+                    .font(.title3.weight(.bold))
+                Text("Se revisa solo con cada medición.").font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .glassCard(tint: worst.tint)
+    }
+}
+
+private struct RecommendationCard: View {
+    let item: Recommendation
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: item.icon)
+                .font(.title2)
+                .foregroundStyle(item.severity.tint)
+                .frame(width: 32)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(item.title).font(.headline)
+                Text(item.detail).font(.subheadline).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let path = item.path {
+                    Label(path, systemImage: "gear")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .glassEffect(.regular.tint(item.severity.tint.opacity(0.25)))
+                }
+            }
+        }
+        .glassCard(tint: item.severity == .ok ? nil : item.severity.tint)
+    }
+}

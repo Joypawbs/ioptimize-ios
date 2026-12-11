@@ -1,0 +1,180 @@
+import SwiftUI
+import UIKit
+
+enum MetricKind: String, Hashable, CaseIterable {
+    case cpu, gpu, battery, memory
+
+    var title: String {
+        switch self {
+        case .cpu: "CPU"
+        case .gpu: "GPU"
+        case .battery: "Batería"
+        case .memory: "Memoria"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .cpu: "cpu"
+        case .gpu: "square.stack.3d.up.fill"
+        case .battery: "battery.75percent"
+        case .memory: "memorychip"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .cpu: .blue
+        case .gpu: .purple
+        case .battery: .green
+        case .memory: .orange
+        }
+    }
+}
+
+struct DashboardView: View {
+    @Environment(Monitor.self) private var monitor
+    @Namespace private var zoom
+
+    private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    header
+                    // Un solo contenedor para todas las tarjetas: SwiftUI dibuja el cristal en
+                    // una pasada (menos trabajo de GPU) y las formas se funden al acercarse.
+                    GlassEffectContainer(spacing: 14) {
+                        LazyVGrid(columns: columns, spacing: 14) {
+                            ForEach(MetricKind.allCases, id: \.self) { kind in
+                                NavigationLink(value: kind) {
+                                    MetricCard(kind: kind)
+                                        .matchedTransitionSource(id: kind, in: zoom)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                    storageCard
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 24)
+            }
+            .background { PulsoBackground() }
+            .navigationTitle("Pulso")
+            .navigationDestination(for: MetricKind.self) { kind in
+                MetricDetailView(kind: kind)
+                    .navigationTransition(.zoom(sourceID: kind, in: zoom))
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 10) {
+            Label(UIDevice.current.model + " · iOS " + UIDevice.current.systemVersion, systemImage: "iphone")
+                .font(.subheadline.weight(.medium))
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .glassEffect()
+            Spacer()
+            let thermal = monitor.battery.thermal
+            Label(thermal.label, systemImage: "thermometer.medium")
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .glassEffect(.regular.tint(thermalTint(thermal).opacity(0.35)))
+        }
+    }
+
+    private var storageCard: some View {
+        let storage = monitor.storage
+        return VStack(alignment: .leading, spacing: 10) {
+            Label("Almacenamiento", systemImage: "internaldrive").font(.headline)
+            if let storage {
+                ProgressView(value: 1 - storage.freeFraction)
+                    .tint(storage.freeFraction < 0.12 ? .orange : .teal)
+                Text("\(Fmt.bytes(UInt64(max(storage.available, 0)))) libres de \(Fmt.bytes(UInt64(max(storage.total, 0))))")
+                    .font(.footnote).foregroundStyle(.secondary)
+            } else {
+                Text("No disponible").font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .glassCard()
+    }
+}
+
+func thermalTint(_ state: ProcessInfo.ThermalState) -> Color {
+    switch state {
+    case .nominal: .green
+    case .fair: .yellow
+    case .serious: .orange
+    default: .red
+    }
+}
+
+/// Tarjeta del panel: anillo + valor + mini gráfica.
+struct MetricCard: View {
+    @Environment(Monitor.self) private var monitor
+    let kind: MetricKind
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label(kind.title, systemImage: kind.icon).font(.headline)
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
+            }
+            HStack(spacing: 12) {
+                RingGauge(value: fraction, tint: kind.tint)
+                    .frame(width: 52, height: 52)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(value)
+                        .font(.title2.weight(.bold)).monospacedDigit()
+                        .contentTransition(.numericText())
+                        .minimumScaleFactor(0.6).lineLimit(1)
+                    Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
+            Sparkline(samples: history, tint: kind.tint, maxValue: kind == .gpu ? nil : 100)
+                .frame(height: 34)
+        }
+        .glassCard(tint: kind.tint, interactive: true)
+    }
+
+    private var fraction: Double? {
+        switch kind {
+        case .cpu: monitor.cpu.map { $0.total / 100 }
+        case .memory: monitor.memory?.fraction
+        case .battery: monitor.battery.level
+        case .gpu: monitor.gpu.map { gpu in
+            gpu.recommendedWorkingSet > 0 ? Double(gpu.allocatedBytes) / Double(gpu.recommendedWorkingSet) : 0
+        }
+        }
+    }
+
+    private var value: String {
+        switch kind {
+        case .cpu: monitor.cpu.map { Fmt.percent($0.total) } ?? "…"
+        case .memory: Fmt.percent(monitor.memory.map { $0.fraction * 100 })
+        case .battery: monitor.battery.level.map { Fmt.percent($0 * 100) } ?? "—"
+        case .gpu: monitor.gpu.map { Fmt.bytes($0.allocatedBytes) } ?? "—"
+        }
+    }
+
+    private var caption: String {
+        switch kind {
+        case .cpu: monitor.cpu == nil ? "Midiendo…" : "\(monitor.cpu?.cores.count ?? 0) núcleos"
+        case .memory: monitor.memory.map { "de \(Fmt.bytes($0.total))" } ?? "No disponible"
+        case .battery: monitor.battery.level == nil ? "No disponible" : monitor.battery.state.label
+        case .gpu: monitor.gpu == nil ? "No disponible" : "memoria de esta app"
+        }
+    }
+
+    private var history: [Sample] {
+        switch kind {
+        case .cpu: monitor.cpuHistory
+        case .memory: monitor.memoryHistory
+        case .battery: monitor.batteryHistory
+        case .gpu: monitor.gpuMemoryHistory
+        }
+    }
+}

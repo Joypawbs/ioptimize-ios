@@ -1,0 +1,182 @@
+import Charts
+import SwiftUI
+
+struct MetricDetailView: View {
+    let kind: MetricKind
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                switch kind {
+                case .cpu: CPUDetail()
+                case .gpu: GPUDetail()
+                case .battery: BatteryDetail()
+                case .memory: MemoryDetail()
+                }
+            }
+            .padding()
+        }
+        .background { PulsoBackground() }
+        .navigationTitle(kind.title)
+        .navigationBarTitleDisplayMode(.large)
+    }
+}
+
+// MARK: - CPU
+
+private struct CPUDetail: View {
+    @Environment(Monitor.self) private var monitor
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Uso total").font(.headline)
+            HistoryChart(samples: monitor.cpuHistory, tint: .blue, unit: "%")
+        }
+        .glassCard(tint: .blue)
+
+        if let cores = monitor.cpu?.cores, !cores.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Por núcleo").font(.headline)
+                Chart(Array(cores.enumerated()), id: \.offset) { item in
+                    BarMark(x: .value("Núcleo", "\(item.offset + 1)"), y: .value("%", item.element))
+                        .foregroundStyle(Color.blue.gradient)
+                        .cornerRadius(6)
+                }
+                .chartYScale(domain: 0...100)
+                .frame(height: 150)
+            }
+            .glassCard()
+        }
+
+        VStack(spacing: 12) {
+            StatRow(label: "Todo el sistema", value: Fmt.percent(monitor.cpu?.total), icon: "cpu")
+            StatRow(label: "Solo esta app", value: Fmt.percent(monitor.appCPU), icon: "app.badge")
+            StatRow(label: "Núcleos activos", value: "\(ProcessInfo.processInfo.activeProcessorCount)", icon: "square.grid.3x3")
+        }
+        .glassCard()
+
+        Text("iOS no deja ver cuánto CPU usa cada app; solo el total del sistema y el de esta app.")
+            .font(.footnote).foregroundStyle(.secondary)
+    }
+}
+
+// MARK: - GPU
+
+private struct GPUDetail: View {
+    @Environment(Monitor.self) private var monitor
+
+    var body: some View {
+        if !monitor.hasGPU {
+            ContentUnavailableView("GPU no disponible", systemImage: "square.stack.3d.up.slash",
+                                   description: Text("Este dispositivo no ofrece Metal."))
+        } else {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Memoria de GPU de esta app").font(.headline)
+                HistoryChart(samples: monitor.gpuMemoryHistory, tint: .purple, unit: "MB", maxValue: nil)
+            }
+            .glassCard(tint: .purple)
+
+            VStack(spacing: 12) {
+                StatRow(label: "Chip", value: monitor.gpu?.name ?? "—", icon: "square.stack.3d.up")
+                StatRow(label: "Familia", value: monitor.gpu?.family ?? "—", icon: "tag")
+                StatRow(label: "Cuadros por segundo",
+                        value: monitor.frameRate.map { String(format: "%.0f de %.0f", $0, monitor.maxFrameRate) } ?? "Midiendo…",
+                        icon: "speedometer")
+                StatRow(label: "Límite recomendado", value: Fmt.bytes(monitor.gpu?.recommendedWorkingSet), icon: "memorychip")
+            }
+            .glassCard()
+
+            benchmarkCard
+
+            Text("iOS no publica el % de uso de la GPU de otras apps. La prueba mide cuánto rinde tu GPU ahora: si sale baja, el calor o el Modo de bajo consumo la están limitando.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private var benchmarkCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Prueba de rendimiento", systemImage: "flame").font(.headline)
+            if let result = monitor.benchmark {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(String(format: "%.0f", result.mops)).font(.system(size: 44, weight: .bold, design: .rounded))
+                    Text("millones de op/s").foregroundStyle(.secondary)
+                }
+                Text(String(format: "Mediana de %d pasadas: %.1f ms", result.runs.count, result.medianMs))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            Button {
+                Task { await monitor.runBenchmark() }
+            } label: {
+                Label(monitor.benchmarkRunning ? "Midiendo…" : "Medir la GPU", systemImage: "play.fill")
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 4)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(.purple)
+            .disabled(monitor.benchmarkRunning)
+        }
+        .glassCard(tint: .purple)
+        // El contador de cuadros fuerza la pantalla a su máximo: solo mientras se ve esta pantalla.
+        .onAppear { monitor.setFrameMeter(true) }
+        .onDisappear { monitor.setFrameMeter(false) }
+    }
+}
+
+// MARK: - Batería
+
+private struct BatteryDetail: View {
+    @Environment(Monitor.self) private var monitor
+
+    var body: some View {
+        let b = monitor.battery
+        if b.level == nil {
+            ContentUnavailableView("Batería no disponible", systemImage: "battery.0percent",
+                                   description: Text("Este dispositivo no informa el nivel (por ejemplo, el simulador)."))
+        } else {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Nivel").font(.headline)
+                HistoryChart(samples: monitor.batteryHistory, tint: .green, unit: "%")
+            }
+            .glassCard(tint: .green)
+        }
+
+        VStack(spacing: 12) {
+            StatRow(label: "Nivel", value: b.level.map { Fmt.percent($0 * 100) } ?? "No disponible", icon: "battery.75percent")
+            StatRow(label: "Estado", value: b.state.label, icon: "bolt")
+            StatRow(label: "Ritmo de descarga",
+                    value: b.state != .unplugged ? "Solo sin cargador" : b.drainPerHour.map { String(format: "%.1f %%/h", $0) } ?? "Calculando…",
+                    icon: "chart.line.downtrend.xyaxis")
+            StatRow(label: "Tiempo restante", value: b.state != .unplugged ? "—" : Fmt.hours(b.hoursLeft), icon: "hourglass")
+            StatRow(label: "Modo de bajo consumo", value: b.lowPowerMode ? "Activado" : "Desactivado", icon: "leaf")
+            StatRow(label: "Temperatura", value: b.thermal.label, icon: "thermometer.medium")
+        }
+        .glassCard()
+
+        Text("El ritmo se calcula con los cambios reales del nivel mientras la app está abierta; tarda unos minutos. iOS no deja ver la salud de la batería ni sus ciclos desde una app: están en Ajustes › Batería › Salud.")
+            .font(.footnote).foregroundStyle(.secondary)
+    }
+}
+
+// MARK: - Memoria
+
+private struct MemoryDetail: View {
+    @Environment(Monitor.self) private var monitor
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Memoria en uso").font(.headline)
+            HistoryChart(samples: monitor.memoryHistory, tint: .orange, unit: "%")
+        }
+        .glassCard(tint: .orange)
+
+        VStack(spacing: 12) {
+            StatRow(label: "En uso", value: Fmt.bytes(monitor.memory?.used), icon: "memorychip")
+            StatRow(label: "Total", value: Fmt.bytes(monitor.memory?.total), icon: "square.stack")
+            StatRow(label: "Esta app", value: Fmt.bytes(monitor.memory?.appFootprint), icon: "app.badge")
+        }
+        .glassCard()
+
+        Text("Es normal que iOS use casi toda la memoria: guarda apps abiertas para volver a ellas rápido y la libera sola cuando hace falta.")
+            .font(.footnote).foregroundStyle(.secondary)
+    }
+}
