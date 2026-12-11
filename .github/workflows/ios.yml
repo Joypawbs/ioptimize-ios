@@ -45,10 +45,15 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b
           xcrun simctl install "$SIM" build/sim/Build/Products/Debug-iphonesimulator/iOptimize.app
           mkdir -p capturas
+          # Primera apertura: la hoja de bienvenida
+          xcrun simctl ui "$SIM" appearance light
+          xcrun simctl launch "$SIM" com.joypawbs.ioptimize
+          sleep 6
+          xcrun simctl io "$SIM" screenshot "capturas/bienvenida.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/bienvenida.png"
           for MODO in light dark; do
             xcrun simctl ui "$SIM" appearance $MODO
             xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
-            xcrun simctl launch "$SIM" com.joypawbs.ioptimize
+            xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES
             sleep 12   # varias mediciones para que haya gráficas
             xcrun simctl io "$SIM" screenshot "capturas/panel-$MODO.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/panel-$MODO.png"
           done
