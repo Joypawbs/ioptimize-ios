@@ -35,6 +35,7 @@ enum MetricKind: String, Hashable, CaseIterable {
 struct DashboardView: View {
     @Environment(Monitor.self) private var monitor
     @Namespace private var zoom
+    private let model = modelIdentifier()
 
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
@@ -58,6 +59,7 @@ struct DashboardView: View {
                     }
                     uptimeCard
                     storageCard
+                    deviceCard
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 24)
@@ -73,10 +75,6 @@ struct DashboardView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Label(UIDevice.current.model + " · iOS " + UIDevice.current.systemVersion, systemImage: "iphone")
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 14).padding(.vertical, 8)
-                .glassEffect()
             Spacer()
             let thermal = monitor.battery.thermal
             Label(thermal.label, systemImage: "thermometer.medium")
@@ -102,6 +100,18 @@ struct DashboardView: View {
         }
         .glassCard()
         .accessibilityElement(children: .combine)
+    }
+
+    /// Ficha fija del dispositivo: no cambia mientras la app está abierta.
+    private var deviceCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Este iPhone", systemImage: "iphone").font(.headline)
+            StatRow(label: "Modelo", value: model, icon: "number")
+            StatRow(label: "Chip", value: monitor.gpu?.name ?? "No disponible", icon: "cpu")
+            StatRow(label: "Sistema", value: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)", icon: "apple.logo")
+            StatRow(label: "Espacio total", value: monitor.storage.map { Fmt.bytes(UInt64(max($0.total, 0))) } ?? "No disponible", icon: "internaldrive")
+        }
+        .glassCard()
     }
 
     private var storageCard: some View {
