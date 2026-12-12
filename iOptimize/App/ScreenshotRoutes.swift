@@ -3,7 +3,7 @@ import SwiftUI
 /// Pantallas que el CI abre con el argumento de arranque «-abrir <nombre>» para sacar capturas
 /// (un usuario no puede pasar argumentos de arranque, así que en la app normal no hace nada).
 enum ScreenshotRoute: String, Identifiable {
-    case historial, widget
+    case historial, widget, informe
     var id: String { rawValue }
 
     static var requested: ScreenshotRoute? {
@@ -17,7 +17,22 @@ enum ScreenshotRoute: String, Identifiable {
             NavigationStack { HistoryView() }
         case .widget:
             WidgetGallery()
+        case .informe:
+            ReportPreview()
         }
+    }
+}
+
+/// La página del PDF tal como se genera, reducida para que quepa en pantalla.
+private struct ReportPreview: View {
+    @Environment(Monitor.self) private var monitor
+
+    var body: some View {
+        ReportPage(data: ReportData(monitor: monitor))
+            .frame(width: 612, height: 792)
+            .scaleEffect(0.62)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.gray.opacity(0.3))
     }
 }
 

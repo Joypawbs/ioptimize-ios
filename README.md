@@ -18,6 +18,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Historial | SwiftData: una muestra por minuto con la app abierta (batería, temperatura, memoria, espacio) | Se borra sola a los 30 días |
 | Widget | Pequeño y mediano: batería, espacio libre y temperatura de la última medición (App Group) | El widget no mide: muestra cuándo se midió |
 | Siri y Atajos | App Intent «Estado del iPhone» con el resumen del Advisor; frases en español e inglés | Sin historial de CPU, esa regla no aplica |
+| Informe | Texto y PDF (ImageRenderer) con el estado y las recomendaciones, por ShareLink | Solo sale del iPhone si tú lo envías |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

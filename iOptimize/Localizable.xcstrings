@@ -331,6 +331,16 @@
         }
       }
     },
+    "CPU del sistema": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System CPU"
+          }
+        }
+      }
+    },
     "Cada 1 s": {
       "localizations": {
         "en": {
@@ -407,6 +417,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chip"
+          }
+        }
+      }
+    },
+    "Compartir como PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share as PDF"
+          }
+        }
+      }
+    },
+    "Compartir como texto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share as text"
+          }
+        }
+      }
+    },
+    "Compartir informe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share report"
           }
         }
       }
@@ -751,6 +791,16 @@
         }
       }
     },
+    "Informe de iOptimize": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize report"
+          }
+        }
+      }
+    },
     "Las apps se recargarán al volver a ellas. Reiniciar el iPhone de vez en cuando vacía la memoria por completo.": {
       "localizations": {
         "en": {
@@ -807,6 +857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Measured"
+          }
+        }
+      }
+    },
+    "Medido en el propio iPhone con iOptimize. Sin comparaciones con otros modelos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measured on this iPhone with iOptimize. No comparisons with other models."
           }
         }
       }
@@ -1187,6 +1247,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What iOS can't measure"
+          }
+        }
+      }
+    },
+    "Recomendaciones": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommendations"
           }
         }
       }

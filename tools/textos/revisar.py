@@ -31,7 +31,9 @@ for table, found in sorted(keys.items()):
     needed = {k: src for k, src in found.items() if re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]", k)}
     missing = sorted(k for k in needed if not catalog.get(k, {}).get("localizations", {}).get("en"))
     print(f"{table}: {len(needed)} claves en el código · {len(catalog)} en el catálogo")
-    for k in sorted(k for k in catalog if k not in found):
+    # En AppShortcuts el compilador solo anota la primera frase de cada atajo: ahí no se avisa de sobrantes
+    unused = [] if table == "AppShortcuts" else sorted(k for k in catalog if k not in found)
+    for k in unused:
         print(f"::warning::{table}: texto del catálogo que ya no se usa: {k!r}")
     for k in missing:
         print(f"::error::{table}: falta la traducción al inglés: {k!r} ({needed[k]})")

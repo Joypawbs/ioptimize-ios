@@ -67,7 +67,7 @@ jobs:
             xcrun simctl io "$SIM" screenshot "capturas/panel-$MODO.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/panel-$MODO.png"
           done
           # Pantallas internas que no se alcanzan sin tocar (el CI no puede tocar)
-          for P in historial widget; do
+          for P in historial widget informe; do
             xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
             xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir $P
             sleep 6

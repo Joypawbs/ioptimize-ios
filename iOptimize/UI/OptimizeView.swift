@@ -55,6 +55,9 @@ struct OptimizeView: View {
             }
             .background { AppBackground() }
             .navigationTitle("Optimizar")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { ReportShareMenu() }
+            }
         }
     }
 
