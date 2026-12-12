@@ -2,7 +2,7 @@ import Charts
 import SwiftUI
 
 /// Patrón de batería por hora del día: cuánto se descarga, en promedio, a cada hora.
-/// Sale del historial (ratos sin cargador con la app abierta de los últimos 30 días).
+/// Sale del historial del periodo elegido en Historial (ratos sin cargador con la app abierta).
 struct HourlyPatternCard: View {
     let samples: [SessionSample]
 
@@ -16,7 +16,7 @@ struct HourlyPatternCard: View {
             } else {
                 Chart(hours) { item in
                     BarMark(x: .value("Hora", item.hour), y: .value("%/h", item.perHour))
-                        .foregroundStyle(.green.gradient)
+                        .foregroundStyle(Theme.battery.gradient)
                         .accessibilityLabel(Text("\(item.hour):00"))
                         .accessibilityValue(Text(String(format: "%.1f %%/h", item.perHour)))
                 }

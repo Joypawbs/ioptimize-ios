@@ -39,6 +39,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | iCloud | SwiftData con CloudKit privado; opcional y apagado por defecto | Solo en compilaciones firmadas con un equipo de Apple |
 | Navegación 2.0 | Cuatro pestañas: Hoy, Pruebas (rendimiento, calor, internet, hardware y sensores), Historial y Consejos | — |
 | Hoy 2.0 | Anillo con la nota y sus tres razones; tarjetas de CPU, memoria, batería y temperatura con el último minuto; fila de consejo | La GPU en vivo pasó a Pruebas |
+| Historial 2.0 | Pestaña propia con selector Día, Semana y Mes; patrones por hora del periodo y comparación antes y después de actualizar | — |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».
