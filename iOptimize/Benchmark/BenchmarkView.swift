@@ -17,6 +17,16 @@ struct BenchmarkView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 runCard
+                NavigationLink { SustainedTestView() } label: {
+                    HStack {
+                        Label("Prueba de calor sostenido", systemImage: "flame.fill").font(.headline)
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .glassCard(tint: .orange)
                 if let latest = runs.first {
                     ResultCard(run: latest, previous: runs.dropFirst().first)
                 }

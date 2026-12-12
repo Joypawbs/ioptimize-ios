@@ -3,7 +3,7 @@ import SwiftUI
 /// Pantallas que el CI abre con el argumento de arranque «-abrir <nombre>» para sacar capturas
 /// (un usuario no puede pasar argumentos de arranque, así que en la app normal no hace nada).
 enum ScreenshotRoute: String, Identifiable {
-    case historial, widget, informe, diagnostico, rendimiento
+    case historial, widget, informe, diagnostico, rendimiento, calor
     var id: String { rawValue }
 
     static var requested: ScreenshotRoute? {
@@ -23,6 +23,8 @@ enum ScreenshotRoute: String, Identifiable {
             DiagnosticsView()
         case .rendimiento:
             NavigationStack { BenchmarkView() }
+        case .calor:
+            NavigationStack { SustainedTestView() }
         }
     }
 }

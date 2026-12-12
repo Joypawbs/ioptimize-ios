@@ -82,6 +82,11 @@ jobs:
           xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir rendimiento -correrPrueba YES -AppleLanguages "(es)" -AppleLocale es_DO
           sleep 45
           xcrun simctl io "$SIM" screenshot capturas/rendimiento.png || xcrun simctl io "$SIM" screenshot --display=1 capturas/rendimiento.png
+          # Prueba de calor acortada a 40 s para la captura (sigue siendo una medición real)
+          xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
+          xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir calor -calorSegundos 40 -AppleLanguages "(es)" -AppleLocale es_DO
+          sleep 55
+          xcrun simctl io "$SIM" screenshot capturas/calor.png || xcrun simctl io "$SIM" screenshot --display=1 capturas/calor.png
           # Versión en inglés
           xcrun simctl ui "$SIM" appearance light
           xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true

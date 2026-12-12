@@ -103,6 +103,14 @@ final class GPUProbe {
         return result
     }
 
+    /// Una pasada corta de cálculo: millones de operaciones por segundo según los relojes de la GPU.
+    /// La usa la prueba de calor sostenido, que repite pasadas sin parar durante minutos.
+    func quickMops(loops: UInt32 = 1_024) async -> Double? {
+        let threads = 65_536
+        guard let seconds = await computeTime(threads: threads, loops: loops), seconds > 0 else { return nil }
+        return Double(threads) * Double(loops) * 3 / seconds / 1_000_000
+    }
+
     private func medianTimes(warmUp: Int, runs: Int, _ measure: () async -> Double?) async -> [Double] {
         for _ in 0..<warmUp { _ = await measure() }
         var times: [Double] = []

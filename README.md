@@ -26,6 +26,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Recordatorio de reinicio | Notificación local (UNUserNotificationCenter) a los 7, 14 o 30 días del arranque | Opcional; el permiso se pide al activarlo |
 | Velocidad de carga | % por minuto entre cambios reales del nivel al cargar, por debajo del 80 % | Lenta < 0,4 %/min, rápida ≥ 1 %/min (umbrales de la app) |
 | Red | NWPathMonitor: Wi-Fi, datos móviles o cable; red costosa; modo de datos reducidos | Solo lee el estado; no manda nada |
+| Calor sostenido | 5 min de carga en la GPU; cada 10 s anota thermalState y Mop/s, y compara el final con el inicio | Pantalla encendida durante la prueba |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

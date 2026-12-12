@@ -111,6 +111,16 @@
         }
       }
     },
+    "%lld s de %lld s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld s of %2$lld s"
+          }
+        }
+      }
+    },
     "1 cosa por revisar": {
       "localizations": {
         "en": {
@@ -337,6 +347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings › General › Shut Down"
+          }
+        }
+      }
+    },
+    "Al final rindió el %lld %% de lo que rendía al empezar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By the end it performed at %lld %% of its starting level."
           }
         }
       }
@@ -611,6 +631,26 @@
         }
       }
     },
+    "Calor sostenido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustained heat"
+          }
+        }
+      }
+    },
+    "Carga la GPU sin pausa durante %lld min y anota cada 10 s el estado térmico y el rendimiento. Así ves cuánto baja cuando el iPhone se calienta. Conviene hacerla sin funda y sin cargar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loads the GPU nonstop for %lld min and records the thermal state and performance every 10 s, so you can see how much it drops as your iPhone heats up. Best done without a case and unplugged."
+          }
+        }
+      }
+    },
     "Carga lenta: puede ser un cargador de poca potencia, un cable o puerto con problemas, calor, o usar el iPhone mientras carga.": {
       "localizations": {
         "en": {
@@ -627,6 +667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Charging"
+          }
+        }
+      }
+    },
+    "Casi no bajó: el iPhone aguanta bien esta carga.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It barely dropped: your iPhone handles this load well."
           }
         }
       }
@@ -831,6 +881,16 @@
         }
       }
     },
+    "Detener": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
     "Diagnóstico": {
       "localizations": {
         "en": {
@@ -927,6 +987,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start test"
+          }
+        }
+      }
+    },
+    "Empezar prueba de calor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start heat test"
           }
         }
       }
@@ -1197,6 +1267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Record 3 s and listen"
+          }
+        }
+      }
+    },
+    "Gráfica del rendimiento durante la prueba": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chart of performance during the test"
           }
         }
       }
@@ -1661,6 +1741,16 @@
         }
       }
     },
+    "Mop/s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mop/s"
+          }
+        }
+      }
+    },
     "Muestra de color": {
       "localizations": {
         "en": {
@@ -2001,6 +2091,16 @@
         }
       }
     },
+    "Prueba de calor sostenido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustained heat test"
+          }
+        }
+      }
+    },
     "Prueba de rendimiento": {
       "localizations": {
         "en": {
@@ -2171,6 +2271,16 @@
         }
       }
     },
+    "Rendimiento cada 10 s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance every 10 s"
+          }
+        }
+      }
+    },
     "Repetir chequeo": {
       "localizations": {
         "en": {
@@ -2337,6 +2447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "It updates with every measurement."
+          }
+        }
+      }
+    },
+    "Segundos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconds"
           }
         }
       }
@@ -2841,6 +2961,16 @@
         }
       }
     },
+    "iOS bajó la velocidad para enfriarse. Es normal en cargas largas; con calor, funda o cargando baja más.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS slowed down to cool off. That's normal under long loads; heat, a case or charging make it drop more."
+          }
+        }
+      }
+    },
     "iOS no deja ver cuánto CPU usa cada app; solo el total del sistema y el de esta app.": {
       "localizations": {
         "en": {
@@ -2927,6 +3057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete all saved tests?"
+          }
+        }
+      }
+    },
+    "Último tramo: %@ Mop/s · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last stretch: %1$@ Mop/s · %2$@"
           }
         }
       }
