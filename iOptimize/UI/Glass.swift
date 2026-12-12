@@ -78,10 +78,11 @@ private struct AdaptiveGlass<S: Shape>: ViewModifier {
 
 /// Texto que VoiceOver lee para una serie: «ahora 45 %, mínimo 30 %, máximo 80 %».
 func historySummary(_ samples: [Sample], unit: String) -> String {
-    guard let last = samples.last else { return "Sin datos todavía" }
+    guard let last = samples.last else { return String(localized: "Sin datos todavía") }
     let values = samples.map(\.value)
     func f(_ v: Double) -> String { String(format: "%.0f %@", v, unit) }
-    return "Ahora \(f(last.value)), mínimo \(f(values.min() ?? 0)), máximo \(f(values.max() ?? 0)), en los últimos \(samples.count) puntos"
+    let now = f(last.value), low = f(values.min() ?? 0), high = f(values.max() ?? 0)
+    return String(localized: "Ahora \(now), mínimo \(low), máximo \(high), en los últimos \(samples.count) puntos")
 }
 
 /// Anillo de progreso 0…1. Con `value` nil se dibuja vacío y punteado: el dato no existe.
@@ -89,7 +90,7 @@ struct RingGauge: View {
     var value: Double?
     var tint: Color
     /// Qué mide el anillo, para VoiceOver («Uso de CPU»).
-    var label: String
+    var label: LocalizedStringKey
     var lineWidth: CGFloat = 9
 
     var body: some View {
@@ -105,7 +106,7 @@ struct RingGauge: View {
         }
         .accessibilityElement()
         .accessibilityLabel(label)
-        .accessibilityValue(value.map { Fmt.percent($0 * 100) } ?? "No disponible")
+        .accessibilityValue(value.map { Fmt.percent($0 * 100) } ?? Fmt.unavailable)
     }
 }
 
@@ -113,7 +114,7 @@ struct RingGauge: View {
 struct Sparkline: View {
     var samples: [Sample]
     var tint: Color
-    var label: String
+    var label: LocalizedStringKey
     var unit: String = "%"
     var maxValue: Double? = 100
 
@@ -141,7 +142,7 @@ struct HistoryChart: View {
     var samples: [Sample]
     var tint: Color
     var unit: String
-    var label: String
+    var label: LocalizedStringKey
     var maxValue: Double? = 100
     @ScaledMetric(relativeTo: .body) private var height: CGFloat = 200
 
@@ -175,7 +176,7 @@ struct HistoryChart: View {
 /// Fila «etiqueta — valor» de las pantallas de detalle. Con letra de accesibilidad (muy grande)
 /// pasa a dos líneas para que ni la etiqueta ni el valor se corten.
 struct StatRow: View {
-    var label: String
+    var label: LocalizedStringKey
     var value: String
     var icon: String
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -195,13 +196,16 @@ struct StatRow: View {
 }
 
 enum Fmt {
+    /// Texto para cualquier dato que no existe (nunca se muestra un 0 inventado).
+    static var unavailable: String { String(localized: "No disponible") }
+
     static func percent(_ v: Double?) -> String {
-        guard let v else { return "No disponible" }
+        guard let v else { return Fmt.unavailable }
         return String(format: "%.0f %%", v)
     }
 
     static func bytes(_ v: UInt64?) -> String {
-        guard let v else { return "No disponible" }
+        guard let v else { return Fmt.unavailable }
         return ByteCountFormatter.string(fromByteCount: Int64(v), countStyle: .memory)
     }
 
@@ -209,13 +213,14 @@ enum Fmt {
     static func uptime(_ seconds: TimeInterval) -> String {
         let minutes = Int(seconds / 60)
         let days = minutes / 1440, hours = (minutes % 1440) / 60
-        if days > 0 { return "\(days) \(days == 1 ? "día" : "días"), \(hours) h" }
-        return "\(hours) h \(minutes % 60) min"
+        if days == 1 { return String(localized: "1 día, \(hours) h") }
+        if days > 1 { return String(localized: "\(days) días, \(hours) h") }
+        return String(localized: "\(hours) h \(minutes % 60) min")
     }
 
     static func hours(_ h: Double?) -> String {
-        guard let h else { return "Calculando…" }
+        guard let h else { return String(localized: "Calculando…") }
         let total = Int((h * 60).rounded())
-        return total >= 60 ? "\(total / 60) h \(total % 60) min" : "\(total) min"
+        return total >= 60 ? String(localized: "\(total / 60) h \(total % 60) min") : String(localized: "\(total) min")
     }
 }

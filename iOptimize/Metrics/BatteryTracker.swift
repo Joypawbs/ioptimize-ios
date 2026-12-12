@@ -65,26 +65,3 @@ final class BatteryTracker {
     }
 }
 
-extension ProcessInfo.ThermalState {
-    var label: String {
-        switch self {
-        case .nominal: "Normal"
-        case .fair: "Tibio"
-        case .serious: "Caliente"
-        case .critical: "Crítico"
-        @unknown default: "Desconocido"
-        }
-    }
-}
-
-extension UIDevice.BatteryState {
-    var label: String {
-        switch self {
-        case .charging: "Cargando"
-        case .full: "Llena"
-        case .unplugged: "Con batería"
-        case .unknown: "No disponible"
-        @unknown default: "No disponible"
-        }
-    }
-}

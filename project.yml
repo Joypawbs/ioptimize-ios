@@ -1,15 +1,19 @@
 name: iOptimize
 # Monitor de rendimiento para iOS (Swift + SwiftUI, Liquid Glass). Se genera con XcodeGen.
 options:
+  developmentLanguage: es
   bundleIdPrefix: com.joypawbs.ioptimize
   deploymentTarget:
     iOS: "26.0"   # Liquid Glass existe desde iOS 26; corre igual en iOS 27
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "3"
     SWIFT_VERSION: "5.0"
+    # Textos en Localizable.xcstrings (español base, inglés); el compilador saca las claves del código
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
 targets:
   iOptimize:
     type: application
@@ -21,12 +25,21 @@ targets:
       # Manifiesto de privacidad: va en la raíz del paquete de la app
       - path: iOptimize/PrivacyInfo.xcprivacy
         buildPhase: resources
+      # Código compartido con el widget
+      - path: Shared
+    dependencies:
+      - target: iOptimizeWidget
+    entitlements:
+      path: iOptimize/iOptimize.entitlements
+      properties:
+        # App Group: la app deja ahí la última medición y el widget la lee
+        com.apple.security.application-groups: [group.com.joypawbs.ioptimize]
     info:
       path: iOptimize/Info.plist
       properties:
         CFBundleDisplayName: iOptimize
         CFBundleDevelopmentRegion: es
-        CFBundleLocalizations: [es]
+        CFBundleLocalizations: [es, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
@@ -35,6 +48,9 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         CADisableMinimumFrameDurationOnPhone: true
         ITSAppUsesNonExemptEncryption: false
+        # Solo para el chequeo de hardware; se piden al abrir esa prueba, no al arrancar
+        NSCameraUsageDescription: "iOptimize usa la cámara solo en Diagnóstico, para que veas la imagen de cada cámara y compruebes que funciona. No se graba ni se guarda nada."
+        NSMicrophoneUsageDescription: "iOptimize usa el micrófono solo en Diagnóstico: graba 3 segundos, te los reproduce y los borra, para que compruebes que funciona."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.ioptimize
@@ -42,3 +58,36 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
+
+  iOptimizeWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: iOptimizeWidget
+        excludes:
+          - "PrivacyInfo.xcprivacy"
+      - path: iOptimizeWidget/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Shared
+      # Mismo catálogo de textos que la app (español e inglés)
+      - path: iOptimize/Localizable.xcstrings
+    info:
+      path: iOptimizeWidget/Info.plist
+      properties:
+        CFBundleDisplayName: iOptimize
+        CFBundleDevelopmentRegion: es
+        CFBundleLocalizations: [es, en]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: iOptimizeWidget/iOptimizeWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.joypawbs.ioptimize]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.ioptimize.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES

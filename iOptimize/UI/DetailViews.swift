@@ -83,7 +83,10 @@ private struct GPUDetail: View {
                 StatRow(label: "Chip", value: monitor.gpu?.name ?? "—", icon: "square.stack.3d.up")
                 StatRow(label: "Familia", value: monitor.gpu?.family ?? "—", icon: "tag")
                 StatRow(label: "Cuadros por segundo",
-                        value: monitor.frameRate.map { String(format: "%.0f de %.0f", $0, monitor.maxFrameRate) } ?? "Midiendo…",
+                        value: monitor.frameRate.map { fps in
+                            let now = String(format: "%.0f", fps), top = String(format: "%.0f", monitor.maxFrameRate)
+                            return String(localized: "\(now) de \(top)")
+                        } ?? String(localized: "Midiendo…"),
                         icon: "speedometer")
                 StatRow(label: "Límite recomendado", value: Fmt.bytes(monitor.gpu?.recommendedWorkingSet), icon: "memorychip")
             }
@@ -104,13 +107,17 @@ private struct GPUDetail: View {
                     Text(String(format: "%.0f", result.mops)).font(.system(.largeTitle, design: .rounded, weight: .bold))
                     Text("millones de op/s").foregroundStyle(.secondary)
                 }
-                Text(String(format: "Mediana de %d pasadas: %.1f ms", result.runs.count, result.medianMs))
+                Text("Mediana de \(result.runs.count) pasadas: \(String(format: "%.1f", result.medianMs)) ms")
                     .font(.footnote).foregroundStyle(.secondary)
+                if let bandwidth = result.bandwidthGBs {
+                    Text("Memoria de la GPU: \(String(format: "%.1f", bandwidth)) GB/s")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
             }
             Button {
                 Task { await monitor.runBenchmark() }
             } label: {
-                Label(monitor.benchmarkRunning ? "Midiendo…" : "Medir la GPU", systemImage: "play.fill")
+                Label(monitor.benchmarkRunning ? String(localized: "Midiendo…") : String(localized: "Medir la GPU"), systemImage: "play.fill")
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 4)
             }
@@ -144,13 +151,13 @@ private struct BatteryDetail: View {
         }
 
         VStack(spacing: 12) {
-            StatRow(label: "Nivel", value: b.level.map { Fmt.percent($0 * 100) } ?? "No disponible", icon: "battery.75percent")
+            StatRow(label: "Nivel", value: b.level.map { Fmt.percent($0 * 100) } ?? Fmt.unavailable, icon: "battery.75percent")
             StatRow(label: "Estado", value: b.state.label, icon: "bolt")
             StatRow(label: "Ritmo de descarga",
-                    value: b.state != .unplugged ? "Solo sin cargador" : b.drainPerHour.map { String(format: "%.1f %%/h", $0) } ?? "Calculando…",
+                    value: b.state != .unplugged ? String(localized: "Solo sin cargador") : b.drainPerHour.map { String(format: "%.1f %%/h", $0) } ?? String(localized: "Calculando…"),
                     icon: "chart.line.downtrend.xyaxis")
             StatRow(label: "Tiempo restante", value: b.state != .unplugged ? "—" : Fmt.hours(b.hoursLeft), icon: "hourglass")
-            StatRow(label: "Modo de bajo consumo", value: b.lowPowerMode ? "Activado" : "Desactivado", icon: "leaf")
+            StatRow(label: "Modo de bajo consumo", value: b.lowPowerMode ? String(localized: "Activado") : String(localized: "Desactivado"), icon: "leaf")
             StatRow(label: "Temperatura", value: b.thermal.label, icon: "thermometer.medium")
         }
         .glassCard()

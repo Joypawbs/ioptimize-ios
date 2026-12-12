@@ -8,7 +8,7 @@ func modelIdentifier() -> String {
     // En el simulador utsname devuelve la arquitectura del Mac («arm64»); el modelo simulado
     // viene en una variable de entorno.
     if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] {
-        return simulated + " (simulador)"
+        return String(localized: "\(simulated) (simulador)")
     }
     var info = utsname()
     uname(&info)

@@ -20,12 +20,15 @@ struct GPUBenchmarkResult {
     /// Tiempo de GPU de la pasada mediana, en milisegundos.
     var medianMs: Double
     var runs: [Double]
+    /// Ancho de banda de memoria de la GPU en GB/s (copia de un búfer grande), si se pudo medir.
+    var bandwidthGBs: Double? = nil
 }
 
 final class GPUProbe {
     let device: MTLDevice?
     private let queue: MTLCommandQueue?
     private let pipeline: MTLComputePipelineState?
+    private let copyPipeline: MTLComputePipelineState?
 
     // Cada hilo repite fma + sin: trabajo puramente aritmético, sin depender de la memoria.
     private static let source = """
@@ -41,6 +44,12 @@ final class GPUProbe {
         }
         datos[id] = v;
     }
+    // Lee y escribe un búfer grande: aquí manda la memoria, no la aritmética.
+    kernel void copia(device const float4 *origen [[buffer(0)]],
+                      device float4 *destino [[buffer(1)]],
+                      uint id [[thread_position_in_grid]]) {
+        destino[id] = origen[id] * 1.0001f;
+    }
     """
 
     init() {
@@ -48,13 +57,13 @@ final class GPUProbe {
         let device = MTLCreateSystemDefaultDevice()
         self.device = device
         queue = device?.makeCommandQueue()
-        if let device,
-           let library = try? device.makeLibrary(source: Self.source, options: nil),
-           let function = library.makeFunction(name: "sonda") {
-            pipeline = try? device.makeComputePipelineState(function: function)
-        } else {
-            pipeline = nil
+        let library = device.flatMap { try? $0.makeLibrary(source: Self.source, options: nil) }
+        func make(_ name: String) -> MTLComputePipelineState? {
+            guard let device, let function = library?.makeFunction(name: name) else { return nil }
+            return try? device.makeComputePipelineState(function: function)
         }
+        pipeline = make("sonda")
+        copyPipeline = make("copia")
     }
 
     var info: GPUInfo? {
@@ -68,7 +77,7 @@ final class GPUProbe {
     private static func familyName(_ device: MTLDevice) -> String {
         let families: [(MTLGPUFamily, String)] = [
             // .apple9 es la familia más nueva que todo SDK de iOS 26 conoce: más nueva se muestra como «9 o superior».
-            (.apple9, "Apple 9 o superior"), (.apple8, "Apple 8"),
+            (.apple9, String(localized: "Apple 9 o superior")), (.apple8, "Apple 8"),
             (.apple7, "Apple 7"), (.apple6, "Apple 6"),
         ]
         return families.first { device.supportsFamily($0.0) }?.1 ?? "Apple"
@@ -79,29 +88,65 @@ final class GPUProbe {
     func benchmark(warmUp: Int = 2, runs: Int = 7) async -> GPUBenchmarkResult? {
         let threads = 65_536
         let loops: UInt32 = 2_048
-        for _ in 0..<warmUp { _ = await gpuTime(threads: threads, loops: loops) }
+        let times = await medianTimes(warmUp: warmUp, runs: runs) { await self.computeTime(threads: threads, loops: loops) }
+        guard let median = Self.median(times) else { return nil }
+        let ops = Double(threads) * Double(loops) * 3 // fma cuenta como 2, sin como 1
+        var result = GPUBenchmarkResult(mops: ops / median / 1_000_000, medianMs: median * 1000, runs: times.map { $0 * 1000 })
+
+        // 64 MB de origen y 64 MB de destino: más que las cachés de la GPU, así se mide la memoria
+        let vectors = 4_194_304 // float4 de 16 bytes
+        let copies = await medianTimes(warmUp: warmUp, runs: runs) { await self.copyTime(vectors: vectors) }
+        if let copyMedian = Self.median(copies) {
+            let bytes = Double(vectors) * 16 * 2 // cada byte se lee y se escribe
+            result.bandwidthGBs = bytes / copyMedian / 1_000_000_000
+        }
+        return result
+    }
+
+    private func medianTimes(warmUp: Int, runs: Int, _ measure: () async -> Double?) async -> [Double] {
+        for _ in 0..<warmUp { _ = await measure() }
         var times: [Double] = []
         for _ in 0..<runs {
-            if let t = await gpuTime(threads: threads, loops: loops) { times.append(t) }
+            if let t = await measure() { times.append(t) }
         }
-        guard !times.isEmpty else { return nil }
-        let sorted = times.sorted()
-        let median = sorted[sorted.count / 2]
-        let ops = Double(threads) * Double(loops) * 3 // fma cuenta como 2, sin como 1
-        return GPUBenchmarkResult(mops: ops / median / 1_000_000, medianMs: median * 1000, runs: times.map { $0 * 1000 })
+        return times
+    }
+
+    private static func median(_ values: [Double]) -> Double? {
+        values.isEmpty ? nil : values.sorted()[values.count / 2]
+    }
+
+    private func computeTime(threads: Int, loops: UInt32) async -> Double? {
+        guard let device, let pipeline,
+              let buffer = device.makeBuffer(length: threads * MemoryLayout<Float>.stride, options: .storageModePrivate)
+        else { return nil }
+        var loopCount = loops
+        return await gpuTime(pipeline: pipeline, threads: threads) { encoder in
+            encoder.setBuffer(buffer, offset: 0, index: 0)
+            encoder.setBytes(&loopCount, length: MemoryLayout<UInt32>.size, index: 1)
+        }
+    }
+
+    private func copyTime(vectors: Int) async -> Double? {
+        guard let device, let copyPipeline,
+              let source = device.makeBuffer(length: vectors * 16, options: .storageModePrivate),
+              let destination = device.makeBuffer(length: vectors * 16, options: .storageModePrivate)
+        else { return nil }
+        return await gpuTime(pipeline: copyPipeline, threads: vectors) { encoder in
+            encoder.setBuffer(source, offset: 0, index: 0)
+            encoder.setBuffer(destination, offset: 0, index: 1)
+        }
     }
 
     /// Segundos que la GPU estuvo ejecutando el trabajo, según sus propios relojes
     /// (gpuStartTime/gpuEndTime), sin contar la espera en cola ni el tiempo de la CPU.
-    private func gpuTime(threads: Int, loops: UInt32) async -> Double? {
-        guard let device, let queue, let pipeline,
-              let buffer = device.makeBuffer(length: threads * MemoryLayout<Float>.stride, options: .storageModePrivate),
+    private func gpuTime(pipeline: MTLComputePipelineState, threads: Int,
+                         bind: (MTLComputeCommandEncoder) -> Void) async -> Double? {
+        guard let queue,
               let commands = queue.makeCommandBuffer(),
               let encoder = commands.makeComputeCommandEncoder() else { return nil }
-        var loopCount = loops
         encoder.setComputePipelineState(pipeline)
-        encoder.setBuffer(buffer, offset: 0, index: 0)
-        encoder.setBytes(&loopCount, length: MemoryLayout<UInt32>.size, index: 1)
+        bind(encoder)
         let width = min(pipeline.maxTotalThreadsPerThreadgroup, 256)
         encoder.dispatchThreads(MTLSize(width: threads, height: 1, depth: 1),
                                 threadsPerThreadgroup: MTLSize(width: width, height: 1, depth: 1))

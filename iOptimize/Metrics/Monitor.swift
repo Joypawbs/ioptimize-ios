@@ -13,9 +13,9 @@ enum SamplingSpeed: Double, CaseIterable, Identifiable {
     var id: Double { rawValue }
     var label: String {
         switch self {
-        case .fast: "Cada 1 s"
-        case .normal: "Cada 2 s"
-        case .saver: "Cada 5 s (ahorro)"
+        case .fast: String(localized: "Cada 1 s")
+        case .normal: String(localized: "Cada 2 s")
+        case .saver: String(localized: "Cada 5 s (ahorro)")
         }
     }
 }
@@ -59,7 +59,11 @@ final class Monitor {
     private let frameMeter = FrameRateMeter()
     private var loop: Task<Void, Never>?
 
-    init() {
+    private let history: HistoryStore?
+    private let widgetSync = WidgetSync()
+
+    init(history: HistoryStore? = nil) {
+        self.history = history
         batteryTracker = BatteryTracker()
         battery = batteryTracker.read()
         frameMeter.onUpdate = { [weak self] fps in
@@ -107,6 +111,8 @@ final class Monitor {
         if let level = battery.level { append(&batteryHistory, now, level * 100) }
         gpu = probe.info
         if let gpu { append(&gpuMemoryHistory, now, Double(gpu.allocatedBytes) / 1_048_576) }
+        history?.recordIfDue(battery: battery, memory: memory, storage: storage, now: now)
+        widgetSync.update(battery: battery, storage: storage, now: now)
     }
 
     private func append(_ history: inout [Sample], _ date: Date, _ value: Double) {

@@ -1,0 +1,36 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "Cómo está mi iPhone en ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How is my iPhone in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Estado del iPhone en ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone status in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Revisa mi iPhone con ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check my iPhone with ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

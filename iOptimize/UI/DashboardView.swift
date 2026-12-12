@@ -8,8 +8,8 @@ enum MetricKind: String, Hashable, CaseIterable {
         switch self {
         case .cpu: "CPU"
         case .gpu: "GPU"
-        case .battery: "Batería"
-        case .memory: "Memoria"
+        case .battery: String(localized: "Batería")
+        case .memory: String(localized: "Memoria")
         }
     }
 
@@ -71,6 +71,13 @@ struct DashboardView: View {
             }
             .background { AppBackground() }
             .navigationTitle("iOptimize")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink { HistoryView() } label: {
+                        Label("Historial", systemImage: "clock.arrow.circlepath")
+                    }
+                }
+            }
             .navigationDestination(for: MetricKind.self) { kind in
                 MetricDetailView(kind: kind)
                     .navigationTransition(.zoom(sourceID: kind, in: zoom))
@@ -113,9 +120,9 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Este iPhone", systemImage: "iphone").font(.headline)
             StatRow(label: "Modelo", value: model, icon: "number")
-            StatRow(label: "Chip", value: monitor.gpu?.name ?? "No disponible", icon: "cpu")
+            StatRow(label: "Chip", value: monitor.gpu?.name ?? Fmt.unavailable, icon: "cpu")
             StatRow(label: "Sistema", value: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)", icon: "apple.logo")
-            StatRow(label: "Espacio total", value: monitor.storage.map { Fmt.bytes(UInt64(max($0.total, 0))) } ?? "No disponible", icon: "internaldrive")
+            StatRow(label: "Espacio total", value: monitor.storage.map { Fmt.bytes(UInt64(max($0.total, 0))) } ?? Fmt.unavailable, icon: "internaldrive")
         }
         .glassCard()
     }
@@ -152,7 +159,7 @@ struct MetricCard: View {
     let kind: MetricKind
     @ScaledMetric(relativeTo: .title2) private var ringSize: CGFloat = 52
 
-    private var ringLabel: String {
+    private var ringLabel: LocalizedStringKey {
         switch kind {
         case .cpu: "Uso de CPU"
         case .gpu: "Cuadros por segundo respecto al máximo"
@@ -206,16 +213,16 @@ struct MetricCard: View {
         case .battery: monitor.battery.level.map { Fmt.percent($0 * 100) } ?? "—"
         // La interfaz la dibuja iOS fuera de la app, así que su memoria de GPU suele ser 0:
         // en la tarjeta se muestra la prueba de rendimiento, que sí dice algo útil.
-        case .gpu: monitor.hasGPU ? (monitor.benchmark.map { String(format: "%.0f Mop/s", $0.mops) } ?? "Medir") : "—"
+        case .gpu: monitor.hasGPU ? (monitor.benchmark.map { String(format: "%.0f Mop/s", $0.mops) } ?? String(localized: "Medir")) : "—"
         }
     }
 
     private var caption: String {
         switch kind {
-        case .cpu: monitor.cpu == nil ? "Midiendo…" : "\(monitor.cpu?.cores.count ?? 0) núcleos"
-        case .memory: monitor.memory.map { "de \(Fmt.bytes($0.total))" } ?? "No disponible"
-        case .battery: monitor.battery.level == nil ? "No disponible" : monitor.battery.state.label
-        case .gpu: monitor.gpu?.family ?? "No disponible"
+        case .cpu: monitor.cpu == nil ? String(localized: "Midiendo…") : String(localized: "\(monitor.cpu?.cores.count ?? 0) núcleos")
+        case .memory: monitor.memory.map { String(localized: "de \(Fmt.bytes($0.total))") } ?? Fmt.unavailable
+        case .battery: monitor.battery.level == nil ? Fmt.unavailable : monitor.battery.state.label
+        case .gpu: monitor.gpu?.family ?? Fmt.unavailable
         }
     }
 

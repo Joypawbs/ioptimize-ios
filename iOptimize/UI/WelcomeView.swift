@@ -17,7 +17,7 @@ struct WelcomeView: View {
             Button {
                 if page == 0 { withAnimation { page = 1 } } else { onFinish() }
             } label: {
-                Text(page == 0 ? "Siguiente" : "Empezar")
+                (page == 0 ? Text("Siguiente") : Text("Empezar"))
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
@@ -49,7 +49,7 @@ struct WelcomeView: View {
         }
     }
 
-    private func screen<Content: View>(icon: String, title: String, @ViewBuilder content: () -> Content) -> some View {
+    private func screen<Content: View>(icon: String, title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Image(systemName: icon)
@@ -66,7 +66,7 @@ struct WelcomeView: View {
         }
     }
 
-    private func item(_ icon: String, _ title: String, _ detail: String) -> some View {
+    private func item(_ icon: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
                 .font(.title3)
