@@ -20,7 +20,7 @@ enum ScreenshotRoute: String, Identifiable {
         case .informe:
             ReportPreview()
         case .diagnostico:
-            DiagnosticsView()
+            TestsView()
         case .rendimiento:
             NavigationStack { BenchmarkView() }
         case .calor:

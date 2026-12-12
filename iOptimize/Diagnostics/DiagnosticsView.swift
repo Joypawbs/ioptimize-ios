@@ -1,9 +1,10 @@
 import SwiftUI
 import UIKit
 
-/// Pestaña Diagnóstico: dos recorridos guiados (hardware y sensores), una prueba por pantalla,
-/// con el resumen al final. La persona marca cada prueba; la app no adivina.
-struct DiagnosticsView: View {
+/// Pestaña Pruebas: todo lo que se corre a propósito. Arriba las mediciones (rendimiento, calor e
+/// internet); abajo los dos recorridos guiados (hardware y sensores), una prueba por pantalla, con
+/// el resumen al final. En esos la persona marca cada prueba; la app no adivina.
+struct TestsView: View {
     @State private var hardware = DiagnosticsModel()
     @State private var sensors = DiagnosticsModel()
     @State private var running: [HardwareTest]?
@@ -13,6 +14,15 @@ struct DiagnosticsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label("Medir", systemImage: "speedometer").font(.headline).padding(.bottom, 6)
+                        testLink("Rendimiento", detail: "CPU, GPU y almacenamiento, con puntuación", icon: "speedometer", tint: Theme.gpu) { BenchmarkView() }
+                        Divider()
+                        testLink("Calor sostenido", detail: "5 minutos de GPU para ver si el iPhone se frena al calentarse", icon: "thermometer.sun", tint: Theme.temperature) { SustainedTestView() }
+                        Divider()
+                        testLink("Internet", detail: "Latencia, descarga y subida; solo si la inicias", icon: "network", tint: Theme.memory) { InternetTestView() }
+                    }
+                    .glassCard()
                     section(title: "Hardware", icon: "iphone",
                             text: "Revisa pantalla, multitáctil, altavoces, micrófono, vibración y cámaras. En cada prueba tú decides si funciona o falla.",
                             model: hardware, tests: HardwareTest.hardware)
@@ -41,13 +51,32 @@ struct DiagnosticsView: View {
                 .padding(.bottom, 24)
             }
             .background { AppBackground() }
-            .navigationTitle("Diagnóstico")
+            .navigationTitle("Pruebas")
             .fullScreenCover(isPresented: Binding(get: { running != nil }, set: { if !$0 { running = nil } })) {
                 if let tests = running {
                     GuidedChecklist(model: tests == HardwareTest.sensors ? sensors : hardware, tests: tests) { running = nil }
                 }
             }
         }
+    }
+
+    private func testLink<Destination: View>(_ title: LocalizedStringKey, detail: LocalizedStringKey, icon: String, tint: Color,
+                                             @ViewBuilder destination: @escaping () -> Destination) -> some View {
+        NavigationLink(destination: destination) {
+            HStack(spacing: 14) {
+                Image(systemName: icon).font(.title3).foregroundStyle(tint).frame(width: 30).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.body.weight(.semibold))
+                    Text(detail).font(.footnote).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+            }
+            .padding(.vertical, 8)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
     }
 
     private func section(title: LocalizedStringKey, icon: String, text: LocalizedStringKey,

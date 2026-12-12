@@ -181,6 +181,16 @@
         }
       }
     },
+    "5 minutos de GPU para ver si el iPhone se frena al calentarse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 minutes of GPU work to see if the iPhone slows down as it heats up"
+          }
+        }
+      }
+    },
     "7 días": {
       "localizations": {
         "en": {
@@ -811,6 +821,16 @@
         }
       }
     },
+    "CPU, GPU y almacenamiento, con puntuación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU, GPU and storage, with a score"
+          }
+        }
+      }
+    },
     "Cable": {
       "localizations": {
         "en": {
@@ -1081,6 +1101,16 @@
         }
       }
     },
+    "Consejos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips"
+          }
+        }
+      }
+    },
     "Contactos": {
       "localizations": {
         "en": {
@@ -1287,16 +1317,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stopped"
-          }
-        }
-      }
-    },
-    "Diagnóstico": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diagnostics"
           }
         }
       }
@@ -2131,6 +2151,16 @@
         }
       }
     },
+    "Latencia, descarga y subida; solo si la inicias": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latency, download and upload; only if you start it"
+          }
+        }
+      }
+    },
     "Latitud": {
       "localizations": {
         "en": {
@@ -2911,16 +2941,6 @@
         }
       }
     },
-    "Optimizar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Optimize"
-          }
-        }
-      }
-    },
     "Otra conexión": {
       "localizations": {
         "en": {
@@ -2981,12 +3001,12 @@
         }
       }
     },
-    "Por eso **Optimizar** revisa los datos y te dice qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.": {
+    "Por eso **Consejos** revisa los datos y te dice qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That's why **Optimize** reviews the data and tells you what's slowing your iPhone down and where in Settings to fix it. There are no fake \"speed up\" buttons."
+            "value": "That's why **Tips** reviews the data and tells you what's slowing your iPhone down and where in Settings to fix it. There are no fake \"speed up\" buttons."
           }
         }
       }
@@ -3117,6 +3137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Incomplete test"
+          }
+        }
+      }
+    },
+    "Pruebas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tests"
           }
         }
       }

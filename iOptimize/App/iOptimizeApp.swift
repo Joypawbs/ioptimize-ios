@@ -49,11 +49,14 @@ struct RootView: View {
             Tab("Hoy", systemImage: "gauge.with.dots.needle.67percent", value: AppTab.hoy) {
                 DashboardView()
             }
-            Tab("Optimizar", systemImage: "wand.and.sparkles", value: AppTab.optimizar) {
-                OptimizeView()
+            Tab("Pruebas", systemImage: "checklist", value: AppTab.pruebas) {
+                TestsView()
             }
-            Tab("Diagnóstico", systemImage: "stethoscope", value: AppTab.diagnostico) {
-                DiagnosticsView()
+            Tab("Historial", systemImage: "clock.arrow.circlepath", value: AppTab.historial) {
+                NavigationStack { HistoryView() }
+            }
+            Tab("Consejos", systemImage: "lightbulb", value: AppTab.consejos) {
+                OptimizeView()
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
@@ -67,7 +70,7 @@ struct RootView: View {
             switch destination {
             case .hoy: tab = .hoy
             case .prueba:
-                tab = .optimizar
+                tab = .pruebas
                 benchmarkFromControl = true
             }
         }
@@ -77,4 +80,4 @@ struct RootView: View {
     }
 }
 
-enum AppTab: Hashable { case hoy, optimizar, diagnostico }
+enum AppTab: Hashable { case hoy, pruebas, historial, consejos }

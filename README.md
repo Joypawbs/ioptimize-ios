@@ -19,7 +19,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Widget | Pequeño y mediano (también en StandBy), y círculo y rectángulo en la pantalla bloqueada: batería, espacio libre y temperatura de la última medición (App Group) | El widget no mide: muestra cuándo se midió |
 | Siri y Atajos | App Intent «Estado del iPhone» con el resumen del Advisor; frases en español e inglés | Sin historial de CPU, esa regla no aplica |
 | Informe | Texto y PDF (ImageRenderer) con el estado y las recomendaciones, por ShareLink | Solo sale del iPhone si tú lo envías |
-| Diagnóstico | Hardware (píxeles, multitáctil, altavoces y micrófono, vibración, cámaras) y Sensores (acelerómetro, giroscopio, brújula, barómetro, GPS, micrófono, Face ID), una prueba por pantalla; tú marcas «funciona» o «falla» | Cada permiso se pide solo al abrir su prueba |
+| Pruebas › Diagnóstico | Hardware (píxeles, multitáctil, altavoces y micrófono, vibración, cámaras) y Sensores (acelerómetro, giroscopio, brújula, barómetro, GPS, micrófono, Face ID), una prueba por pantalla; tú marcas «funciona» o «falla» | Cada permiso se pide solo al abrir su prueba |
 | Rendimiento | CPU (un núcleo y todos), GPU (cálculo y memoria) y almacenamiento (archivo de 512 MB); puntuación por media geométrica guardada en SwiftData | Solo compara con pruebas anteriores de este iPhone; sin cifras de otros modelos |
 | Nota del iPhone | 0 a 100 en Hoy: resta por temperatura, espacio, memoria, días sin reiniciar y descarga, con los umbrales del Advisor | Muestra las tres razones que más pesan |
 | Centro de control | Dos controles (ControlWidget): abrir Hoy o empezar la prueba de rendimiento, con un App Intent | El destino pasa por el App Group |
@@ -37,6 +37,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Avisos | Descarga o temperatura fuera de tu promedio de 30 días (media + 2 desviaciones) | Compara solo con tu propio historial |
 | Comprar o vender | Hardware, sensores y rendimiento seguidos, y un PDF con el informe más esos resultados | Lo de hardware y sensores lo marca quien hace la prueba |
 | iCloud | SwiftData con CloudKit privado; opcional y apagado por defecto | Solo en compilaciones firmadas con un equipo de Apple |
+| Navegación 2.0 | Cuatro pestañas: Hoy, Pruebas (rendimiento, calor, internet, hardware y sensores), Historial y Consejos | — |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».
@@ -44,7 +45,7 @@ Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparen
 ## Qué NO puede hacer (límites de iOS)
 
 Ninguna app de la App Store puede ver el consumo por app, el % de GPU del sistema, la salud o los ciclos de la batería,
-ni cerrar apps, liberar su RAM o activar el Modo de bajo consumo. Por eso **Optimizar** revisa los datos y te dice
+ni cerrar apps, liberar su RAM o activar el Modo de bajo consumo. Por eso **Consejos** revisa los datos y te dice
 qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.
 
 ## Ícono
@@ -63,7 +64,7 @@ hora de arranque y UserDefaults).
 iOptimize/App        iOptimizeApp (ciclo de vida, pestañas)
 iOptimize/Metrics    SystemMetrics (CPU/memoria/almacenamiento), GPUProbe (Metal), BatteryTracker, Monitor
 iOptimize/Optimize   Advisor (recomendaciones)
-iOptimize/UI         Glass (fondo, tarjetas, gráficas), Dashboard, detalles, Optimizar
+iOptimize/UI         Glass (fondo, tarjetas, gráficas), Hoy, detalles, Consejos
 ```
 
 ## Compilar
