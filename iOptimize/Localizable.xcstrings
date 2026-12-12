@@ -231,6 +231,16 @@
         }
       }
     },
+    "Abrir Ajustes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
     "Abrir Hoy": {
       "localizations": {
         "en": {
@@ -367,6 +377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings › Battery › Low Power Mode"
+          }
+        }
+      }
+    },
+    "Ajustes › Face ID y código": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings › Face ID & Passcode"
           }
         }
       }
@@ -881,6 +901,16 @@
         }
       }
     },
+    "Configura %@ para desbloquear más rápido sin bajar la seguridad.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up %@ to unlock faster without lowering security."
+          }
+        }
+      }
+    },
     "Crítico": {
       "localizations": {
         "en": {
@@ -927,6 +957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cameras"
+          }
+        }
+      }
+    },
+    "Código de bloqueo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passcode"
           }
         }
       }
@@ -1077,6 +1117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your iPhone is hot or in Low Power Mode: the result will be lower than usual."
+          }
+        }
+      }
+    },
+    "El iPhone está protegido con código y %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iPhone is protected with a passcode and %@."
           }
         }
       }
@@ -1351,12 +1401,32 @@
         }
       }
     },
+    "Face ID o Touch ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID or Touch ID"
+          }
+        }
+      }
+    },
     "Falla": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Fails"
+          }
+        }
+      }
+    },
+    "Falta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing"
           }
         }
       }
@@ -2441,6 +2511,16 @@
         }
       }
     },
+    "Optic ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optic ID"
+          }
+        }
+      }
+    },
     "Optimizar": {
       "localizations": {
         "en": {
@@ -3011,6 +3091,16 @@
         }
       }
     },
+    "Seguridad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security"
+          }
+        }
+      }
+    },
     "Sensores": {
       "localizations": {
         "en": {
@@ -3057,6 +3147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No connection"
+          }
+        }
+      }
+    },
+    "Sin código, cualquiera que tome el iPhone puede ver tus datos, y Apple Pay y otras funciones no están protegidas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a passcode, anyone who picks up your iPhone can see your data, and Apple Pay and other features aren't protected."
           }
         }
       }
@@ -3411,6 +3511,16 @@
         }
       }
     },
+    "Touch ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch ID"
+          }
+        }
+      }
+    },
     "Trasera": {
       "localizations": {
         "en": {
@@ -3587,6 +3697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "battery_pct"
+          }
+        }
+      }
+    },
+    "código": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "passcode"
           }
         }
       }

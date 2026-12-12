@@ -29,6 +29,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Calor sostenido | 5 min de carga en la GPU; cada 10 s anota thermalState y Mop/s, y compara el final con el inicio | Pantalla encendida durante la prueba |
 | Actividad en vivo | ActivityKit en la pantalla bloqueada y la Dynamic Island mientras corren la prueba de rendimiento o la de calor | Local, sin push; se apaga en Ajustes › iOptimize |
 | Prueba de internet | Latencia, descarga y subida con URLSession contra speed.cloudflare.com | Opcional y desactivada hasta que la inicias; único uso de la red junto con iCloud |
+| Seguridad | LAContext: si hay código de bloqueo y Face ID o Touch ID configurado, con enlace a Ajustes | Solo consulta; no pide autenticarse |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

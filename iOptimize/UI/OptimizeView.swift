@@ -20,6 +20,8 @@ struct OptimizeView: View {
                     }
                     .animation(.smooth, value: items.map(\.id))
 
+                    SecurityCard()
+
                     NavigationLink {
                         BenchmarkView()
                     } label: {
