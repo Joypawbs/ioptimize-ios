@@ -181,6 +181,16 @@
         }
       }
     },
+    "Actívalo en Ajustes › iOptimize › Cámara para esta prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Camera for this test."
+          }
+        }
+      }
+    },
     "Ahora %@, mínimo %@, máximo %@, en los últimos %lld puntos": {
       "localizations": {
         "en": {
@@ -257,6 +267,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Storage"
+          }
+        }
+      }
+    },
+    "Altavoces y micrófono": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speakers and microphone"
+          }
+        }
+      }
+    },
+    "Ambos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both"
           }
         }
       }
@@ -501,6 +531,36 @@
         }
       }
     },
+    "Cámaras": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cameras"
+          }
+        }
+      }
+    },
+    "Dedos ahora: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fingers now: %lld"
+          }
+        }
+      }
+    },
+    "Derecha": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right"
+          }
+        }
+      }
+    },
     "Desactivado": {
       "localizations": {
         "en": {
@@ -527,6 +587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Since it was last turned on"
+          }
+        }
+      }
+    },
+    "Diagnóstico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics"
           }
         }
       }
@@ -581,6 +651,16 @@
         }
       }
     },
+    "Empezar chequeo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start check"
+          }
+        }
+      }
+    },
     "En uso": {
       "localizations": {
         "en": {
@@ -597,6 +677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "It's normal for iOS to use almost all the memory: it keeps apps open so you can return to them quickly, and frees it on its own when needed."
+          }
+        }
+      }
+    },
+    "Escucha el tono por cada altavoz. Luego graba unos segundos y escúchalos: la grabación no se guarda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to the tone on each speaker. Then record a few seconds and listen back: the recording isn't saved."
           }
         }
       }
@@ -671,12 +761,32 @@
         }
       }
     },
+    "Este dispositivo no tiene cámaras que probar (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no cameras to test (for example, the simulator)."
+          }
+        }
+      }
+    },
     "Este iPhone": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This iPhone"
+          }
+        }
+      }
+    },
+    "Falla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fails"
           }
         }
       }
@@ -701,6 +811,26 @@
         }
       }
     },
+    "Frontal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front"
+          }
+        }
+      }
+    },
+    "Funciona": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works"
+          }
+        }
+      }
+    },
     "GPU": {
       "localizations": {
         "en": {
@@ -717,6 +847,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "GPU unavailable"
+          }
+        }
+      }
+    },
+    "Gira el iPhone en horizontal para distinguir los dos altavoces.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn your iPhone sideways to tell the two speakers apart."
+          }
+        }
+      }
+    },
+    "Grabando 3 s…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording 3 s…"
+          }
+        }
+      }
+    },
+    "Grabar 3 s y escuchar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record 3 s and listen"
           }
         }
       }
@@ -801,12 +961,32 @@
         }
       }
     },
+    "Izquierda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left"
+          }
+        }
+      }
+    },
     "Las apps se recargarán al volver a ellas. Reiniciar el iPhone de vez en cuando vacía la memoria por completo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Apps will reload when you go back to them. Restarting your iPhone now and then clears memory completely."
+          }
+        }
+      }
+    },
+    "Listo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -971,6 +1151,16 @@
         }
       }
     },
+    "Mira la imagen de cada cámara. Debe verse nítida, sin manchas ni negro.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at the image from each camera. It should be sharp, with no spots or black areas."
+          }
+        }
+      }
+    },
     "Modelo": {
       "localizations": {
         "en": {
@@ -997,6 +1187,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low Power Mode is on"
+          }
+        }
+      }
+    },
+    "Muestra de color": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color sample"
+          }
+        }
+      }
+    },
+    "Multitáctil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi-touch"
+          }
+        }
+      }
+    },
+    "Máximo a la vez: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most at once: %lld"
           }
         }
       }
@@ -1071,6 +1291,16 @@
         }
       }
     },
+    "No hay cámaras": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cameras"
+          }
+        }
+      }
+    },
     "No se ve nada frenando el iPhone ahora mismo.": {
       "localizations": {
         "en": {
@@ -1117,6 +1347,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Active cores"
+          }
+        }
+      }
+    },
+    "Omitida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped"
+          }
+        }
+      }
+    },
+    "Omitir esta prueba": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip this test"
           }
         }
       }
@@ -1171,6 +1421,16 @@
         }
       }
     },
+    "Pon varios dedos a la vez y muévelos. Cada dedo debe tener su círculo y seguirlo sin saltos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place several fingers at once and move them. Each finger should get its own circle that follows it smoothly."
+          }
+        }
+      }
+    },
     "Por eso **Optimizar** revisa los datos y te dice qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.": {
       "localizations": {
         "en": {
@@ -1207,6 +1467,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Performance test"
+          }
+        }
+      }
+    },
+    "Píxeles de la pantalla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display pixels"
           }
         }
       }
@@ -1281,12 +1551,42 @@
         }
       }
     },
+    "Repetir chequeo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run check again"
+          }
+        }
+      }
+    },
+    "Reproduciendo…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playing…"
+          }
+        }
+      }
+    },
     "Resume cómo está el iPhone según iOptimize.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Summarizes how your iPhone is doing, according to iOptimize."
+          }
+        }
+      }
+    },
+    "Resumen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summary"
           }
         }
       }
@@ -1311,12 +1611,32 @@
         }
       }
     },
+    "Revisa pantalla, multitáctil, altavoces, micrófono, vibración y cámaras. En cada prueba tú decides si funciona o falla.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the display, multi-touch, speakers, microphone, vibration and cameras. In each test, you decide whether it works or fails."
+          }
+        }
+      }
+    },
     "Ritmo de descarga": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Drain rate"
+          }
+        }
+      }
+    },
+    "Salir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit"
           }
         }
       }
@@ -1371,6 +1691,16 @@
         }
       }
     },
+    "Si algo falla, prueba otra vez tras reiniciar el iPhone. Si sigue fallando, consulta con Apple o un servicio técnico autorizado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If something fails, try again after restarting your iPhone. If it still fails, contact Apple or an authorized service provider."
+          }
+        }
+      }
+    },
     "Siguiente": {
       "localizations": {
         "en": {
@@ -1381,12 +1711,52 @@
         }
       }
     },
+    "Siguiente cámara (%lld de %lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next camera (%1$lld of %2$lld)"
+          }
+        }
+      }
+    },
     "Sin datos todavía": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No data yet"
+          }
+        }
+      }
+    },
+    "Sin hacer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not done"
+          }
+        }
+      }
+    },
+    "Sin permiso de cámara": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No camera permission"
+          }
+        }
+      }
+    },
+    "Sin permiso de micrófono: actívalo en Ajustes › iOptimize › Micrófono para esta prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No microphone permission: turn it on in Settings › iOptimize › Microphone for this test."
           }
         }
       }
@@ -1501,6 +1871,26 @@
         }
       }
     },
+    "Toca el botón y fíjate si el iPhone vibra con cada golpe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the button and check that your iPhone vibrates each time."
+          }
+        }
+      }
+    },
+    "Toca la pantalla para cambiar de color. Busca puntos que no cambien, manchas o líneas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the screen to change color. Look for dots that don't change, blotches or lines."
+          }
+        }
+      }
+    },
     "Todavía no hay historial": {
       "localizations": {
         "en": {
@@ -1547,6 +1937,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Total"
+          }
+        }
+      }
+    },
+    "Trasera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
           }
         }
       }
@@ -1617,6 +2017,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Value"
+          }
+        }
+      }
+    },
+    "Ver a pantalla completa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View full screen"
+          }
+        }
+      }
+    },
+    "Vibración": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibration"
+          }
+        }
+      }
+    },
+    "Vibrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibrate"
+          }
+        }
+      }
+    },
+    "Vista de la cámara": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera view"
           }
         }
       }

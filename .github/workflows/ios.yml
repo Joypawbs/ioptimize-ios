@@ -33,6 +33,10 @@ jobs:
           ls build/device/Build/Products/Release-iphoneos/iOptimize.app/Assets.car >/dev/null || { echo "::error::Falta el catálogo de recursos (ícono) en la app"; exit 1; }
           APP=build/device/Build/Products/Release-iphoneos/iOptimize.app
           plutil -lint "$APP/PrivacyInfo.xcprivacy" || { echo "::error::Falta el manifiesto de privacidad en la app"; exit 1; }
+          for K in NSCameraUsageDescription NSMicrophoneUsageDescription; do
+            /usr/libexec/PlistBuddy -c "Print :$K" "$APP/Info.plist" >/dev/null || { echo "::error::Falta el texto del permiso $K"; exit 1; }
+          done
+          ls "$APP/en.lproj/InfoPlist.strings" >/dev/null || { echo "::error::Faltan los textos de permisos en inglés"; exit 1; }
           # Firma ad hoc con los permisos (App Group) para que AltStore o Sideloadly los registren
           # al volver a firmar; sin esto el widget no podría leer la medición de la app.
           APPEX="$APP/PlugIns/iOptimizeWidget.appex"
@@ -56,20 +60,20 @@ jobs:
           mkdir -p capturas
           # Primera apertura: la hoja de bienvenida
           xcrun simctl ui "$SIM" appearance light
-          xcrun simctl launch "$SIM" com.joypawbs.ioptimize
+          xcrun simctl launch "$SIM" com.joypawbs.ioptimize -AppleLanguages "(es)" -AppleLocale es_DO
           sleep 6
           xcrun simctl io "$SIM" screenshot "capturas/bienvenida.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/bienvenida.png"
           for MODO in light dark; do
             xcrun simctl ui "$SIM" appearance $MODO
             xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
-            xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES
+            xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -AppleLanguages "(es)" -AppleLocale es_DO
             sleep 12   # varias mediciones para que haya gráficas
             xcrun simctl io "$SIM" screenshot "capturas/panel-$MODO.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/panel-$MODO.png"
           done
           # Pantallas internas que no se alcanzan sin tocar (el CI no puede tocar)
-          for P in historial widget informe; do
+          for P in historial widget informe diagnostico; do
             xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
-            xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir $P
+            xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir $P -AppleLanguages "(es)" -AppleLocale es_DO
             sleep 6
             xcrun simctl io "$SIM" screenshot "capturas/$P.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/$P.png"
           done

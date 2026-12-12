@@ -48,6 +48,9 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         CADisableMinimumFrameDurationOnPhone: true
         ITSAppUsesNonExemptEncryption: false
+        # Solo para el chequeo de hardware; se piden al abrir esa prueba, no al arrancar
+        NSCameraUsageDescription: "iOptimize usa la cámara solo en Diagnóstico, para que veas la imagen de cada cámara y compruebes que funciona. No se graba ni se guarda nada."
+        NSMicrophoneUsageDescription: "iOptimize usa el micrófono solo en Diagnóstico: graba 3 segundos, te los reproduce y los borra, para que compruebes que funciona."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.ioptimize

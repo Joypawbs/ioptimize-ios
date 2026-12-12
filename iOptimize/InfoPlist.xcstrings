@@ -1,0 +1,30 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Nombre de la app en la pantalla de inicio",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize" } }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Texto del permiso de cámara",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize uses the camera only in Diagnostics, so you can see the image from each camera and check that it works. Nothing is recorded or saved." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize usa la cámara solo en Diagnóstico, para que veas la imagen de cada cámara y compruebes que funciona. No se graba ni se guarda nada." } }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Texto del permiso de micrófono",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize uses the microphone only in Diagnostics: it records 3 seconds, plays them back to you and deletes them, so you can check that it works." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize usa el micrófono solo en Diagnóstico: graba 3 segundos, te los reproduce y los borra, para que compruebes que funciona." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

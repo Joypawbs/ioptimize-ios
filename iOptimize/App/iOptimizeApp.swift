@@ -44,6 +44,9 @@ struct RootView: View {
             Tab("Optimizar", systemImage: "wand.and.sparkles") {
                 OptimizeView()
             }
+            Tab("Diagnóstico", systemImage: "stethoscope") {
+                DiagnosticsView()
+            }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .sheet(isPresented: Binding(get: { !welcomeSeen }, set: { if !$0 { welcomeSeen = true } })) {
