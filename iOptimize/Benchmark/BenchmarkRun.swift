@@ -5,12 +5,12 @@ import SwiftData
 /// junto a las cifras se anotan las condiciones (temperatura, bajo consumo) que las afectan.
 @Model
 final class BenchmarkRun {
-    var date: Date
+    var date: Date = Date.distantPast
     /// Millones de vueltas por segundo en un núcleo.
-    var cpuSingle: Double
+    var cpuSingle: Double = 0
     /// Millones de vueltas por segundo con todos los núcleos.
-    var cpuMulti: Double
-    var cores: Int
+    var cpuMulti: Double = 0
+    var cores: Int = 0
     /// Millones de operaciones por segundo de la GPU (aritmética).
     var gpuCompute: Double?
     /// GB/s de memoria de la GPU.
@@ -18,9 +18,11 @@ final class BenchmarkRun {
     /// MB/s al escribir y leer un archivo grande.
     var storageWrite: Double?
     var storageRead: Double?
-    var thermal: Int
-    var lowPowerMode: Bool
-    var appVersion: String
+    var thermal: Int = 0
+    var lowPowerMode: Bool = false
+    var appVersion: String = ""
+    /// Versión de iOS con la que se hizo la prueba.
+    var osVersion: String?
 
     init(date: Date = Date(), cpuSingle: Double, cpuMulti: Double, cores: Int,
          gpuCompute: Double?, gpuBandwidth: Double?, storageWrite: Double?, storageRead: Double?,

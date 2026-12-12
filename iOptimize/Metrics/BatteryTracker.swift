@@ -13,6 +13,9 @@ struct BatteryReading {
     var thermal: ProcessInfo.ThermalState
     /// % por hora mientras no carga. nil = «calculando…».
     var drainPerHour: Double?
+    /// % por minuto mientras carga, por debajo del 80 %. nil = «calculando…» o no está cargando.
+    var chargePerMinute: Double? = nil
+    var chargeSpeed: ChargeSpeed? { chargePerMinute.map(ChargeSpeed.init(perMinute:)) }
     /// Horas restantes al ritmo actual. nil si aún no hay ritmo.
     var hoursLeft: Double? {
         guard let level, let drainPerHour, drainPerHour > 0.1 else { return nil }
@@ -26,6 +29,7 @@ final class BatteryTracker {
     /// (en muchos iPhone, a pasos de 5 %), así que medir cada X minutos daría ruido; medir
     /// entre cambios reales da el ritmo verdadero.
     private var changes: [(date: Date, level: Double)] = []
+    fileprivate var chargeChanges: [(date: Date, level: Double)] = []
 
     init() {
         UIDevice.current.isBatteryMonitoringEnabled = true
@@ -39,10 +43,12 @@ final class BatteryTracker {
         record(level: level, state: state)
         let info = ProcessInfo.processInfo
         return BatteryReading(level: level, state: state, lowPowerMode: info.isLowPowerModeEnabled,
-                              thermal: info.thermalState, drainPerHour: drainPerHour())
+                              thermal: info.thermalState, drainPerHour: drainPerHour(),
+                              chargePerMinute: Self.chargeRate(chargeChanges))
     }
 
     private func record(level: Double?, state: UIDevice.BatteryState) {
+        recordCharge(level: level, state: state)
         guard let level, state == .unplugged else {
             // Al enchufarlo el ritmo anterior ya no vale: se empieza de cero.
             changes.removeAll()
@@ -65,3 +71,48 @@ final class BatteryTracker {
     }
 }
 
+
+// MARK: - Velocidad de carga
+
+extension BatteryTracker {
+    /// Igual que la descarga: solo cuentan los cambios reales del nivel. Por encima del 80 % iOS
+    /// frena la carga a propósito (carga optimizada), así que ahí no se mide.
+    fileprivate func recordCharge(level: Double?, state: UIDevice.BatteryState) {
+        guard let level, state == .charging, level < 0.8 else {
+            chargeChanges.removeAll()
+            return
+        }
+        if chargeChanges.last?.level != level {
+            chargeChanges.append((Date(), level))
+            if chargeChanges.count > 12 { chargeChanges.removeFirst() }
+        }
+    }
+
+    /// % por minuto entre el primer y el último cambio; hacen falta 3 cambios.
+    nonisolated static func chargeRate(_ changes: [(date: Date, level: Double)]) -> Double? {
+        guard changes.count >= 3, let first = changes.first, let last = changes.last else { return nil }
+        let minutes = last.date.timeIntervalSince(first.date) / 60
+        let gained = (last.level - first.level) * 100
+        guard minutes > 0, gained > 0 else { return nil }
+        return gained / minutes
+    }
+}
+
+/// Clasificación orientativa de la velocidad de carga, por debajo del 80 %.
+/// Umbrales de la app: 0,4 %/min son unas 4 h del 0 al 100 %; 1 %/min, menos de 2 h.
+/// Usar el iPhone mientras carga, el calor o un cable dañado también la bajan.
+enum ChargeSpeed: Equatable {
+    case slow, normal, fast
+
+    init(perMinute rate: Double) {
+        self = rate < 0.4 ? .slow : (rate < 1 ? .normal : .fast)
+    }
+
+    var label: String {
+        switch self {
+        case .slow: String(localized: "Lenta")
+        case .normal: String(localized: "Normal")
+        case .fast: String(localized: "Rápida")
+        }
+    }
+}

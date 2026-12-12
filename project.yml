@@ -8,8 +8,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.2.0"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "4"
     SWIFT_VERSION: "5.0"
     # Textos en Localizable.xcstrings (español base, inglés); el compilador saca las claves del código
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -34,12 +34,20 @@ targets:
       properties:
         # App Group: la app deja ahí la última medición y el widget la lee
         com.apple.security.application-groups: [group.com.joypawbs.ioptimize]
+        # Copia opcional en iCloud (CloudKit privado). Solo funciona en compilaciones firmadas con un
+        # equipo de Apple; la IPA sin firmar del CI no lleva estas claves (ver ios.yml).
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.joypawbs.ioptimize]
+        com.apple.developer.icloud-services: [CloudKit]
+        aps-environment: development
     info:
       path: iOptimize/Info.plist
       properties:
         CFBundleDisplayName: iOptimize
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [es, en]
+        NSSupportsLiveActivities: true
+        # CloudKit avisa con notificaciones silenciosas cuando hay cambios de otro dispositivo
+        UIBackgroundModes: [remote-notification]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
@@ -51,6 +59,11 @@ targets:
         # Solo para el chequeo de hardware; se piden al abrir esa prueba, no al arrancar
         NSCameraUsageDescription: "iOptimize usa la cámara solo en Diagnóstico, para que veas la imagen de cada cámara y compruebes que funciona. No se graba ni se guarda nada."
         NSMicrophoneUsageDescription: "iOptimize usa el micrófono solo en Diagnóstico: graba 3 segundos, te los reproduce y los borra, para que compruebes que funciona."
+        NSLocationWhenInUseUsageDescription: "iOptimize usa la ubicación solo en Diagnóstico › Sensores, para comprobar que el GPS encuentra tu posición. La posición se muestra en pantalla y no se guarda ni sale del iPhone."
+        NSMotionUsageDescription: "iOptimize usa el sensor de movimiento solo en Diagnóstico › Sensores, para comprobar que el barómetro mide la presión y la altura. No se guarda nada."
+        NSFaceIDUsageDescription: "iOptimize usa Face ID solo en Diagnóstico › Sensores, para comprobar que el sensor te reconoce. No guarda ni ve tu cara."
+        NSPhotoLibraryUsageDescription: "iOptimize revisa tus fotos solo cuando tú lo pides, para encontrar duplicadas, capturas viejas y videos pesados. Se analizan en el iPhone y nada se borra sin que iOS te pida confirmarlo."
+        NSContactsUsageDescription: "iOptimize lee tus contactos solo cuando buscas duplicados, para compararlos por nombre, teléfono y correo. No salen del iPhone y solo se unen si lo confirmas."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.ioptimize
@@ -58,6 +71,19 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
+    scheme:
+      testTargets: [iOptimizeTests]
+
+  iOptimizeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [iOptimizeTests]
+    dependencies:
+      - target: iOptimize
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.ioptimize.tests
 
   iOptimizeWidget:
     type: app-extension

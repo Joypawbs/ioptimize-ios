@@ -3,7 +3,7 @@ import SwiftUI
 /// Pantallas que el CI abre con el argumento de arranque «-abrir <nombre>» para sacar capturas
 /// (un usuario no puede pasar argumentos de arranque, así que en la app normal no hace nada).
 enum ScreenshotRoute: String, Identifiable {
-    case historial, widget, informe, diagnostico, rendimiento
+    case historial, widget, informe, diagnostico, rendimiento, calor
     var id: String { rawValue }
 
     static var requested: ScreenshotRoute? {
@@ -20,9 +20,11 @@ enum ScreenshotRoute: String, Identifiable {
         case .informe:
             ReportPreview()
         case .diagnostico:
-            DiagnosticsView()
+            TestsView()
         case .rendimiento:
             NavigationStack { BenchmarkView() }
+        case .calor:
+            NavigationStack { SustainedTestView() }
         }
     }
 }
@@ -54,6 +56,15 @@ private struct WidgetGallery: View {
                 .padding(16)
                 .frame(width: 360, height: 170)
                 .background(widgetBackground, in: .rect(cornerRadius: 22))
+            HStack(spacing: 20) {
+                WidgetCircularView(snapshot: snapshot)
+                    .frame(width: 72, height: 72)
+                WidgetRectangularView(snapshot: snapshot)
+                    .frame(width: 170, height: 72)
+            }
+            .foregroundStyle(.white)
+            .padding(14)
+            .background(.black.opacity(0.35), in: .rect(cornerRadius: 22))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background { AppBackground() }

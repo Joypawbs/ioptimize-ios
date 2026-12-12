@@ -1,47 +1,107 @@
 import SwiftUI
 import UIKit
 
-/// Pestaña Diagnóstico: lista de pruebas, un recorrido guiado (una prueba por pantalla) y el resumen.
-struct DiagnosticsView: View {
-    @State private var model = DiagnosticsModel()
-    @State private var running = false
+/// Pestaña Pruebas: todo lo que se corre a propósito. Arriba las mediciones (rendimiento, calor e
+/// internet); abajo los dos recorridos guiados (hardware y sensores), una prueba por pantalla, con
+/// el resumen al final. En esos la persona marca cada prueba; la app no adivina.
+struct TestsView: View {
+    @State private var hardware = DiagnosticsModel()
+    @State private var sensors = DiagnosticsModel()
+    @State private var running: [HardwareTest]?
+    @State private var saleCheck = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Revisa pantalla, multitáctil, altavoces, micrófono, vibración y cámaras. En cada prueba tú decides si funciona o falla.")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                        Button {
-                            model.reset()
-                            running = true
-                        } label: {
-                            Label(model.results.isEmpty ? String(localized: "Empezar chequeo") : String(localized: "Repetir chequeo"), systemImage: "stethoscope")
-                                .frame(maxWidth: .infinity).padding(.vertical, 4)
-                        }
-                        .buttonStyle(.glassProminent)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label("Medir", systemImage: "speedometer").font(.headline).padding(.bottom, 6)
+                        testLink("Rendimiento", detail: "CPU, GPU y almacenamiento, con puntuación", icon: "speedometer", tint: Theme.gpu) { BenchmarkView() }
+                        Divider()
+                        testLink("Calor sostenido", detail: "5 minutos de GPU para ver si el iPhone se frena al calentarse", icon: "thermometer.sun", tint: Theme.temperature) { SustainedTestView() }
+                        Divider()
+                        testLink("GPU en vivo", detail: "Cuadros por segundo y memoria de la GPU mientras miras", icon: "square.stack.3d.up.fill", tint: Theme.gpu) { MetricDetailView(kind: .gpu) }
+                        Divider()
+                        testLink("Internet", detail: "Latencia, descarga y subida; solo si la inicias", icon: "network", tint: Theme.memory) { InternetTestView() }
                     }
                     .glassCard()
-
-                    if !model.results.isEmpty {
-                        DiagnosticsSummary(model: model)
+                    section(title: "Hardware", icon: "iphone",
+                            text: "Revisa pantalla, multitáctil, altavoces, micrófono, vibración y cámaras. En cada prueba tú decides si funciona o falla.",
+                            model: hardware, tests: HardwareTest.hardware)
+                    if !hardware.results.isEmpty {
+                        DiagnosticsSummary(model: hardware, tests: HardwareTest.hardware)
                     }
+                    section(title: "Sensores", icon: "sensor.fill",
+                            text: "Acelerómetro, giroscopio, brújula, barómetro, GPS, micrófono y Face ID. Los permisos se piden solo al llegar a cada prueba.",
+                            model: sensors, tests: HardwareTest.sensors)
+                    if !sensors.results.isEmpty {
+                        DiagnosticsSummary(model: sensors, tests: HardwareTest.sensors)
+                    }
+                    VStack(alignment: .leading, spacing: 12) {
+                        Label("Comprar o vender", systemImage: "arrow.left.arrow.right.circle").font(.headline)
+                        Text("Hardware, sensores y rendimiento seguidos, con un PDF al final para enseñar el estado del iPhone.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        Button { saleCheck = true } label: {
+                            Label("Empezar modo comprar o vender", systemImage: "checklist").frame(maxWidth: .infinity).padding(.vertical, 4)
+                        }
+                        .buttonStyle(.glass)
+                    }
+                    .glassCard()
+                    .fullScreenCover(isPresented: $saleCheck) { SaleCheckView { saleCheck = false } }
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
             .background { AppBackground() }
-            .navigationTitle("Diagnóstico")
-            .fullScreenCover(isPresented: $running) {
-                GuidedChecklist(model: model) { running = false }
+            .navigationTitle("Pruebas")
+            .fullScreenCover(isPresented: Binding(get: { running != nil }, set: { if !$0 { running = nil } })) {
+                if let tests = running {
+                    GuidedChecklist(model: tests == HardwareTest.sensors ? sensors : hardware, tests: tests) { running = nil }
+                }
             }
         }
+    }
+
+    private func testLink<Destination: View>(_ title: LocalizedStringKey, detail: LocalizedStringKey, icon: String, tint: Color,
+                                             @ViewBuilder destination: @escaping () -> Destination) -> some View {
+        NavigationLink(destination: destination) {
+            HStack(spacing: 14) {
+                Image(systemName: icon).font(.title3).foregroundStyle(tint).frame(width: 30).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.body.weight(.semibold))
+                    Text(detail).font(.footnote).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+            }
+            .padding(.vertical, 8)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func section(title: LocalizedStringKey, icon: String, text: LocalizedStringKey,
+                         model: DiagnosticsModel, tests: [HardwareTest]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(title, systemImage: icon).font(.headline)
+            Text(text).font(.subheadline).foregroundStyle(.secondary)
+            Button {
+                model.reset()
+                running = tests
+            } label: {
+                Label(model.results.isEmpty ? String(localized: "Empezar chequeo") : String(localized: "Repetir chequeo"), systemImage: "stethoscope")
+                    .frame(maxWidth: .infinity).padding(.vertical, 4)
+            }
+            .buttonStyle(.glassProminent)
+        }
+        .glassCard()
     }
 }
 
 struct DiagnosticsSummary: View {
     let model: DiagnosticsModel
+    var tests: [HardwareTest] = HardwareTest.hardware
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -49,7 +109,7 @@ struct DiagnosticsSummary: View {
             if let date = model.lastRun {
                 Text(date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
             }
-            ForEach(HardwareTest.allCases) { test in
+            ForEach(tests) { test in
                 HStack {
                     Label(test.title, systemImage: test.icon)
                     Spacer()
@@ -75,12 +135,17 @@ struct DiagnosticsSummary: View {
 }
 
 /// Recorrido de pantalla completa: una prueba por pantalla y el resumen al final.
-private struct GuidedChecklist: View {
+struct GuidedChecklist: View {
     let model: DiagnosticsModel
+    var tests: [HardwareTest] = HardwareTest.hardware
     var onClose: () -> Void
     @State private var step = 0
 
-    private var tests: [HardwareTest] { HardwareTest.allCases }
+    init(model: DiagnosticsModel, tests: [HardwareTest] = HardwareTest.hardware, onClose: @escaping () -> Void) {
+        self.model = model
+        self.tests = tests
+        self.onClose = onClose
+    }
 
     var body: some View {
         if step < tests.count {
@@ -92,7 +157,7 @@ private struct GuidedChecklist: View {
             .id(test)
         } else {
             NavigationStack {
-                ScrollView { DiagnosticsSummary(model: model).padding() }
+                ScrollView { DiagnosticsSummary(model: model, tests: tests).padding() }
                     .background { AppBackground() }
                     .navigationTitle("Resumen")
                     .toolbar {
@@ -125,6 +190,13 @@ private struct TestScreen: View {
                 case .speakers: SpeakersTest()
                 case .vibration: VibrationTest()
                 case .cameras: CamerasTest()
+                case .accelerometer: AccelerometerTest()
+                case .gyroscope: GyroscopeTest()
+                case .compass: CompassTest()
+                case .barometer: BarometerTest()
+                case .gps: GPSTest()
+                case .microphone: MicLevelTest()
+                case .faceID: BiometricTest()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

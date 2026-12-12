@@ -20,11 +20,8 @@ struct AppBackground: View {
         .ignoresSafeArea()
     }
 
-    private var colors: [Color] {
-        scheme == .dark
-            ? [.indigo, .purple, .blue, .black, .indigo.opacity(0.7), .teal.opacity(0.6), .black, .blue.opacity(0.6), .purple.opacity(0.7)]
-            : [.cyan, .mint, .blue.opacity(0.6), .indigo.opacity(0.5), .white, .teal, .purple.opacity(0.5), .pink.opacity(0.4), .orange.opacity(0.5)]
-    }
+    // Claro: menta, azul y lila. Oscuro: verde noche, azul y violeta (ver Theme).
+    private var colors: [Color] { scheme == .dark ? Theme.meshDark : Theme.meshLight }
 }
 
 extension View {
@@ -117,6 +114,8 @@ struct Sparkline: View {
     var label: LocalizedStringKey
     var unit: String = "%"
     var maxValue: Double? = 100
+    /// Resumen para VoiceOver cuando la serie no es un número con unidad (la temperatura).
+    var summary: String? = nil
 
     var body: some View {
         Chart(samples) { s in
@@ -133,7 +132,7 @@ struct Sparkline: View {
         // En la tarjeta basta con un resumen: un punto por punto sería eterno con VoiceOver.
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
-        .accessibilityValue(historySummary(samples, unit: unit))
+        .accessibilityValue(summary ?? historySummary(samples, unit: unit))
     }
 }
 
@@ -188,7 +187,7 @@ struct StatRow: View {
         layout {
             Label(label, systemImage: icon).foregroundStyle(.secondary)
             if !typeSize.isAccessibilitySize { Spacer() }
-            Text(value).fontWeight(.semibold).monospacedDigit().contentTransition(.numericText())
+            Text(value).fontWeight(.semibold).fontDesign(.rounded).monospacedDigit().contentTransition(.numericText())
         }
         .font(.subheadline)
         .accessibilityElement(children: .combine)

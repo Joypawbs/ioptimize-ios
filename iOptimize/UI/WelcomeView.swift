@@ -43,8 +43,8 @@ struct WelcomeView: View {
     private var limits: some View {
         screen(icon: "lock.shield", title: "Qué no puede medir iOS") {
             Text("Ninguna app de la App Store puede ver el consumo por app, el % de GPU del sistema, la salud o los ciclos de la batería, ni cerrar apps, liberar su RAM o activar el Modo de bajo consumo.")
-            Text("Por eso **Optimizar** revisa los datos y te dice qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.")
-            Label("Ningún dato sale de tu iPhone: todo se mide y se queda aquí.", systemImage: "hand.raised.fill")
+            Text("Por eso **Consejos** revisa los datos y te dice qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.")
+            Label("Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet o activas la copia en iCloud.", systemImage: "hand.raised.fill")
                 .font(.subheadline.weight(.semibold))
         }
     }

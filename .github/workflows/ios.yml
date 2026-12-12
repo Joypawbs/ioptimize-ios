@@ -33,7 +33,7 @@ jobs:
           ls build/device/Build/Products/Release-iphoneos/iOptimize.app/Assets.car >/dev/null || { echo "::error::Falta el catálogo de recursos (ícono) en la app"; exit 1; }
           APP=build/device/Build/Products/Release-iphoneos/iOptimize.app
           plutil -lint "$APP/PrivacyInfo.xcprivacy" || { echo "::error::Falta el manifiesto de privacidad en la app"; exit 1; }
-          for K in NSCameraUsageDescription NSMicrophoneUsageDescription; do
+          for K in NSCameraUsageDescription NSMicrophoneUsageDescription NSLocationWhenInUseUsageDescription NSMotionUsageDescription NSFaceIDUsageDescription NSPhotoLibraryUsageDescription NSContactsUsageDescription; do
             /usr/libexec/PlistBuddy -c "Print :$K" "$APP/Info.plist" >/dev/null || { echo "::error::Falta el texto del permiso $K"; exit 1; }
           done
           ls "$APP/en.lproj/InfoPlist.strings" >/dev/null || { echo "::error::Faltan los textos de permisos en inglés"; exit 1; }
@@ -42,7 +42,13 @@ jobs:
           APPEX="$APP/PlugIns/iOptimizeWidget.appex"
           [ -d "$APPEX" ] || { echo "::error::La app no trae el widget"; exit 1; }
           codesign -f -s - --entitlements iOptimizeWidget/iOptimizeWidget.entitlements "$APPEX"
-          codesign -f -s - --entitlements iOptimize/iOptimize.entitlements "$APP"
+          # La firma ad hoc no puede usar iCloud (hace falta un perfil de Apple): se quitan esas claves para
+          # que AltStore o Sideloadly no rechacen la IPA. La app detecta que no hay iCloud y sigue en local.
+          cp iOptimize/iOptimize.entitlements adhoc.entitlements
+          for K in com.apple.developer.icloud-container-identifiers com.apple.developer.icloud-services aps-environment; do
+            /usr/libexec/PlistBuddy -c "Delete :$K" adhoc.entitlements || true
+          done
+          codesign -f -s - --entitlements adhoc.entitlements "$APP"
           codesign -d --entitlements - "$APP" 2>/dev/null | grep -q group.com.joypawbs.ioptimize || { echo "::error::Falta el App Group en la firma"; exit 1; }
           mkdir -p Payload dist && cp -R build/device/Build/Products/Release-iphoneos/iOptimize.app Payload/
           zip -qry "dist/iOptimize-${GITHUB_REF_NAME//\//-}-ios-sin-firmar.ipa" Payload
@@ -82,12 +88,24 @@ jobs:
           xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir rendimiento -correrPrueba YES -AppleLanguages "(es)" -AppleLocale es_DO
           sleep 45
           xcrun simctl io "$SIM" screenshot capturas/rendimiento.png || xcrun simctl io "$SIM" screenshot --display=1 capturas/rendimiento.png
+          # Prueba de calor acortada a 40 s para la captura (sigue siendo una medición real)
+          xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
+          xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir calor -calorSegundos 40 -AppleLanguages "(es)" -AppleLocale es_DO
+          sleep 55
+          xcrun simctl io "$SIM" screenshot capturas/calor.png || xcrun simctl io "$SIM" screenshot --display=1 capturas/calor.png
           # Versión en inglés
           xcrun simctl ui "$SIM" appearance light
           xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
           xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -AppleLanguages "(en)" -AppleLocale en_US
           sleep 10
           xcrun simctl io "$SIM" screenshot "capturas/panel-en.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/panel-en.png"
+      - name: Pruebas unitarias
+        run: |
+          set -o pipefail
+          SIM=$(xcrun simctl list devices booted -j | python3 -c "import json,sys; print(next(x['udid'] for r in json.load(sys.stdin)['devices'].values() for x in r))")
+          xcodebuild test -project iOptimize.xcodeproj -scheme iOptimize -destination "id=$SIM" \
+            -derivedDataPath build/sim > test.log 2>&1 || { grep -E "error:|failed|✘" test.log | sort -u | head -40; echo "--- final de test.log ---"; tail -40 test.log; exit 1; }
+          grep -E "Test run with|✔ Test|passed after" test.log | tail -15
       - name: Traducciones completas
         run: |
           python3 tools/textos/revisar.py build/sim iOptimize

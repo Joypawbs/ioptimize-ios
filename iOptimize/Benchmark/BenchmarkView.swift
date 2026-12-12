@@ -8,11 +8,25 @@ struct BenchmarkView: View {
     @Query(sort: \BenchmarkRun.date, order: .reverse) private var runs: [BenchmarkRun]
     @State private var runner = BenchmarkRunner()
     @State private var confirmDelete = false
+    /// true cuando se abre desde el control del Centro de control: la prueba empieza sola.
+    private let autoStart: Bool
+
+    init(autoStart: Bool = false) { self.autoStart = autoStart }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 runCard
+                NavigationLink { SustainedTestView() } label: {
+                    HStack {
+                        Label("Prueba de calor sostenido", systemImage: "flame.fill").font(.headline)
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .glassCard(tint: .orange)
                 if let latest = runs.first {
                     ResultCard(run: latest, previous: runs.dropFirst().first)
                 }
@@ -32,7 +46,7 @@ struct BenchmarkView: View {
         .navigationTitle("Rendimiento")
         .task {
             // Solo para la captura del CI (argumento de arranque): corre una prueba real en el simulador
-            if UserDefaults.standard.bool(forKey: "correrPrueba"), runs.isEmpty {
+            if autoStart || (UserDefaults.standard.bool(forKey: "correrPrueba") && runs.isEmpty) {
                 await runner.run(in: context)
             }
         }
@@ -58,7 +72,7 @@ struct BenchmarkView: View {
             .tint(.purple)
             .disabled(runner.running)
         }
-        .glassCard(tint: .purple)
+        .glassCard(tint: Theme.gpu)
     }
 
     private var phaseLabel: String {
@@ -78,7 +92,7 @@ struct BenchmarkView: View {
                     .interpolationMethod(.monotone)
                 PointMark(x: .value("Fecha", run.date), y: .value("Puntuación", run.score ?? 0))
             }
-            .foregroundStyle(.purple)
+            .foregroundStyle(Theme.gpu)
             .frame(height: 160)
         }
         .glassCard()
@@ -92,7 +106,7 @@ struct BenchmarkView: View {
                     Text(run.date.formatted(date: .abbreviated, time: .shortened))
                     Spacer()
                     if let score = run.score {
-                        Text(String(format: "%.0f", score)).fontWeight(.semibold).monospacedDigit()
+                        Text(String(format: "%.0f", score)).fontWeight(.semibold).fontDesign(.rounded).monospacedDigit()
                     } else {
                         Text("Incompleta").foregroundStyle(.secondary)
                     }
@@ -124,8 +138,7 @@ private struct ResultCard: View {
             HStack(alignment: .firstTextBaseline) {
                 if let score = run.score {
                     Text(String(format: "%.0f", score))
-                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                        .monospacedDigit()
+                        .font(.metric(.title))
                     Text("puntos").foregroundStyle(.secondary)
                     Spacer()
                     if let old = previous?.score { DeltaBadge(now: score, before: old) }
@@ -165,7 +178,7 @@ private struct ResultCard: View {
             Text(label).foregroundStyle(.secondary)
             Spacer()
             if let value {
-                Text("\(String(format: "%.\(decimals)f", value)) \(unit)").fontWeight(.semibold).monospacedDigit()
+                Text("\(String(format: "%.\(decimals)f", value)) \(unit)").fontWeight(.semibold).fontDesign(.rounded).monospacedDigit()
                 if let old { DeltaBadge(now: value, before: old) }
             } else {
                 Text(Fmt.unavailable).foregroundStyle(.secondary)

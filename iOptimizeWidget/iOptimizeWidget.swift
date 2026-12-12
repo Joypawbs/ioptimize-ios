@@ -31,6 +31,8 @@ struct StatusWidgetView: View {
         Group {
             switch family {
             case .systemMedium: WidgetMediumView(snapshot: entry.snapshot)
+            case .accessoryCircular: WidgetCircularView(snapshot: entry.snapshot)
+            case .accessoryRectangular: WidgetRectangularView(snapshot: entry.snapshot)
             default: WidgetSmallView(snapshot: entry.snapshot)
             }
         }
@@ -47,7 +49,9 @@ struct StatusWidget: Widget {
         }
         .configurationDisplayName("Estado del iPhone")
         .description("Batería, espacio libre y temperatura de la última medición de iOptimize.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        // En StandBy y en la pantalla bloqueada el sistema quita el fondo; el contenido no depende de él
+        .containerBackgroundRemovable(true)
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
     }
 }
 
@@ -55,5 +59,8 @@ struct StatusWidget: Widget {
 struct iOptimizeWidgetBundle: WidgetBundle {
     var body: some Widget {
         StatusWidget()
+        OpenTodayControl()
+        StartBenchmarkControl()
+        TestLiveActivity()
     }
 }

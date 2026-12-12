@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "es",
   "strings": {
+    "%/h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%/h"
+          }
+        }
+      }
+    },
     "%@ %% frente a la anterior": {
       "localizations": {
         "en": {
@@ -51,12 +61,32 @@
         }
       }
     },
+    "%@, último minuto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, last minute"
+          }
+        }
+      }
+    },
     "%lld cosas por revisar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld things to check"
+          }
+        }
+      }
+    },
+    "%lld días": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days"
           }
         }
       }
@@ -101,6 +131,16 @@
         }
       }
     },
+    "%lld s de %lld s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld s of %2$lld s"
+          }
+        }
+      }
+    },
     "1 cosa por revisar": {
       "localizations": {
         "en": {
@@ -121,12 +161,12 @@
         }
       }
     },
-    "24 h": {
+    "14 días": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "24 h"
+            "value": "14 days"
           }
         }
       }
@@ -141,12 +181,32 @@
         }
       }
     },
+    "5 minutos de GPU para ver si el iPhone se frena al calentarse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 minutes of GPU work to see if the iPhone slows down as it heats up"
+          }
+        }
+      }
+    },
     "7 días": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "7 days"
+          }
+        }
+      }
+    },
+    "Abre Consejos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Tips"
           }
         }
       }
@@ -161,12 +221,92 @@
         }
       }
     },
+    "Abre iOptimize en Hoy o empieza una prueba de rendimiento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens iOptimize on Today or starts a performance test."
+          }
+        }
+      }
+    },
+    "Abre iOptimize en Hoy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens iOptimize on Today."
+          }
+        }
+      }
+    },
     "Abre iOptimize para medir": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open iOptimize to measure"
+          }
+        }
+      }
+    },
+    "Abre iOptimize y empieza la prueba de rendimiento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens iOptimize and starts the performance test."
+          }
+        }
+      }
+    },
+    "Abrir Ajustes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Abrir Hoy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Today"
+          }
+        }
+      }
+    },
+    "Abrir iOptimize": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOptimize"
+          }
+        }
+      }
+    },
+    "Acelerómetro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accelerometer"
+          }
+        }
+      }
+    },
+    "Acelerómetro, giroscopio, brújula, barómetro, GPS, micrófono y Face ID. Los permisos se piden solo al llegar a cada prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accelerometer, gyroscope, compass, barometer, GPS, microphone and Face ID. Permissions are only requested when you reach each test."
           }
         }
       }
@@ -181,6 +321,16 @@
         }
       }
     },
+    "Activa en esta apertura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active in this session"
+          }
+        }
+      }
+    },
     "Activado": {
       "localizations": {
         "en": {
@@ -191,12 +341,72 @@
         }
       }
     },
+    "Actívalo en Ajustes › iOptimize › Contactos para buscar duplicados.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Contacts to find duplicates."
+          }
+        }
+      }
+    },
     "Actívalo en Ajustes › iOptimize › Cámara para esta prueba.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Turn it on in Settings › iOptimize › Camera for this test."
+          }
+        }
+      }
+    },
+    "Actívalo en Ajustes › iOptimize › Fotos para revisar tus fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Photos to review your photos."
+          }
+        }
+      }
+    },
+    "Actívalo en Ajustes › iOptimize › Micrófono para esta prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Microphone for this test."
+          }
+        }
+      }
+    },
+    "Actívalo en Ajustes › iOptimize › Movimiento y forma física para esta prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Motion & Fitness for this test."
+          }
+        }
+      }
+    },
+    "Actívalo en Ajustes › iOptimize › Ubicación para esta prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Location for this test."
+          }
+        }
+      }
+    },
+    "Ahora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
           }
         }
       }
@@ -241,6 +451,16 @@
         }
       }
     },
+    "Ajustes › Face ID y código": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings › Face ID & Passcode"
+          }
+        }
+      }
+    },
     "Ajustes › General › Actualización en segundo plano": {
       "localizations": {
         "en": {
@@ -267,6 +487,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings › General › Shut Down"
+          }
+        }
+      }
+    },
+    "Al final rindió el %lld %% de lo que rendía al empezar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By the end it performed at %lld %% of its starting level."
+          }
+        }
+      }
+    },
+    "Algo fuera de lo normal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something unusual"
           }
         }
       }
@@ -321,6 +561,26 @@
         }
       }
     },
+    "Altitud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altitude"
+          }
+        }
+      }
+    },
+    "Altura relativa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relative altitude"
+          }
+        }
+      }
+    },
     "Ambos": {
       "localizations": {
         "en": {
@@ -331,12 +591,52 @@
         }
       }
     },
+    "Antes y después de actualizar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before and after updating"
+          }
+        }
+      }
+    },
     "Apple 9 o superior": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple 9 or newer"
+          }
+        }
+      }
+    },
+    "Avisar a los": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind after"
+          }
+        }
+      }
+    },
+    "Aún no hay suficientes datos: hace falta al menos un cuarto de hora sin cargador, con la app abierta, en alguna hora del día.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough data yet: it needs at least a quarter of an hour unplugged, with the app open, in some hour of the day."
+          }
+        }
+      }
+    },
+    "Barómetro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barometer"
           }
         }
       }
@@ -391,6 +691,26 @@
         }
       }
     },
+    "Batería: %lld %%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery: %lld %%"
+          }
+        }
+      }
+    },
+    "Bien, con detalles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good, with a few issues"
+          }
+        }
+      }
+    },
     "Borrar": {
       "localizations": {
         "en": {
@@ -401,12 +721,72 @@
         }
       }
     },
+    "Borrar %lld seleccionadas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %lld selected"
+          }
+        }
+      }
+    },
     "Borrar todas las pruebas": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete all tests"
+          }
+        }
+      }
+    },
+    "Brújula": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compass"
+          }
+        }
+      }
+    },
+    "Busca contactos de la misma cuenta que comparten nombre, teléfono o correo. Nada se une sin que lo confirmes en cada grupo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finds contacts in the same account that share a name, phone number or email. Nothing is merged unless you confirm each group."
+          }
+        }
+      }
+    },
+    "Busca fotos duplicadas (entre las %lld más recientes), capturas de pantalla de hace más de 30 días y videos de más de 100 MB guardados en el iPhone. Tú eliges qué borrar e iOS siempre te pide confirmarlo; lo borrado queda 30 días en «Eliminados recientemente».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finds duplicate photos (among the %lld most recent), screenshots older than 30 days and videos over 100 MB stored on your iPhone. You choose what to delete and iOS always asks you to confirm; deleted items stay in “Recently Deleted” for 30 days."
+          }
+        }
+      }
+    },
+    "Buscando…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching…"
+          }
+        }
+      }
+    },
+    "Buscar duplicados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find duplicates"
           }
         }
       }
@@ -441,12 +821,42 @@
         }
       }
     },
+    "CPU · todos los núcleos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU · all cores"
+          }
+        }
+      }
+    },
     "CPU · un núcleo": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "CPU · one core"
+          }
+        }
+      }
+    },
+    "CPU, GPU y almacenamiento, con puntuación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU, GPU and storage, with a score"
+          }
+        }
+      }
+    },
+    "Cable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wired"
           }
         }
       }
@@ -501,12 +911,82 @@
         }
       }
     },
+    "Calor sostenido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustained heat"
+          }
+        }
+      }
+    },
+    "Cancelar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Capturas de más de 30 días": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots older than 30 days"
+          }
+        }
+      }
+    },
+    "Carga la GPU sin pausa durante %lld min y anota cada 10 s el estado térmico y el rendimiento. Así ves cuánto baja cuando el iPhone se calienta. Conviene hacerla sin funda y sin cargar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loads the GPU nonstop for %lld min and records the thermal state and performance every 10 s, so you can see how much it drops as your iPhone heats up. Best done without a case and unplugged."
+          }
+        }
+      }
+    },
+    "Carga lenta: puede ser un cargador de poca potencia, un cable o puerto con problemas, calor, o usar el iPhone mientras carga.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow charging: it may be a low-power charger, a faulty cable or port, heat, or using your iPhone while it charges."
+          }
+        }
+      }
+    },
     "Cargando": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Charging"
+          }
+        }
+      }
+    },
+    "Cargando la GPU…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading the GPU…"
+          }
+        }
+      }
+    },
+    "Casi no bajó: el iPhone aguanta bien esta carga.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It barely dropped: your iPhone handles this load well."
           }
         }
       }
@@ -521,12 +1001,32 @@
         }
       }
     },
+    "Cerrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
     "Chip": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Chip"
+          }
+        }
+      }
+    },
+    "Compartir PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share PDF"
           }
         }
       }
@@ -561,12 +1061,112 @@
         }
       }
     },
+    "Comprar o vender": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buying or selling"
+          }
+        }
+      }
+    },
+    "Comprobar que el sensor te reconoce": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that the sensor recognizes you"
+          }
+        }
+      }
+    },
     "Con batería": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "On battery"
+          }
+        }
+      }
+    },
+    "Con datos reducidos iOS pausa descargas y actualizaciones en segundo plano: es normal que algunas cosas tarden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Low Data Mode iOS pauses background downloads and updates: it's normal for some things to take longer."
+          }
+        }
+      }
+    },
+    "Conexión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection"
+          }
+        }
+      }
+    },
+    "Configura %@ para desbloquear más rápido sin bajar la seguridad.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up %@ to unlock faster without lowering security."
+          }
+        }
+      }
+    },
+    "Consejo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip"
+          }
+        }
+      }
+    },
+    "Consejos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips"
+          }
+        }
+      }
+    },
+    "Contactos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacts"
+          }
+        }
+      }
+    },
+    "Contactos duplicados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate contacts"
+          }
+        }
+      }
+    },
+    "Copia en iCloud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud copy"
           }
         }
       }
@@ -601,6 +1201,26 @@
         }
       }
     },
+    "Cuadros por segundo y memoria de la GPU mientras miras": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames per second and GPU memory while you watch"
+          }
+        }
+      }
+    },
+    "Cuando actualices iOS, aquí verás la descarga, la temperatura y la prueba de rendimiento con la versión anterior y con la nueva. Ahora: iOS %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you update iOS, you'll see battery drain, temperature and the performance test here for the previous version and the new one. Now: iOS %@."
+          }
+        }
+      }
+    },
     "Cuántos días lleva encendido el iPhone.": {
       "localizations": {
         "en": {
@@ -617,6 +1237,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cameras"
+          }
+        }
+      }
+    },
+    "Código de bloqueo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passcode"
+          }
+        }
+      }
+    },
+    "Datos móviles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cellular"
           }
         }
       }
@@ -651,6 +1291,26 @@
         }
       }
     },
+    "Descarga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "Descarga por hora del día": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery drain by hour of day"
+          }
+        }
+      }
+    },
     "Desconocido": {
       "localizations": {
         "en": {
@@ -671,12 +1331,62 @@
         }
       }
     },
-    "Diagnóstico": {
+    "Destino": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diagnostics"
+            "value": "Destination"
+          }
+        }
+      }
+    },
+    "Detener": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "Detenida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
+          }
+        }
+      }
+    },
+    "Duplicadas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicates"
+          }
+        }
+      }
+    },
+    "Día": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "Días sin reiniciar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days without restarting"
           }
         }
       }
@@ -711,6 +1421,16 @@
         }
       }
     },
+    "El iPhone está protegido con código y %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iPhone is protected with a passcode and %@."
+          }
+        }
+      }
+    },
     "El procesador está muy ocupado": {
       "localizations": {
         "en": {
@@ -736,7 +1456,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Get started"
+            "value": "Start"
           }
         }
       }
@@ -751,12 +1471,42 @@
         }
       }
     },
+    "Empezar modo comprar o vender": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start buying or selling mode"
+          }
+        }
+      }
+    },
     "Empezar prueba": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Start test"
+          }
+        }
+      }
+    },
+    "Empezar prueba de calor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start heat test"
+          }
+        }
+      }
+    },
+    "Empezar prueba de internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start internet test"
           }
         }
       }
@@ -777,6 +1527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "It's normal for iOS to use almost all the memory: it keeps apps open so you can return to them quickly, and frees it on its own when needed."
+          }
+        }
+      }
+    },
+    "Es un aviso local según el tiempo encendido; no pasa por internet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's a local reminder based on time since restart; it doesn't go over the internet."
           }
         }
       }
@@ -831,12 +1591,32 @@
         }
       }
     },
+    "Estado de iOS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS state"
+          }
+        }
+      }
+    },
     "Estado del iPhone": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iPhone status"
+          }
+        }
+      }
+    },
+    "Estado térmico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thermal state"
           }
         }
       }
@@ -861,12 +1641,52 @@
         }
       }
     },
+    "Este dispositivo no tiene acelerómetro (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no accelerometer (for example, the simulator)."
+          }
+        }
+      }
+    },
+    "Este dispositivo no tiene barómetro (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no barometer (for example, the simulator)."
+          }
+        }
+      }
+    },
+    "Este dispositivo no tiene brújula (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no compass (for example, the simulator)."
+          }
+        }
+      }
+    },
     "Este dispositivo no tiene cámaras que probar (por ejemplo, el simulador).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This device has no cameras to test (for example, the simulator)."
+          }
+        }
+      }
+    },
+    "Este dispositivo no tiene giroscopio (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no gyroscope (for example, the simulator)."
           }
         }
       }
@@ -881,12 +1701,72 @@
         }
       }
     },
+    "Está %@, más caliente de lo que suele estar en los últimos 30 días. Quítale la funda y déjalo descansar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's %@, hotter than it usually is over the last 30 days. Take off the case and let it rest."
+          }
+        }
+      }
+    },
+    "Estás en datos móviles: la prueba gasta unos 35 MB.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're on cellular data: the test uses about 35 MB."
+          }
+        }
+      }
+    },
+    "Exportar CSV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export CSV"
+          }
+        }
+      }
+    },
+    "Face ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID"
+          }
+        }
+      }
+    },
+    "Face ID o Touch ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID or Touch ID"
+          }
+        }
+      }
+    },
     "Falla": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Fails"
+          }
+        }
+      }
+    },
+    "Falta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing"
           }
         }
       }
@@ -907,6 +1787,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Date"
+          }
+        }
+      }
+    },
+    "Foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "Fotos que podrías borrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos you could delete"
           }
         }
       }
@@ -941,12 +1851,32 @@
         }
       }
     },
+    "GPS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS"
+          }
+        }
+      }
+    },
     "GPU": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "GPU"
+          }
+        }
+      }
+    },
+    "GPU en vivo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live GPU"
           }
         }
       }
@@ -981,12 +1911,42 @@
         }
       }
     },
+    "Gira despacio sobre ti mismo: el rumbo debe cambiar de forma pareja. Si salta, aléjate de imanes o metal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn around slowly: the heading should change evenly. If it jumps, move away from magnets or metal."
+          }
+        }
+      }
+    },
     "Gira el iPhone en horizontal para distinguir los dos altavoces.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Turn your iPhone sideways to tell the two speakers apart."
+          }
+        }
+      }
+    },
+    "Gira el iPhone sobre sí mismo: los valores de giro deben subir al moverlo y volver a cerca de 0 al parar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate your iPhone: the rotation values should rise while it moves and return close to 0 when it stops."
+          }
+        }
+      }
+    },
+    "Giroscopio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gyroscope"
           }
         }
       }
@@ -1011,6 +1971,56 @@
         }
       }
     },
+    "Gráfica del rendimiento durante la prueba": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chart of performance during the test"
+          }
+        }
+      }
+    },
+    "Habla o aplaude cerca del iPhone: la barra debe subir con el sonido. No se graba nada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk or clap near your iPhone: the bar should rise with the sound. Nothing is recorded."
+          }
+        }
+      }
+    },
+    "Hardware": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware"
+          }
+        }
+      }
+    },
+    "Hardware (marcado por quien hizo la prueba)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware (marked by the person who ran the test)"
+          }
+        }
+      }
+    },
+    "Hardware, sensores y rendimiento seguidos, con un PDF al final para enseñar el estado del iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware, sensors and performance in a row, with a PDF at the end to show the iPhone's condition."
+          }
+        }
+      }
+    },
     "Historial": {
       "localizations": {
         "en": {
@@ -1021,12 +2031,12 @@
         }
       }
     },
-    "Historial de %@": {
+    "Historial de iOptimize (CSV)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ history"
+            "value": "iOptimize history (CSV)"
           }
         }
       }
@@ -1076,7 +2086,17 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time"
+            "value": "Hour"
+          }
+        }
+      }
+    },
+    "Hoy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
           }
         }
       }
@@ -1087,6 +2107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Same as the previous one"
+          }
+        }
+      }
+    },
+    "Inclina el iPhone hacia los lados: la burbuja y los valores deben moverse con suavidad. Quieto y plano, Z debe marcar cerca de −1 g.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilt your iPhone side to side: the bubble and the values should move smoothly. Lying still and flat, Z should read close to −1 g."
           }
         }
       }
@@ -1111,12 +2141,42 @@
         }
       }
     },
+    "Internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet"
+          }
+        }
+      }
+    },
     "Izquierda": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Left"
+          }
+        }
+      }
+    },
+    "La app Contactos de iOS también detecta duplicados (arriba en la lista, «Duplicados encontrados»).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iOS Contacts app also detects duplicates (at the top of the list, “Duplicates Found”)."
+          }
+        }
+      }
+    },
+    "La posición solo se muestra aquí: no se guarda ni sale del iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your position is only shown here: it isn't saved or sent off your iPhone."
           }
         }
       }
@@ -1151,12 +2211,72 @@
         }
       }
     },
+    "Latencia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latency"
+          }
+        }
+      }
+    },
+    "Latencia, descarga y subida; solo si la inicias": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latency, download and upload; only if you start it"
+          }
+        }
+      }
+    },
+    "Latitud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude"
+          }
+        }
+      }
+    },
+    "Lenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow"
+          }
+        }
+      }
+    },
+    "Leyendo la red": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the network"
+          }
+        }
+      }
+    },
     "Listo": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "Listo: %lld puntos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done: %lld points"
           }
         }
       }
@@ -1171,12 +2291,32 @@
         }
       }
     },
+    "Lleva %lld días o más encendido. Reiniciarlo vacía la memoria y cierra procesos trabados. Si ya lo reiniciaste, abre iOptimize y el aviso se reprograma.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has been on for %lld days or more. Restarting clears memory and closes stuck processes. If you've already restarted, open iOptimize and the reminder will reschedule."
+          }
+        }
+      }
+    },
     "Lleva %lld días sin reiniciar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld days without a restart"
+          }
+        }
+      }
+    },
+    "Longitud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitude"
           }
         }
       }
@@ -1251,6 +2391,16 @@
         }
       }
     },
+    "Mejor al aire libre. Debe aparecer tu posición y la precisión bajar a unas decenas de metros o menos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best outdoors. Your position should appear and the accuracy should drop to a few tens of meters or less."
+          }
+        }
+      }
+    },
     "Memoria": {
       "localizations": {
         "en": {
@@ -1321,12 +2471,62 @@
         }
       }
     },
+    "Mes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
+    "Micrófono": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone"
+          }
+        }
+      }
+    },
     "Mide la CPU (un núcleo y todos), la GPU (cálculo y memoria) y el almacenamiento (escribe y lee un archivo de 512 MB que se borra al terminar). Tarda unos segundos y calienta un poco el iPhone.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Measures the CPU (one core and all of them), the GPU (compute and memory) and storage (writes and reads a 512 MB file that's deleted afterwards). It takes a few seconds and warms up your iPhone a little."
+          }
+        }
+      }
+    },
+    "Mide latencia, descarga y subida con los servidores de prueba de Cloudflare (speed.cloudflare.com). Es lo único de iOptimize que sale del iPhone y solo corre cuando tú la inicias: Cloudflare ve tu dirección IP, como cualquier web. No se manda ningún dato tuyo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measures latency, download and upload using Cloudflare's test servers (speed.cloudflare.com). It's the only part of iOptimize that leaves your iPhone, and it only runs when you start it: Cloudflare sees your IP address, like any website. None of your data is sent."
+          }
+        }
+      }
+    },
+    "Mide tu conexión de ahora hasta Cloudflare: con otra red, otra hora u otro servidor puede salir distinto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It measures your current connection to Cloudflare: on another network, at another time or with another server the result may differ."
+          }
+        }
+      }
+    },
+    "Midiendo CPU, GPU y almacenamiento…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring CPU, GPU and storage…"
           }
         }
       }
@@ -1361,6 +2561,36 @@
         }
       }
     },
+    "Midiendo la descarga…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring download…"
+          }
+        }
+      }
+    },
+    "Midiendo la latencia…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring latency…"
+          }
+        }
+      }
+    },
+    "Midiendo la subida…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring upload…"
+          }
+        }
+      }
+    },
     "Midiendo…": {
       "localizations": {
         "en": {
@@ -1377,6 +2607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Look at the image from each camera. It should be sharp, with no spots or black areas."
+          }
+        }
+      }
+    },
+    "Mira la presión del aire. Sube o baja unas escaleras: la altura relativa debe cambiar unos metros.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at the air pressure. Go up or down some stairs: the relative altitude should change by a few meters."
           }
         }
       }
@@ -1411,6 +2651,26 @@
         }
       }
     },
+    "Modo de datos reducidos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low Data Mode"
+          }
+        }
+      }
+    },
+    "Mop/s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mop/s"
+          }
+        }
+      }
+    },
     "Muestra de color": {
       "localizations": {
         "en": {
@@ -1431,12 +2691,42 @@
         }
       }
     },
+    "Muy bien": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very good"
+          }
+        }
+      }
+    },
     "Máximo a la vez: %lld": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Most at once: %lld"
+          }
+        }
+      }
+    },
+    "Nada resta puntos: temperatura, espacio, memoria, reinicio y descarga están bien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing takes points away: temperature, storage, memory, restarts and battery drain are all fine."
+          }
+        }
+      }
+    },
+    "Necesita atención": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs attention"
           }
         }
       }
@@ -1461,16 +2751,6 @@
         }
       }
     },
-    "Ningún dato sale de tu iPhone: todo se mide y se queda aquí.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No data leaves your iPhone: everything is measured and stays here."
-          }
-        }
-      }
-    },
     "Nivel": {
       "localizations": {
         "en": {
@@ -1491,12 +2771,32 @@
         }
       }
     },
+    "Nivel de sonido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound level"
+          }
+        }
+      }
+    },
     "Nivel, ritmo de descarga, tiempo restante y temperatura.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Level, drain rate, time left and temperature."
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
           }
         }
       }
@@ -1511,12 +2811,92 @@
         }
       }
     },
+    "No hay Face ID ni Touch ID configurado en este dispositivo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's no Face ID or Touch ID set up on this device."
+          }
+        }
+      }
+    },
+    "No hay capturas de pantalla viejas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No old screenshots."
+          }
+        }
+      }
+    },
     "No hay cámaras": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No cameras"
+          }
+        }
+      }
+    },
+    "No hay videos de más de 100 MB en el iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No videos over 100 MB on your iPhone."
+          }
+        }
+      }
+    },
+    "No se encontraron contactos duplicados.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No duplicate contacts found."
+          }
+        }
+      }
+    },
+    "No se encontraron fotos duplicadas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No duplicate photos found."
+          }
+        }
+      }
+    },
+    "No se pudieron leer los contactos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read your contacts."
+          }
+        }
+      }
+    },
+    "No se pudo completar: revisa la conexión e inténtalo otra vez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't finish: check your connection and try again."
+          }
+        }
+      }
+    },
+    "No se pudo unir: puede que la cuenta de ese contacto no permita cambios.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't merge: that contact's account may not allow changes."
           }
         }
       }
@@ -1531,12 +2911,42 @@
         }
       }
     },
+    "No te reconoció o se canceló. Puedes intentarlo otra vez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It didn't recognize you or it was canceled. You can try again."
+          }
+        }
+      }
+    },
     "Normal": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
+          }
+        }
+      }
+    },
+    "Nota del iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone score"
+          }
+        }
+      }
+    },
+    "Nota del iPhone: %lld de 100. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone score: %1$lld out of 100. %2$@"
           }
         }
       }
@@ -1591,22 +3001,32 @@
         }
       }
     },
-    "Optimizar": {
+    "Opcional. Copia el historial y las pruebas a tu iCloud privado para verlos en tus otros iPhone con iOptimize. Solo tú puedes verlos; el desarrollador no tiene acceso. Se aplica al volver a abrir la app.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optimize"
+            "value": "Optional. Copies your history and tests to your private iCloud so you can see them on your other iPhones with iOptimize. Only you can see them; the developer has no access. Takes effect the next time you open the app."
           }
         }
       }
     },
-    "Panel": {
+    "Optic ID": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dashboard"
+            "value": "Optic ID"
+          }
+        }
+      }
+    },
+    "Otra conexión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other connection"
           }
         }
       }
@@ -1617,6 +3037,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Period"
+          }
+        }
+      }
+    },
+    "Periodo del historial": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History period"
+          }
+        }
+      }
+    },
+    "Permitir la prueba de internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow the internet test"
           }
         }
       }
@@ -1651,12 +3091,12 @@
         }
       }
     },
-    "Por eso **Optimizar** revisa los datos y te dice qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.": {
+    "Por eso **Consejos** revisa los datos y te dice qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That's why **Optimize** reviews the data and tells you what's slowing your iPhone down and where in Settings to fix it. There are no fake \"speed up\" buttons."
+            "value": "That's why **Tips** reviews the data and tells you what's slowing your iPhone down and where in Settings to fix it. There are no fake \"speed up\" buttons."
           }
         }
       }
@@ -1667,6 +3107,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per core"
+          }
+        }
+      }
+    },
+    "Precisión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accuracy"
+          }
+        }
+      }
+    },
+    "Presión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure"
+          }
+        }
+      }
+    },
+    "Probar Face ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Face ID"
+          }
+        }
+      }
+    },
+    "Probar Touch ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Touch ID"
+          }
+        }
+      }
+    },
+    "Progreso: %lld %%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress: %lld %%"
           }
         }
       }
@@ -1691,6 +3181,36 @@
         }
       }
     },
+    "Prueba de calor sostenido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustained heat test"
+          }
+        }
+      }
+    },
+    "Prueba de internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet test"
+          }
+        }
+      }
+    },
+    "Prueba de internet (opcional)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet test (optional)"
+          }
+        }
+      }
+    },
     "Prueba de rendimiento": {
       "localizations": {
         "en": {
@@ -1707,6 +3227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Incomplete test"
+          }
+        }
+      }
+    },
+    "Pruebas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tests"
           }
         }
       }
@@ -1771,6 +3301,16 @@
         }
       }
     },
+    "Quitar selección": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deselect all"
+          }
+        }
+      }
+    },
     "Qué mide iOptimize": {
       "localizations": {
         "en": {
@@ -1801,6 +3341,36 @@
         }
       }
     },
+    "Recordarme reiniciar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me to restart"
+          }
+        }
+      }
+    },
+    "Red": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network"
+          }
+        }
+      }
+    },
+    "Red costosa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expensive network"
+          }
+        }
+      }
+    },
     "Reiniciar el iPhone cada semana o dos vacía la memoria y cierra procesos que se quedaron trabados. Si notas el iPhone lento o con poca batería, empieza por aquí.": {
       "localizations": {
         "en": {
@@ -1827,6 +3397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Performance looks good"
+          }
+        }
+      }
+    },
+    "Rendimiento cada 10 s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance every 10 s"
           }
         }
       }
@@ -1881,6 +3461,16 @@
         }
       }
     },
+    "Revisa esto ya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check this now"
+          }
+        }
+      }
+    },
     "Revisa esto: %@.": {
       "localizations": {
         "en": {
@@ -1901,6 +3491,46 @@
         }
       }
     },
+    "Revisando fotos…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviewing photos…"
+          }
+        }
+      }
+    },
+    "Revisar mis fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review my photos"
+          }
+        }
+      }
+    },
+    "Revisar otra vez": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review again"
+          }
+        }
+      }
+    },
+    "Rindió el %lld %% del inicio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performed at %lld %% of the start"
+          }
+        }
+      }
+    },
     "Ritmo de descarga": {
       "localizations": {
         "en": {
@@ -1911,12 +3541,52 @@
         }
       }
     },
+    "Rumbo magnético": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnetic heading"
+          }
+        }
+      }
+    },
+    "Rápida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast"
+          }
+        }
+      }
+    },
     "Salir": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Exit"
+          }
+        }
+      }
+    },
+    "Se descarga a %@ %%/h y lo normal en tu iPhone es %@ %%/h. Mira qué app gasta más en Ajustes › Batería.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's draining at %1$@ %%/h and the usual for your iPhone is %2$@ %%/h. Check which app uses the most in Settings › Battery."
+          }
+        }
+      }
+    },
+    "Se descarga más hacia las %lld:00 (%@ %%/h).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It drains the most around %1$lld:00 (%2$@ %%/h)."
           }
         }
       }
@@ -1971,12 +3641,82 @@
         }
       }
     },
+    "Se quedará el primero con todos los teléfonos, correos, direcciones y webs; los demás se borran. Las notas de los que se borran no se pueden copiar, porque iOS no deja leerlas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first one is kept with all the phone numbers, emails, addresses and websites; the others are deleted. Notes from the deleted ones can't be copied, because iOS doesn't allow reading them."
+          }
+        }
+      }
+    },
     "Se revisa solo con cada medición.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "It updates with every measurement."
+          }
+        }
+      }
+    },
+    "Segundos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconds"
+          }
+        }
+      }
+    },
+    "Seguridad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security"
+          }
+        }
+      }
+    },
+    "Seleccionar todas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select all"
+          }
+        }
+      }
+    },
+    "Semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week"
+          }
+        }
+      }
+    },
+    "Sensores": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensors"
+          }
+        }
+      }
+    },
+    "Sensores (marcado por quien hizo la prueba)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensors (marked by the person who ran the test)"
           }
         }
       }
@@ -2011,6 +3751,46 @@
         }
       }
     },
+    "Sin acceso a Contactos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to Contacts"
+          }
+        }
+      }
+    },
+    "Sin acceso a Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to Photos"
+          }
+        }
+      }
+    },
+    "Sin conexión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection"
+          }
+        }
+      }
+    },
+    "Sin código, cualquiera que tome el iPhone puede ver tus datos, y Apple Pay y otras funciones no están protegidas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a passcode, anyone who picks up your iPhone can see your data, and Apple Pay and other features aren't protected."
+          }
+        }
+      }
+    },
     "Sin datos todavía": {
       "localizations": {
         "en": {
@@ -2031,6 +3811,16 @@
         }
       }
     },
+    "Sin nombre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No name"
+          }
+        }
+      }
+    },
     "Sin permiso de cámara": {
       "localizations": {
         "en": {
@@ -2041,12 +3831,52 @@
         }
       }
     },
+    "Sin permiso de micrófono": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No microphone permission"
+          }
+        }
+      }
+    },
     "Sin permiso de micrófono: actívalo en Ajustes › iOptimize › Micrófono para esta prueba.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No microphone permission: turn it on in Settings › iOptimize › Microphone for this test."
+          }
+        }
+      }
+    },
+    "Sin permiso de movimiento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No motion permission"
+          }
+        }
+      }
+    },
+    "Sin permiso de notificaciones: actívalo en Ajustes › Notificaciones › iOptimize.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notification permission: turn it on in Settings › Notifications › iOptimize."
+          }
+        }
+      }
+    },
+    "Sin permiso de ubicación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No location permission"
           }
         }
       }
@@ -2071,6 +3901,46 @@
         }
       }
     },
+    "Sobre 80 %%: iOS la frena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above 80 %%: iOS slows it down"
+          }
+        }
+      }
+    },
+    "Sobre 80 %: iOS la frena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above 80 %: iOS slows it down"
+          }
+        }
+      }
+    },
+    "Solo al cargar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only while charging"
+          }
+        }
+      }
+    },
+    "Solo cuentan los ratos sin cargador con iOptimize abierta, así que refleja cómo usas el iPhone a esas horas mientras la app mide.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only time unplugged with iOptimize open counts, so it reflects how you use your iPhone at those hours while the app measures."
+          }
+        }
+      }
+    },
     "Solo esta app": {
       "localizations": {
         "en": {
@@ -2091,6 +3961,36 @@
         }
       }
     },
+    "Subida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload"
+          }
+        }
+      }
+    },
+    "Sí": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
+          }
+        }
+      }
+    },
+    "Te reconoció.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It recognized you."
+          }
+        }
+      }
+    },
     "Temperatura": {
       "localizations": {
         "en": {
@@ -2107,6 +4007,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Temperature a bit high"
+          }
+        }
+      }
+    },
+    "Temperatura media": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average temperature"
+          }
+        }
+      }
+    },
+    "Temperatura media: 0 es normal y 3 crítica. La descarga solo cuenta ratos sin cargador con la app abierta. Tras actualizar, iOS reindexa unos días y puede gastar más; el historial dura 30 días.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average temperature: 0 is normal and 3 is critical. Drain only counts time unplugged with the app open. After an update, iOS re-indexes for a few days and may use more battery; history lasts 30 days."
           }
         }
       }
@@ -2171,12 +4091,32 @@
         }
       }
     },
+    "Toca el botón y mira al iPhone (o usa Touch ID). Debe reconocerte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the button and look at your iPhone (or use Touch ID). It should recognize you."
+          }
+        }
+      }
+    },
     "Toca la pantalla para cambiar de color. Busca puntos que no cambien, manchas o líneas.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tap the screen to change color. Look for dots that don't change, blotches or lines."
+          }
+        }
+      }
+    },
+    "Toca reiniciar el iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time to restart your iPhone"
           }
         }
       }
@@ -2221,12 +4161,42 @@
         }
       }
     },
+    "Todo en orden por ahora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All good for now"
+          }
+        }
+      }
+    },
+    "Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet o activas la copia en iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is measured and stays on your iPhone. Something only leaves it if you start the internet test or turn on the iCloud copy."
+          }
+        }
+      }
+    },
     "Total": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Total"
+          }
+        }
+      }
+    },
+    "Touch ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch ID"
           }
         }
       }
@@ -2241,12 +4211,42 @@
         }
       }
     },
+    "Tres partes seguidas: el chequeo de hardware, el de sensores y la prueba de rendimiento. Al final tendrás un PDF con todo para compartir. Tarda unos 5 minutos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three parts in a row: the hardware check, the sensor check and the performance test. At the end you'll get a PDF with everything to share. It takes about 5 minutes."
+          }
+        }
+      }
+    },
     "Tu iPhone está bien: no se ve nada frenándolo ahora mismo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your iPhone is fine: nothing seems to be slowing it down right now."
+          }
+        }
+      }
+    },
+    "Unir %lld contactos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge %lld contacts"
+          }
+        }
+      }
+    },
+    "Unir %lld en uno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge %lld into one"
           }
         }
       }
@@ -2311,6 +4311,16 @@
         }
       }
     },
+    "Velocidad de carga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charging speed"
+          }
+        }
+      }
+    },
     "Ver a pantalla completa": {
       "localizations": {
         "en": {
@@ -2341,6 +4351,16 @@
         }
       }
     },
+    "Videos pesados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large videos"
+          }
+        }
+      }
+    },
     "Vista de la cámara": {
       "localizations": {
         "en": {
@@ -2361,12 +4381,142 @@
         }
       }
     },
+    "X": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X"
+          }
+        }
+      }
+    },
+    "Y": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Y"
+          }
+        }
+      }
+    },
+    "Z": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z"
+          }
+        }
+      }
+    },
+    "bateria_pct": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "battery_pct"
+          }
+        }
+      }
+    },
+    "código": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "passcode"
+          }
+        }
+      }
+    },
     "de %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "of %@"
+          }
+        }
+      }
+    },
+    "de 100": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "out of 100"
+          }
+        }
+      }
+    },
+    "espacio_libre_bytes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "free_space_bytes"
+          }
+        }
+      }
+    },
+    "estado_bateria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "battery_state"
+          }
+        }
+      }
+    },
+    "fecha": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "date"
+          }
+        }
+      }
+    },
+    "iCloud no está disponible: revisa tu cuenta en Ajustes, o esta instalación no tiene permiso de iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud isn't available: check your account in Settings, or this installation doesn't have iCloud permission."
+          }
+        }
+      }
+    },
+    "iOS %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@"
+          }
+        }
+      }
+    },
+    "iOS bajó la velocidad para enfriarse. Es normal en cargas largas; con calor, funda o cargando baja más.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS slowed down to cool off. That's normal under long loads; heat, a case or charging make it drop more."
+          }
+        }
+      }
+    },
+    "iOS no deja a las apps leer grados: solo dice si el iPhone está normal, tibio, caliente o en estado crítico. Cuando se calienta, baja la velocidad del chip para protegerse.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS doesn't let apps read degrees: it only says whether the iPhone is normal, warm, hot or critical. When it heats up, it slows the chip down to protect itself."
           }
         }
       }
@@ -2411,6 +4561,16 @@
         }
       }
     },
+    "memoria_pct": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "memory_pct"
+          }
+        }
+      }
+    },
     "millones de op/s": {
       "localizations": {
         "en": {
@@ -2431,12 +4591,52 @@
         }
       }
     },
+    "temperatura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "thermal_state"
+          }
+        }
+      }
+    },
+    "version_ios": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ios_version"
+          }
+        }
+      }
+    },
     "¿Borrar todas las pruebas guardadas?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete all saved tests?"
+          }
+        }
+      }
+    },
+    "¿Unir estos contactos?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge these contacts?"
+          }
+        }
+      }
+    },
+    "Último tramo: %@ Mop/s · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last stretch: %1$@ Mop/s · %2$@"
           }
         }
       }

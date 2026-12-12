@@ -9,20 +9,26 @@ struct HistoryView: View {
         var id: Int { rawValue }
         var label: LocalizedStringKey {
             switch self {
-            case .day: "24 h"
-            case .week: "7 días"
-            case .month: "30 días"
+            case .day: "Día"
+            case .week: "Semana"
+            case .month: "Mes"
             }
         }
     }
 
     @Query(sort: \SessionSample.date) private var all: [SessionSample]
+    @Environment(\.modelContext) private var context
     @State private var range: Range = .day
 
-    /// Muestras del periodo, reducidas a ~300 puntos: una gráfica no gana nada con miles.
-    private var samples: [SessionSample] {
+    /// Todas las muestras del periodo elegido (para los cálculos: patrones por hora).
+    private var inRange: [SessionSample] {
         let cutoff = Date().addingTimeInterval(-Double(range.rawValue) * 86_400)
-        let inRange = all.filter { $0.date >= cutoff }
+        return all.filter { $0.date >= cutoff }
+    }
+
+    /// Las mismas, reducidas a ~300 puntos: una gráfica no gana nada con miles.
+    private var samples: [SessionSample] {
+        let inRange = inRange
         let step = max(1, inRange.count / 300)
         return stride(from: 0, to: inRange.count, by: step).map { inRange[$0] }
     }
@@ -34,19 +40,25 @@ struct HistoryView: View {
                     ForEach(Range.allCases) { Text($0.label).tag($0) }
                 }
                 .pickerStyle(.segmented)
+                .accessibilityLabel("Periodo del historial")
 
                 if samples.count < 2 {
                     ContentUnavailableView(
                         "Todavía no hay historial", systemImage: "clock.arrow.circlepath",
                         description: Text("Se guarda una muestra por minuto mientras la app está abierta. Vuelve en un rato."))
                 } else {
-                    chart("Batería", tint: .green, unit: "%", maxValue: 100) { $0.batteryLevel }
-                    chart("Memoria en uso", tint: .orange, unit: "%", maxValue: 100) { $0.memoryPercent }
+                    chart("Batería", tint: Theme.battery, unit: "%", maxValue: 100) { $0.batteryLevel }
+                    chart("Memoria en uso", tint: Theme.memory, unit: "%", maxValue: 100) { $0.memoryPercent }
                     chart("Espacio libre", tint: .teal, unit: "GB", maxValue: nil) { s in
                         s.storageFreeBytes.map { Double($0) / 1_000_000_000 }
                     }
                     thermalChart
                 }
+
+                // El patrón por hora sigue al selector; la comparación de versiones usa los 30 días
+                // completos, porque en un día o una semana rara vez hay dos versiones de iOS.
+                HourlyPatternCard(samples: inRange)
+                UpdateComparisonCard(samples: all)
 
                 Text("Se guarda solo en este iPhone y se borra sola a los 30 días.")
                     .font(.footnote).foregroundStyle(.secondary)
@@ -55,6 +67,15 @@ struct HistoryView: View {
         }
         .background { AppBackground() }
         .navigationTitle("Historial")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareLink(item: HistoryExport(container: context.container),
+                          preview: SharePreview(String(localized: "Historial de iOptimize (CSV)"), image: Image(systemName: "tablecells"))) {
+                    Label("Exportar CSV", systemImage: "square.and.arrow.up")
+                }
+                .disabled(all.isEmpty)
+            }
+        }
     }
 
     private func chart(_ title: LocalizedStringKey, tint: Color, unit: String, maxValue: Double?,
@@ -87,7 +108,7 @@ struct HistoryView: View {
             Text("Temperatura").font(.headline)
             Chart(samples) { s in
                 LineMark(x: .value("Hora", s.date), y: .value("Temperatura", s.thermal))
-                    .foregroundStyle(.red)
+                    .foregroundStyle(Theme.temperature)
                     .interpolationMethod(.stepEnd)
                     .accessibilityLabel(s.date.formatted(date: .abbreviated, time: .shortened))
                     .accessibilityValue(thermalName(s.thermal))
@@ -102,7 +123,7 @@ struct HistoryView: View {
             .frame(height: 140)
             .accessibilityLabel("Temperatura")
         }
-        .glassCard(tint: .red)
+        .glassCard(tint: Theme.temperature)
     }
 
     private func thermalName(_ raw: Int) -> String {

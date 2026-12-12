@@ -20,18 +20,29 @@ struct OptimizeView: View {
                     }
                     .animation(.smooth, value: items.map(\.id))
 
-                    NavigationLink {
-                        BenchmarkView()
-                    } label: {
+                    NavigationLink { PhotoReviewView() } label: {
                         HStack {
-                            Label("Prueba de rendimiento", systemImage: "speedometer").font(.headline)
+                            Label("Fotos que podrías borrar", systemImage: "photo.stack").font(.headline)
                             Spacer()
                             Image(systemName: "chevron.right").foregroundStyle(.secondary)
                         }
                         .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
-                    .glassCard(tint: .purple)
+                    .glassCard()
+
+                    NavigationLink { ContactDuplicatesView() } label: {
+                        HStack {
+                            Label("Contactos duplicados", systemImage: "person.2.badge.gearshape").font(.headline)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                        }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .glassCard()
+
+                    SecurityCard()
 
                     VStack(alignment: .leading, spacing: 14) {
                         Label("Esta app", systemImage: "app.badge").font(.headline)
@@ -41,6 +52,11 @@ struct OptimizeView: View {
                         .pickerStyle(.menu)
                         Text("Medir menos seguido hace que iOptimize gaste menos batería.")
                             .font(.footnote).foregroundStyle(.secondary)
+                        Divider()
+                        RestartReminderSettings()
+                        Divider()
+                        ICloudSettings()
+                        Divider()
                         Button {
                             let freed = Advisor.clearOwnCaches()
                             let size = ByteCountFormatter.string(fromByteCount: freed, countStyle: .file)
@@ -56,7 +72,7 @@ struct OptimizeView: View {
                     }
                     .glassCard()
 
-                    Label("Ningún dato sale de tu iPhone: todo se mide y se queda aquí.", systemImage: "hand.raised.fill")
+                    Label("Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet o activas la copia en iCloud.", systemImage: "hand.raised.fill")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
 
@@ -67,7 +83,7 @@ struct OptimizeView: View {
                 .padding(.bottom, 24)
             }
             .background { AppBackground() }
-            .navigationTitle("Optimizar")
+            .navigationTitle("Consejos")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) { ReportShareMenu() }
             }
@@ -79,7 +95,7 @@ struct OptimizeView: View {
         let issues = items.filter { $0.severity >= .warning }.count
         return HStack(spacing: 16) {
             Image(systemName: worst >= .warning ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
-                .font(.largeTitle)
+                .font(.title)
                 .imageScale(.large)
                 .accessibilityHidden(true)
                 .foregroundStyle(worst.tint)

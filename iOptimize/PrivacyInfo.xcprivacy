@@ -2,13 +2,32 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- iOptimize no rastrea ni recopila datos: todo se mide y se queda en el iPhone. -->
+	<!-- iOptimize no rastrea. Todo se mide y se queda en el iPhone, salvo dos opciones que la persona activa.
+	     1) La prueba de internet, solo si la persona la inicia, descarga y sube bytes de
+	     relleno a speed.cloudflare.com para medir la velocidad. No envía datos del iPhone ni de la persona
+	     (Cloudflare ve la IP, como cualquier web), así que no hay tipos de datos recopilados que declarar. -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
+	<!-- 2) La copia en iCloud (apagada por defecto): el historial y las pruebas de rendimiento van a la
+	     base privada de CloudKit de la persona. El desarrollador no puede verla; se declara igual, por
+	     transparencia, como datos de rendimiento no vinculados a la persona y solo para que la app funcione. -->
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePerformanceData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
 	<!-- APIs con «motivo requerido» que la app usa, y para qué -->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
