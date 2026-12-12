@@ -59,5 +59,7 @@ struct StatusWidget: Widget {
 struct iOptimizeWidgetBundle: WidgetBundle {
     var body: some Widget {
         StatusWidget()
+        OpenTodayControl()
+        StartBenchmarkControl()
     }
 }

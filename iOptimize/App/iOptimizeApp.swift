@@ -34,17 +34,20 @@ struct RootView: View {
     // argumento de arranque «-bienvenidaVista YES», que UserDefaults lee solo.)
     @AppStorage("bienvenidaVista") private var welcomeSeen = false
     @State private var route = ScreenshotRoute.requested
+    @State private var tab = AppTab.hoy
+    @State private var benchmarkFromControl = false
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         // El TabView de iOS 26+ ya trae la barra de pestañas de cristal líquido flotante.
-        TabView {
-            Tab("Hoy", systemImage: "gauge.with.dots.needle.67percent") {
+        TabView(selection: $tab) {
+            Tab("Hoy", systemImage: "gauge.with.dots.needle.67percent", value: AppTab.hoy) {
                 DashboardView()
             }
-            Tab("Optimizar", systemImage: "wand.and.sparkles") {
+            Tab("Optimizar", systemImage: "wand.and.sparkles", value: AppTab.optimizar) {
                 OptimizeView()
             }
-            Tab("Diagnóstico", systemImage: "stethoscope") {
+            Tab("Diagnóstico", systemImage: "stethoscope", value: AppTab.diagnostico) {
                 DiagnosticsView()
             }
         }
@@ -53,5 +56,20 @@ struct RootView: View {
             WelcomeView { welcomeSeen = true }
         }
         .fullScreenCover(item: $route) { $0.view }
+        // Lo que pidió el control del Centro de control (se lee al abrir la app)
+        .onChange(of: phase, initial: true) { _, newPhase in
+            guard newPhase == .active, let destination = ControlRequest.take() else { return }
+            switch destination {
+            case .hoy: tab = .hoy
+            case .prueba:
+                tab = .optimizar
+                benchmarkFromControl = true
+            }
+        }
+        .sheet(isPresented: $benchmarkFromControl) {
+            NavigationStack { BenchmarkView(autoStart: true) }
+        }
     }
 }
+
+enum AppTab: Hashable { case hoy, optimizar, diagnostico }

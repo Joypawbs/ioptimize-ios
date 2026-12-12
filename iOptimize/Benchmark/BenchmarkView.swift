@@ -8,6 +8,10 @@ struct BenchmarkView: View {
     @Query(sort: \BenchmarkRun.date, order: .reverse) private var runs: [BenchmarkRun]
     @State private var runner = BenchmarkRunner()
     @State private var confirmDelete = false
+    /// true cuando se abre desde el control del Centro de control: la prueba empieza sola.
+    private let autoStart: Bool
+
+    init(autoStart: Bool = false) { self.autoStart = autoStart }
 
     var body: some View {
         ScrollView {
@@ -32,7 +36,7 @@ struct BenchmarkView: View {
         .navigationTitle("Rendimiento")
         .task {
             // Solo para la captura del CI (argumento de arranque): corre una prueba real en el simulador
-            if UserDefaults.standard.bool(forKey: "correrPrueba"), runs.isEmpty {
+            if autoStart || (UserDefaults.standard.bool(forKey: "correrPrueba") && runs.isEmpty) {
                 await runner.run(in: context)
             }
         }

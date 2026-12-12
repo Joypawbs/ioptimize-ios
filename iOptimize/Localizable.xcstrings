@@ -171,12 +171,62 @@
         }
       }
     },
+    "Abre iOptimize en Hoy o empieza una prueba de rendimiento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens iOptimize on Today or starts a performance test."
+          }
+        }
+      }
+    },
+    "Abre iOptimize en Hoy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens iOptimize on Today."
+          }
+        }
+      }
+    },
     "Abre iOptimize para medir": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open iOptimize to measure"
+          }
+        }
+      }
+    },
+    "Abre iOptimize y empieza la prueba de rendimiento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens iOptimize and starts the performance test."
+          }
+        }
+      }
+    },
+    "Abrir Hoy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Today"
+          }
+        }
+      }
+    },
+    "Abrir iOptimize": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOptimize"
           }
         }
       }
@@ -697,6 +747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Since it was last turned on"
+          }
+        }
+      }
+    },
+    "Destino": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination"
           }
         }
       }
