@@ -29,9 +29,30 @@ struct Recommendation: Identifiable {
     var path: String? = nil
 }
 
+/// Lo que el Advisor necesita para decidir. Sale del Monitor con la app abierta, o de una lectura
+/// suelta (Siri, Atajos) donde no hay historial de CPU y esa regla simplemente no aplica.
+struct AdvisorInput {
+    var battery: BatteryReading
+    var memory: MemoryReading?
+    var storage: StorageReading?
+    var uptime: TimeInterval
+    var averageCPU: Double?
+
+    @MainActor
+    static func current() -> AdvisorInput {
+        AdvisorInput(battery: BatteryTracker().read(), memory: readMemory(), storage: readStorage(),
+                     uptime: timeSinceBoot(), averageCPU: nil)
+    }
+}
+
 @MainActor
 enum Advisor {
     static func recommendations(for m: Monitor) -> [Recommendation] {
+        recommendations(for: AdvisorInput(battery: m.battery, memory: m.memory, storage: m.storage,
+                                          uptime: m.uptime, averageCPU: m.averageCPU(last: 15)))
+    }
+
+    static func recommendations(for m: AdvisorInput) -> [Recommendation] {
         var list: [Recommendation] = []
         let battery = m.battery
 
@@ -68,7 +89,7 @@ enum Advisor {
                 severity: rate >= 25 ? .critical : .warning, path: String(localized: "Ajustes › Batería")))
         }
 
-        if let avg = m.averageCPU(last: 15), avg >= 70 {
+        if let avg = m.averageCPU, avg >= 70 {
             list.append(.init(
                 id: "cpu", icon: "cpu.fill", title: String(localized: "El procesador está muy ocupado"),
                 detail: String(localized: "Promedio de \(Fmt.percent(avg)) en el último rato. Alguna app trabaja en segundo plano: desactiva la Actualización en segundo plano en las que no necesites."),
@@ -112,6 +133,20 @@ enum Advisor {
                 severity: .ok), at: 0)
         }
         return list.sorted { $0.severity > $1.severity }
+    }
+
+    /// Resumen hablado para Siri y Atajos: batería, temperatura y lo que haya que revisar.
+    static func summary(for input: AdvisorInput) -> String {
+        let thermal = input.battery.thermal.label
+        let status = input.battery.level.map { level in
+            String(localized: "Batería: \(Fmt.percent(level * 100)). Temperatura: \(thermal).")
+        } ?? String(localized: "Temperatura: \(thermal).")
+        let issues = recommendations(for: input).filter { $0.severity >= .warning }
+        guard !issues.isEmpty else {
+            return status + " " + String(localized: "Tu iPhone está bien: no se ve nada frenándolo ahora mismo.")
+        }
+        let titles = issues.map(\.title).formatted(.list(type: .and))
+        return status + " " + String(localized: "Revisa esto: \(titles).")
     }
 
     /// Lo único que esta app puede liberar es lo suyo: su caché de red y sus archivos temporales.

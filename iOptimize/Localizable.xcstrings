@@ -311,6 +311,16 @@
         }
       }
     },
+    "Batería: %@. Temperatura: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery: %1$@. Temperature: %2$@."
+          }
+        }
+      }
+    },
     "CPU": {
       "localizations": {
         "en": {
@@ -1201,12 +1211,32 @@
         }
       }
     },
+    "Resume cómo está el iPhone según iOptimize.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizes how your iPhone is doing, according to iOptimize."
+          }
+        }
+      }
+    },
     "Reuniendo datos…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Collecting data…"
+          }
+        }
+      }
+    },
+    "Revisa esto: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check this: %@."
           }
         }
       }
@@ -1361,6 +1391,16 @@
         }
       }
     },
+    "Temperatura: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperature: %@."
+          }
+        }
+      }
+    },
     "Tibio": {
       "localizations": {
         "en": {
@@ -1437,6 +1477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Total"
+          }
+        }
+      }
+    },
+    "Tu iPhone está bien: no se ve nada frenándolo ahora mismo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iPhone is fine: nothing seems to be slowing it down right now."
           }
         }
       }

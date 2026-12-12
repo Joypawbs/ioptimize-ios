@@ -1,7 +1,9 @@
-"""Compara las claves que el compilador sacó del código (.stringsdata) con el catálogo.
+"""Compara las claves que el compilador sacó del código (.stringsdata) con los catálogos.
 
-Falla si alguna clave no tiene traducción al inglés, para que ningún texto nuevo quede solo
-en español. Uso: python3 tools/textos/revisar.py <carpeta de DerivedData> iOptimize/Localizable.xcstrings
+Cada tabla se revisa contra el catálogo con su nombre (Localizable → Localizable.xcstrings,
+AppShortcuts → AppShortcuts.xcstrings). Falla si alguna clave no tiene traducción al inglés,
+para que ningún texto nuevo quede solo en español.
+Uso: python3 tools/textos/revisar.py <carpeta de DerivedData> <carpeta de los catálogos>
 """
 import glob
 import json
@@ -9,27 +11,29 @@ import os
 import re
 import sys
 
-derived, catalog_path = sys.argv[1], sys.argv[2]
-catalog = json.load(open(catalog_path, encoding="utf-8"))["strings"]
-keys = {}
+derived, catalog_dir = sys.argv[1], sys.argv[2]
+keys = {}  # tabla → {clave: archivo}
 for path in glob.glob(os.path.join(derived, "**", "*.stringsdata"), recursive=True):
     data = json.load(open(path, encoding="utf-8"))
     for table, entries in data.get("tables", {}).items():
-        if table != "Localizable":
-            continue
         for entry in entries:
-            keys.setdefault(entry["key"], os.path.basename(data.get("source", path)))
+            keys.setdefault(table, {}).setdefault(entry["key"], os.path.basename(data.get("source", path)))
 
-# Claves sin letras ("%@", "—") no necesitan traducción
-needed = {k: src for k, src in keys.items() if re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]", k)}
-missing = sorted(k for k in needed if not catalog.get(k, {}).get("localizations", {}).get("en"))
-unused = sorted(k for k in catalog if k not in keys)
-print(f"Claves en el código: {len(needed)} · en el catálogo: {len(catalog)}")
-for k in unused:
-    print(f"::warning::Texto del catálogo que ya no se usa: {k!r}")
-for k in missing:
-    print(f"::error::Falta la traducción al inglés: {k!r} ({needed[k]})")
 if not keys:
     print("::error::El compilador no generó .stringsdata (¿SWIFT_EMIT_LOC_STRINGS?)")
     sys.exit(1)
-sys.exit(1 if missing else 0)
+
+failed = False
+for table, found in sorted(keys.items()):
+    catalog_path = os.path.join(catalog_dir, f"{table}.xcstrings")
+    catalog = json.load(open(catalog_path, encoding="utf-8"))["strings"] if os.path.exists(catalog_path) else {}
+    # Claves sin letras ("%@", "—") no necesitan traducción
+    needed = {k: src for k, src in found.items() if re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]", k)}
+    missing = sorted(k for k in needed if not catalog.get(k, {}).get("localizations", {}).get("en"))
+    print(f"{table}: {len(needed)} claves en el código · {len(catalog)} en el catálogo")
+    for k in sorted(k for k in catalog if k not in found):
+        print(f"::warning::{table}: texto del catálogo que ya no se usa: {k!r}")
+    for k in missing:
+        print(f"::error::{table}: falta la traducción al inglés: {k!r} ({needed[k]})")
+    failed = failed or bool(missing)
+sys.exit(1 if failed else 0)
