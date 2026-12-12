@@ -59,7 +59,10 @@ final class Monitor {
     private let frameMeter = FrameRateMeter()
     private var loop: Task<Void, Never>?
 
-    init() {
+    private let history: HistoryStore?
+
+    init(history: HistoryStore? = nil) {
+        self.history = history
         batteryTracker = BatteryTracker()
         battery = batteryTracker.read()
         frameMeter.onUpdate = { [weak self] fps in
@@ -107,6 +110,7 @@ final class Monitor {
         if let level = battery.level { append(&batteryHistory, now, level * 100) }
         gpu = probe.info
         if let gpu { append(&gpuMemoryHistory, now, Double(gpu.allocatedBytes) / 1_048_576) }
+        history?.recordIfDue(battery: battery, memory: memory, storage: storage, now: now)
     }
 
     private func append(_ history: inout [Sample], _ date: Date, _ value: Double) {

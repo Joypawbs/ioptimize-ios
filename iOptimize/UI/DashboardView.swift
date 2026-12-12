@@ -71,6 +71,13 @@ struct DashboardView: View {
             }
             .background { AppBackground() }
             .navigationTitle("iOptimize")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink { HistoryView() } label: {
+                        Label("Historial", systemImage: "clock.arrow.circlepath")
+                    }
+                }
+            }
             .navigationDestination(for: MetricKind.self) { kind in
                 MetricDetailView(kind: kind)
                     .navigationTransition(.zoom(sourceID: kind, in: zoom))

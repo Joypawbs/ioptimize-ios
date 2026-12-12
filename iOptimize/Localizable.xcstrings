@@ -101,6 +101,36 @@
         }
       }
     },
+    "24 h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 h"
+          }
+        }
+      }
+    },
+    "30 días": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days"
+          }
+        }
+      }
+    },
+    "7 días": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days"
+          }
+        }
+      }
+    },
     "Abre el detalle de %@": {
       "localizations": {
         "en": {
@@ -491,6 +521,16 @@
         }
       }
     },
+    "Espacio libre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free space"
+          }
+        }
+      }
+    },
     "Espacio total": {
       "localizations": {
         "en": {
@@ -587,6 +627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "GPU unavailable"
+          }
+        }
+      }
+    },
+    "Historial": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
           }
         }
       }
@@ -971,6 +1021,16 @@
         }
       }
     },
+    "Periodo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Period"
+          }
+        }
+      }
+    },
     "Pierde %@ por hora. Mira qué app gasta más en la lista de Ajustes › Batería y baja el brillo o desactiva la Actualización en segundo plano.": {
       "localizations": {
         "en": {
@@ -1121,6 +1181,26 @@
         }
       }
     },
+    "Se guarda solo en este iPhone y se borra sola a los 30 días.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's stored only on this iPhone and deleted automatically after 30 days."
+          }
+        }
+      }
+    },
+    "Se guarda una muestra por minuto mientras la app está abierta. Vuelve en un rato.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One sample is saved per minute while the app is open. Check back in a while."
+          }
+        }
+      }
+    },
     "Se liberaron %@ de iOptimize.": {
       "localizations": {
         "en": {
@@ -1257,6 +1337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time since restart"
+          }
+        }
+      }
+    },
+    "Todavía no hay historial": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No history yet"
           }
         }
       }

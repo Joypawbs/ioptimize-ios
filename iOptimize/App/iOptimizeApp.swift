@@ -1,14 +1,25 @@
+import SwiftData
 import SwiftUI
 
 @main
 struct iOptimizeApp: App {
-    @State private var monitor = Monitor()
+    private let container: ModelContainer
+    @State private var monitor: Monitor
+
+    init() {
+        let container = DataStore.makeContainer()
+        self.container = container
+        let history = HistoryStore(container: container)
+        history.purgeIfDue()
+        _monitor = State(initialValue: Monitor(history: history))
+    }
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(monitor)
+                .modelContainer(container)
         }
         // Solo se mide con la app abierta: en segundo plano iOS no deja usar la GPU
         // y seguir leyendo gastaría la batería que se está midiendo.
