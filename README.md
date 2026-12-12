@@ -16,6 +16,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Tiempo sin reiniciar | `sysctl kern.boottime` (respaldo: `ProcessInfo.systemUptime`) | systemUptime no cuenta el tiempo dormido |
 | Ficha del dispositivo | `utsname`, Metal, `UIDevice` | El modelo se muestra como identificador («iPhone17,1») |
 | Historial | SwiftData: una muestra por minuto con la app abierta (batería, temperatura, memoria, espacio) | Se borra sola a los 30 días |
+| Widget | Pequeño y mediano: batería, espacio libre y temperatura de la última medición (App Group) | El widget no mide: muestra cuándo se midió |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

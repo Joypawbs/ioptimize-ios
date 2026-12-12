@@ -5,3 +5,6 @@ dist/
 *.ipa
 .DS_Store
 iOptimize/Info.plist
+iOptimizeWidget/Info.plist
+iOptimize/iOptimize.entitlements
+iOptimizeWidget/iOptimizeWidget.entitlements

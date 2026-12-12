@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@ libres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ free"
+          }
+        }
+      }
+    },
     "%@ libres de %@": {
       "localizations": {
         "en": {
@@ -137,6 +147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opens %@ details"
+          }
+        }
+      }
+    },
+    "Abre iOptimize para medir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOptimize to measure"
           }
         }
       }
@@ -277,6 +297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Battery unavailable"
+          }
+        }
+      }
+    },
+    "Batería, espacio libre y temperatura de la última medición de iOptimize.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery, free space and temperature from iOptimize's latest measurement."
           }
         }
       }
@@ -561,6 +591,16 @@
         }
       }
     },
+    "Estado del iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone status"
+          }
+        }
+      }
+    },
     "Este dispositivo no informa el nivel (por ejemplo, el simulador).": {
       "localizations": {
         "en": {
@@ -747,6 +787,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Median of %1$lld runs: %2$@ ms"
+          }
+        }
+      }
+    },
+    "Medido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measured"
           }
         }
       }
@@ -1447,6 +1497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Value"
+          }
+        }
+      }
+    },
+    "Widget": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget"
           }
         }
       }

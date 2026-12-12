@@ -30,13 +30,15 @@
 				<string>35F9.1</string>
 			</array>
 		</dict>
-		<!-- UserDefaults (@AppStorage): recordar que ya se vio la bienvenida, solo en esta app -->
+		<!-- UserDefaults: @AppStorage de la bienvenida (CA92.1) y la última medición que lee el widget
+		     desde el App Group (1C8F.1) -->
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 	</array>

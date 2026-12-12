@@ -33,6 +33,13 @@ jobs:
           ls build/device/Build/Products/Release-iphoneos/iOptimize.app/Assets.car >/dev/null || { echo "::error::Falta el catálogo de recursos (ícono) en la app"; exit 1; }
           APP=build/device/Build/Products/Release-iphoneos/iOptimize.app
           plutil -lint "$APP/PrivacyInfo.xcprivacy" || { echo "::error::Falta el manifiesto de privacidad en la app"; exit 1; }
+          # Firma ad hoc con los permisos (App Group) para que AltStore o Sideloadly los registren
+          # al volver a firmar; sin esto el widget no podría leer la medición de la app.
+          APPEX="$APP/PlugIns/iOptimizeWidget.appex"
+          [ -d "$APPEX" ] || { echo "::error::La app no trae el widget"; exit 1; }
+          codesign -f -s - --entitlements iOptimizeWidget/iOptimizeWidget.entitlements "$APPEX"
+          codesign -f -s - --entitlements iOptimize/iOptimize.entitlements "$APP"
+          codesign -d --entitlements - "$APP" 2>/dev/null | grep -q group.com.joypawbs.ioptimize || { echo "::error::Falta el App Group en la firma"; exit 1; }
           mkdir -p Payload dist && cp -R build/device/Build/Products/Release-iphoneos/iOptimize.app Payload/
           zip -qry "dist/iOptimize-${GITHUB_REF_NAME//\//-}-ios-sin-firmar.ipa" Payload
       - name: Capturas en el simulador
@@ -58,6 +65,13 @@ jobs:
             xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES
             sleep 12   # varias mediciones para que haya gráficas
             xcrun simctl io "$SIM" screenshot "capturas/panel-$MODO.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/panel-$MODO.png"
+          done
+          # Pantallas internas que no se alcanzan sin tocar (el CI no puede tocar)
+          for P in historial widget; do
+            xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
+            xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir $P
+            sleep 6
+            xcrun simctl io "$SIM" screenshot "capturas/$P.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/$P.png"
           done
           # Versión en inglés
           xcrun simctl ui "$SIM" appearance light

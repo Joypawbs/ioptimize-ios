@@ -60,6 +60,7 @@ final class Monitor {
     private var loop: Task<Void, Never>?
 
     private let history: HistoryStore?
+    private let widgetSync = WidgetSync()
 
     init(history: HistoryStore? = nil) {
         self.history = history
@@ -111,6 +112,7 @@ final class Monitor {
         gpu = probe.info
         if let gpu { append(&gpuMemoryHistory, now, Double(gpu.allocatedBytes) / 1_048_576) }
         history?.recordIfDue(battery: battery, memory: memory, storage: storage, now: now)
+        widgetSync.update(battery: battery, storage: storage, now: now)
     }
 
     private func append(_ history: inout [Sample], _ date: Date, _ value: Double) {
