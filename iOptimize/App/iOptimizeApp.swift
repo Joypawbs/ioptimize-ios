@@ -24,7 +24,12 @@ struct iOptimizeApp: App {
         // Solo se mide con la app abierta: en segundo plano iOS no deja usar la GPU
         // y seguir leyendo gastaría la batería que se está midiendo.
         .onChange(of: phase, initial: true) { _, newPhase in
-            if newPhase == .active { monitor.start() } else { monitor.stop() }
+            if newPhase == .active {
+                monitor.start()
+                Task { await RestartReminder.reschedule() }
+            } else {
+                monitor.stop()
+            }
         }
     }
 }

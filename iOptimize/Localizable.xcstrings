@@ -131,6 +131,16 @@
         }
       }
     },
+    "14 días": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 days"
+          }
+        }
+      }
+    },
     "24 h": {
       "localizations": {
         "en": {
@@ -397,6 +407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple 9 or newer"
+          }
+        }
+      }
+    },
+    "Avisar a los": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind after"
           }
         }
       }
@@ -881,6 +901,16 @@
         }
       }
     },
+    "Es un aviso local según el tiempo encendido; no pasa por internet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's a local reminder based on time since restart; it doesn't go over the internet."
+          }
+        }
+      }
+    },
     "Escucha el tono por cada altavoz. Luego graba unos segundos y escúchalos: la grabación no se guarda.": {
       "localizations": {
         "en": {
@@ -1277,6 +1307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Full"
+          }
+        }
+      }
+    },
+    "Lleva %lld días o más encendido. Reiniciarlo vacía la memoria y cierra procesos trabados. Si ya lo reiniciaste, abre iOptimize y el aviso se reprograma.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has been on for %lld days or more. Restarting clears memory and closes stuck processes. If you've already restarted, open iOptimize and the reminder will reschedule."
           }
         }
       }
@@ -1951,6 +1991,16 @@
         }
       }
     },
+    "Recordarme reiniciar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me to restart"
+          }
+        }
+      }
+    },
     "Reiniciar el iPhone cada semana o dos vacía la memoria y cierra procesos que se quedaron trabados. Si notas el iPhone lento o con poca batería, empieza por aquí.": {
       "localizations": {
         "en": {
@@ -2211,6 +2261,16 @@
         }
       }
     },
+    "Sin permiso de notificaciones: actívalo en Ajustes › Notificaciones › iOptimize.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notification permission: turn it on in Settings › Notifications › iOptimize."
+          }
+        }
+      }
+    },
     "Sin reiniciar": {
       "localizations": {
         "en": {
@@ -2337,6 +2397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap the screen to change color. Look for dots that don't change, blotches or lines."
+          }
+        }
+      }
+    },
+    "Toca reiniciar el iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time to restart your iPhone"
           }
         }
       }

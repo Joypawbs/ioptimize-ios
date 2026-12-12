@@ -41,6 +41,9 @@ struct OptimizeView: View {
                         .pickerStyle(.menu)
                         Text("Medir menos seguido hace que iOptimize gaste menos batería.")
                             .font(.footnote).foregroundStyle(.secondary)
+                        Divider()
+                        RestartReminderSettings()
+                        Divider()
                         Button {
                             let freed = Advisor.clearOwnCaches()
                             let size = ByteCountFormatter.string(fromByteCount: freed, countStyle: .file)
