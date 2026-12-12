@@ -59,7 +59,18 @@ jobs:
             sleep 12   # varias mediciones para que haya gráficas
             xcrun simctl io "$SIM" screenshot "capturas/panel-$MODO.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/panel-$MODO.png"
           done
+          # Versión en inglés
+          xcrun simctl ui "$SIM" appearance light
+          xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
+          xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -AppleLanguages "(en)" -AppleLocale en_US
+          sleep 10
+          xcrun simctl io "$SIM" screenshot "capturas/panel-en.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/panel-en.png"
+      - name: Traducciones completas
+        run: |
+          python3 tools/textos/revisar.py build/sim iOptimize/Localizable.xcstrings
+          ls build/sim/Build/Products/Debug-iphonesimulator/iOptimize.app/en.lproj/ || { echo "::error::La app no trae la carpeta en.lproj"; exit 1; }
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ioptimize
           path: |

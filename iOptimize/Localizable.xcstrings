@@ -1,0 +1,1396 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "%@ (simulador)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (simulator)"
+          }
+        }
+      }
+    },
+    "%@ de %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%@ libres de %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ free of %2$@"
+          }
+        }
+      }
+    },
+    "%lld cosas por revisar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld things to check"
+          }
+        }
+      }
+    },
+    "%lld días, %lld h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld days, %2$lld h"
+          }
+        }
+      }
+    },
+    "%lld h %lld min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld h %2$lld min"
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld núcleos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cores"
+          }
+        }
+      }
+    },
+    "1 cosa por revisar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 thing to check"
+          }
+        }
+      }
+    },
+    "1 día, %lld h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 day, %lld h"
+          }
+        }
+      }
+    },
+    "Abre el detalle de %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens %@ details"
+          }
+        }
+      }
+    },
+    "Activa el Modo de bajo consumo para que dure más. También está en el Centro de control.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on Low Power Mode to make it last longer. It's also in Control Center."
+          }
+        }
+      }
+    },
+    "Activado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "Ahora %@, mínimo %@, máximo %@, en los últimos %lld puntos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now %1$@, low %2$@, high %3$@, over the last %4$lld points"
+          }
+        }
+      }
+    },
+    "Ahorra batería limitando CPU, GPU y tareas en segundo plano. Es normal que todo vaya un poco más lento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It saves battery by limiting the CPU, GPU and background tasks. It's normal for everything to feel a bit slower."
+          }
+        }
+      }
+    },
+    "Ajustes › Batería": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings › Battery"
+          }
+        }
+      }
+    },
+    "Ajustes › Batería › Modo de bajo consumo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings › Battery › Low Power Mode"
+          }
+        }
+      }
+    },
+    "Ajustes › General › Actualización en segundo plano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings › General › Background App Refresh"
+          }
+        }
+      }
+    },
+    "Ajustes › General › Almacenamiento del iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings › General › iPhone Storage"
+          }
+        }
+      }
+    },
+    "Ajustes › General › Apagar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings › General › Shut Down"
+          }
+        }
+      }
+    },
+    "Almacenamiento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage"
+          }
+        }
+      }
+    },
+    "Apple 9 o superior": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 9 or newer"
+          }
+        }
+      }
+    },
+    "Batería": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery"
+          }
+        }
+      }
+    },
+    "Batería baja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low battery"
+          }
+        }
+      }
+    },
+    "Batería no disponible": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery unavailable"
+          }
+        }
+      }
+    },
+    "CPU": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU"
+          }
+        }
+      }
+    },
+    "Cada 1 s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 1 s"
+          }
+        }
+      }
+    },
+    "Cada 2 s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 2 s"
+          }
+        }
+      }
+    },
+    "Cada 5 s (ahorro)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 5 s (saver)"
+          }
+        }
+      }
+    },
+    "Calculando…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating…"
+          }
+        }
+      }
+    },
+    "Caliente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hot"
+          }
+        }
+      }
+    },
+    "Cargando": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charging"
+          }
+        }
+      }
+    },
+    "Casi sin espacio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost out of space"
+          }
+        }
+      }
+    },
+    "Chip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chip"
+          }
+        }
+      }
+    },
+    "Con batería": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On battery"
+          }
+        }
+      }
+    },
+    "Crítico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Critical"
+          }
+        }
+      }
+    },
+    "Cuadros por segundo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames per second"
+          }
+        }
+      }
+    },
+    "Cuadros por segundo respecto al máximo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames per second compared to the maximum"
+          }
+        }
+      }
+    },
+    "Cuántos días lleva encendido el iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many days your iPhone has been on."
+          }
+        }
+      }
+    },
+    "Desactivado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "Desconocido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "Desde el último encendido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Since it was last turned on"
+          }
+        }
+      }
+    },
+    "El chip, cuadros por segundo y una prueba de rendimiento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The chip, frames per second and a performance test."
+          }
+        }
+      }
+    },
+    "El iPhone está caliente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iPhone is hot"
+          }
+        }
+      }
+    },
+    "El procesador está muy ocupado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The processor is very busy"
+          }
+        }
+      }
+    },
+    "El ritmo se calcula con los cambios reales del nivel mientras la app está abierta; tarda unos minutos. iOS no deja ver la salud de la batería ni sus ciclos desde una app: están en Ajustes › Batería › Salud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rate comes from real changes in the level while the app is open, so it takes a few minutes. iOS doesn't let apps read battery health or cycle count: they're in Settings › Battery › Battery Health."
+          }
+        }
+      }
+    },
+    "Empezar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get started"
+          }
+        }
+      }
+    },
+    "En uso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In use"
+          }
+        }
+      }
+    },
+    "Es normal que iOS use casi toda la memoria: guarda apps abiertas para volver a ellas rápido y la libera sola cuando hace falta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's normal for iOS to use almost all the memory: it keeps apps open so you can return to them quickly, and frees it on its own when needed."
+          }
+        }
+      }
+    },
+    "Espacio total": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total space"
+          }
+        }
+      }
+    },
+    "Esta app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app"
+          }
+        }
+      }
+    },
+    "Estado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "Este dispositivo no informa el nivel (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device doesn't report the level (for example, the simulator)."
+          }
+        }
+      }
+    },
+    "Este dispositivo no ofrece Metal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device doesn't support Metal."
+          }
+        }
+      }
+    },
+    "Este iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone"
+          }
+        }
+      }
+    },
+    "Familia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family"
+          }
+        }
+      }
+    },
+    "Frecuencia de medición": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measurement frequency"
+          }
+        }
+      }
+    },
+    "GPU": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPU"
+          }
+        }
+      }
+    },
+    "GPU no disponible": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPU unavailable"
+          }
+        }
+      }
+    },
+    "Historial de %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ history"
+          }
+        }
+      }
+    },
+    "Historial de memoria de GPU": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPU memory history"
+          }
+        }
+      }
+    },
+    "Historial de memoria en uso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory in use history"
+          }
+        }
+      }
+    },
+    "Historial de uso de CPU": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU usage history"
+          }
+        }
+      }
+    },
+    "Historial del nivel de batería": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery level history"
+          }
+        }
+      }
+    },
+    "Las apps se recargarán al volver a ellas. Reiniciar el iPhone de vez en cuando vacía la memoria por completo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps will reload when you go back to them. Restarting your iPhone now and then clears memory completely."
+          }
+        }
+      }
+    },
+    "Llena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full"
+          }
+        }
+      }
+    },
+    "Lleva %lld días sin reiniciar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days without a restart"
+          }
+        }
+      }
+    },
+    "Límite recomendado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended limit"
+          }
+        }
+      }
+    },
+    "Mediana de %lld pasadas: %@ ms": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Median of %1$lld runs: %2$@ ms"
+          }
+        }
+      }
+    },
+    "Medir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure"
+          }
+        }
+      }
+    },
+    "Medir la GPU": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure the GPU"
+          }
+        }
+      }
+    },
+    "Medir menos seguido hace que iOptimize gaste menos batería.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring less often makes iOptimize use less battery."
+          }
+        }
+      }
+    },
+    "Memoria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory"
+          }
+        }
+      }
+    },
+    "Memoria casi llena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory almost full"
+          }
+        }
+      }
+    },
+    "Memoria de GPU de esta app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app's GPU memory"
+          }
+        }
+      }
+    },
+    "Memoria en uso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory in use"
+          }
+        }
+      }
+    },
+    "Memoria en uso y almacenamiento libre.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory in use and free storage."
+          }
+        }
+      }
+    },
+    "Memoria y espacio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory and storage"
+          }
+        }
+      }
+    },
+    "Midiendo…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring…"
+          }
+        }
+      }
+    },
+    "Modelo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "Modo de bajo consumo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low Power Mode"
+          }
+        }
+      }
+    },
+    "Modo de bajo consumo activo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low Power Mode is on"
+          }
+        }
+      }
+    },
+    "Ninguna app de iOS puede cerrar otras apps ni liberar su memoria: por eso iOptimize te dice qué está frenando el iPhone y dónde arreglarlo, en vez de prometer un «acelerador».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No iOS app can close other apps or free their memory. That's why iOptimize tells you what's slowing your iPhone down and where to fix it, instead of promising a \"booster\"."
+          }
+        }
+      }
+    },
+    "Ninguna app de la App Store puede ver el consumo por app, el % de GPU del sistema, la salud o los ciclos de la batería, ni cerrar apps, liberar su RAM o activar el Modo de bajo consumo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No App Store app can see per-app usage, system GPU %, battery health or cycle count, or close apps, free their RAM or turn on Low Power Mode."
+          }
+        }
+      }
+    },
+    "Ningún dato sale de tu iPhone: todo se mide y se queda aquí.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data leaves your iPhone: everything is measured and stays here."
+          }
+        }
+      }
+    },
+    "Nivel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level"
+          }
+        }
+      }
+    },
+    "Nivel de batería": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery level"
+          }
+        }
+      }
+    },
+    "Nivel, ritmo de descarga, tiempo restante y temperatura.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level, drain rate, time left and temperature."
+          }
+        }
+      }
+    },
+    "No disponible": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable"
+          }
+        }
+      }
+    },
+    "No se ve nada frenando el iPhone ahora mismo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing seems to be slowing your iPhone down right now."
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "Núcleo %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core %lld"
+          }
+        }
+      }
+    },
+    "Núcleos activos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active cores"
+          }
+        }
+      }
+    },
+    "Optimizar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optimize"
+          }
+        }
+      }
+    },
+    "Panel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dashboard"
+          }
+        }
+      }
+    },
+    "Pierde %@ por hora. Mira qué app gasta más en la lista de Ajustes › Batería y baja el brillo o desactiva la Actualización en segundo plano.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's losing %@ per hour. Check which app uses the most in Settings › Battery, and lower the brightness or turn off Background App Refresh."
+          }
+        }
+      }
+    },
+    "Poco espacio libre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low free space"
+          }
+        }
+      }
+    },
+    "Por eso **Optimizar** revisa los datos y te dice qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's why **Optimize** reviews the data and tells you what's slowing your iPhone down and where in Settings to fix it. There are no fake \"speed up\" buttons."
+          }
+        }
+      }
+    },
+    "Por núcleo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per core"
+          }
+        }
+      }
+    },
+    "Promedio de %@ en el último rato. Alguna app trabaja en segundo plano: desactiva la Actualización en segundo plano en las que no necesites.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average of %@ recently. Some app is working in the background: turn off Background App Refresh for the ones you don't need."
+          }
+        }
+      }
+    },
+    "Prueba de rendimiento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance test"
+          }
+        }
+      }
+    },
+    "Quedan %@. Con tan poco espacio iOS va más lento y no puede actualizarse. Borra apps o videos que no uses.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left. With so little space iOS runs slower and can't update. Delete apps or videos you don't use."
+          }
+        }
+      }
+    },
+    "Quedan %@. Conviene dejar al menos un 10 %% libre para que iOS trabaje cómodo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left. It's best to keep at least 10%% free so iOS has room to work."
+          }
+        }
+      }
+    },
+    "Qué mide iOptimize": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What iOptimize measures"
+          }
+        }
+      }
+    },
+    "Qué no puede medir iOS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What iOS can't measure"
+          }
+        }
+      }
+    },
+    "Reiniciar el iPhone cada semana o dos vacía la memoria y cierra procesos que se quedaron trabados. Si notas el iPhone lento o con poca batería, empieza por aquí.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restarting your iPhone every week or two clears memory and ends stuck processes. If your iPhone feels slow or the battery drains fast, start here."
+          }
+        }
+      }
+    },
+    "Rendimiento bien": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance looks good"
+          }
+        }
+      }
+    },
+    "Reuniendo datos…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collecting data…"
+          }
+        }
+      }
+    },
+    "Ritmo de descarga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drain rate"
+          }
+        }
+      }
+    },
+    "Se está descargando rápido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's draining fast"
+          }
+        }
+      }
+    },
+    "Se liberaron %@ de iOptimize.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freed %@ from iOptimize."
+          }
+        }
+      }
+    },
+    "Se revisa solo con cada medición.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It updates with every measurement."
+          }
+        }
+      }
+    },
+    "Siguiente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "Sin datos todavía": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data yet"
+          }
+        }
+      }
+    },
+    "Sin reiniciar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Since restart"
+          }
+        }
+      }
+    },
+    "Sistema": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "Solo esta app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app only"
+          }
+        }
+      }
+    },
+    "Solo sin cargador": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only when unplugged"
+          }
+        }
+      }
+    },
+    "Temperatura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperature"
+          }
+        }
+      }
+    },
+    "Temperatura algo alta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperature a bit high"
+          }
+        }
+      }
+    },
+    "Temperatura: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperature: %@"
+          }
+        }
+      }
+    },
+    "Tibio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warm"
+          }
+        }
+      }
+    },
+    "Tiempo restante": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time left"
+          }
+        }
+      }
+    },
+    "Tiempo sin reiniciar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time since restart"
+          }
+        }
+      }
+    },
+    "Todavía rinde normal. Si sigue subiendo, iOS empezará a limitar el rendimiento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance is still normal. If it keeps rising, iOS will start limiting performance."
+          }
+        }
+      }
+    },
+    "Todo el sistema": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole system"
+          }
+        }
+      }
+    },
+    "Todo en orden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All good"
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        }
+      }
+    },
+    "Uso de CPU": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU usage"
+          }
+        }
+      }
+    },
+    "Uso por núcleo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage per core"
+          }
+        }
+      }
+    },
+    "Uso total": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total usage"
+          }
+        }
+      }
+    },
+    "Uso total y por núcleo, y cuánto usa esta app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total and per-core usage, and how much this app uses."
+          }
+        }
+      }
+    },
+    "Vaciar la caché de iOptimize": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear iOptimize's cache"
+          }
+        }
+      }
+    },
+    "de %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %@"
+          }
+        }
+      }
+    },
+    "iOS no deja ver cuánto CPU usa cada app; solo el total del sistema y el de esta app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS doesn't show how much CPU each app uses, only the system total and this app's own."
+          }
+        }
+      }
+    },
+    "iOS no publica el % de uso de la GPU de otras apps. La prueba mide cuánto rinde tu GPU ahora: si sale baja, el calor o el Modo de bajo consumo la están limitando.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS doesn't publish other apps' GPU usage %. The test measures how your GPU performs right now: if it's low, heat or Low Power Mode is limiting it."
+          }
+        }
+      }
+    },
+    "iOS ya está bajando la velocidad de CPU y GPU para enfriarse. Quítale la funda, sácalo del sol y cierra juegos, cámara o navegación hasta que baje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS is already slowing the CPU and GPU to cool down. Take off the case, move it out of the sun and close games, the camera or navigation until it cools."
+          }
+        }
+      }
+    },
+    "iOptimize": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize"
+          }
+        }
+      }
+    },
+    "millones de op/s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "million ops/s"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

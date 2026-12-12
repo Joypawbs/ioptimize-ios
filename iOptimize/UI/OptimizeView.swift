@@ -30,7 +30,8 @@ struct OptimizeView: View {
                             .font(.footnote).foregroundStyle(.secondary)
                         Button {
                             let freed = Advisor.clearOwnCaches()
-                            freedMessage = "Se liberaron \(ByteCountFormatter.string(fromByteCount: freed, countStyle: .file)) de iOptimize."
+                            let size = ByteCountFormatter.string(fromByteCount: freed, countStyle: .file)
+                            freedMessage = String(localized: "Se liberaron \(size) de iOptimize.")
                         } label: {
                             Label("Vaciar la caché de iOptimize", systemImage: "trash")
                                 .frame(maxWidth: .infinity).padding(.vertical, 4)
@@ -68,8 +69,12 @@ struct OptimizeView: View {
                 .foregroundStyle(worst.tint)
                 .symbolEffect(.bounce, value: issues)
             VStack(alignment: .leading, spacing: 4) {
-                Text(issues == 0 ? "Rendimiento bien" : "\(issues) \(issues == 1 ? "cosa" : "cosas") por revisar")
-                    .font(.title3.weight(.bold))
+                Group {
+                    if issues == 0 { Text("Rendimiento bien") }
+                    else if issues == 1 { Text("1 cosa por revisar") }
+                    else { Text("\(issues) cosas por revisar") }
+                }
+                .font(.title3.weight(.bold))
                 Text("Se revisa solo con cada medición.").font(.subheadline).foregroundStyle(.secondary)
             }
         }

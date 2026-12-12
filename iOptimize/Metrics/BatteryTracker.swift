@@ -68,11 +68,11 @@ final class BatteryTracker {
 extension ProcessInfo.ThermalState {
     var label: String {
         switch self {
-        case .nominal: "Normal"
-        case .fair: "Tibio"
-        case .serious: "Caliente"
-        case .critical: "Crítico"
-        @unknown default: "Desconocido"
+        case .nominal: String(localized: "Normal")
+        case .fair: String(localized: "Tibio")
+        case .serious: String(localized: "Caliente")
+        case .critical: String(localized: "Crítico")
+        @unknown default: String(localized: "Desconocido")
         }
     }
 }
@@ -80,11 +80,11 @@ extension ProcessInfo.ThermalState {
 extension UIDevice.BatteryState {
     var label: String {
         switch self {
-        case .charging: "Cargando"
-        case .full: "Llena"
-        case .unplugged: "Con batería"
-        case .unknown: "No disponible"
-        @unknown default: "No disponible"
+        case .charging: String(localized: "Cargando")
+        case .full: String(localized: "Llena")
+        case .unplugged: String(localized: "Con batería")
+        case .unknown: String(localized: "No disponible")
+        @unknown default: String(localized: "No disponible")
         }
     }
 }

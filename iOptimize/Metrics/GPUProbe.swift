@@ -68,7 +68,7 @@ final class GPUProbe {
     private static func familyName(_ device: MTLDevice) -> String {
         let families: [(MTLGPUFamily, String)] = [
             // .apple9 es la familia más nueva que todo SDK de iOS 26 conoce: más nueva se muestra como «9 o superior».
-            (.apple9, "Apple 9 o superior"), (.apple8, "Apple 8"),
+            (.apple9, String(localized: "Apple 9 o superior")), (.apple8, "Apple 8"),
             (.apple7, "Apple 7"), (.apple6, "Apple 6"),
         ]
         return families.first { device.supportsFamily($0.0) }?.1 ?? "Apple"

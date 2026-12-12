@@ -13,9 +13,9 @@ enum SamplingSpeed: Double, CaseIterable, Identifiable {
     var id: Double { rawValue }
     var label: String {
         switch self {
-        case .fast: "Cada 1 s"
-        case .normal: "Cada 2 s"
-        case .saver: "Cada 5 s (ahorro)"
+        case .fast: String(localized: "Cada 1 s")
+        case .normal: String(localized: "Cada 2 s")
+        case .saver: String(localized: "Cada 5 s (ahorro)")
         }
     }
 }

@@ -1,6 +1,7 @@
 name: iOptimize
 # Monitor de rendimiento para iOS (Swift + SwiftUI, Liquid Glass). Se genera con XcodeGen.
 options:
+  developmentLanguage: es
   bundleIdPrefix: com.joypawbs.ioptimize
   deploymentTarget:
     iOS: "26.0"   # Liquid Glass existe desde iOS 26; corre igual en iOS 27
@@ -10,6 +11,9 @@ settings:
     MARKETING_VERSION: "1.1.0"
     CURRENT_PROJECT_VERSION: "2"
     SWIFT_VERSION: "5.0"
+    # Textos en Localizable.xcstrings (español base, inglés); el compilador saca las claves del código
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
 targets:
   iOptimize:
     type: application
@@ -26,7 +30,7 @@ targets:
       properties:
         CFBundleDisplayName: iOptimize
         CFBundleDevelopmentRegion: es
-        CFBundleLocalizations: [es]
+        CFBundleLocalizations: [es, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
