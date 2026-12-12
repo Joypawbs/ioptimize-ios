@@ -39,6 +39,7 @@
   "Batería no disponible": "Battery unavailable",
   "Batería, espacio libre y temperatura de la última medición de iOptimize.": "Battery, free space and temperature from iOptimize's latest measurement.",
   "Batería: %@. Temperatura: %@.": "Battery: %1$@. Temperature: %2$@.",
+  "Batería: %lld %%": "Battery: %lld %%",
   "Bien, con detalles": "Good, with a few issues",
   "Borrar": "Delete",
   "Borrar todas las pruebas": "Delete all tests",

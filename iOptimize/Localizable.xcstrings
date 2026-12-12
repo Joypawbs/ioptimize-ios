@@ -401,6 +401,16 @@
         }
       }
     },
+    "Batería: %lld %%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery: %lld %%"
+          }
+        }
+      }
+    },
     "Bien, con detalles": {
       "localizations": {
         "en": {
