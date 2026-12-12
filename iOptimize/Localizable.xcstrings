@@ -61,6 +61,16 @@
         }
       }
     },
+    "%lld días": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days"
+          }
+        }
+      }
+    },
     "%lld días, %lld h": {
       "localizations": {
         "en": {
@@ -391,6 +401,16 @@
         }
       }
     },
+    "Bien, con detalles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good, with a few issues"
+          }
+        }
+      }
+    },
     "Borrar": {
       "localizations": {
         "en": {
@@ -677,6 +697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diagnostics"
+          }
+        }
+      }
+    },
+    "Días sin reiniciar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days without restarting"
           }
         }
       }
@@ -1081,6 +1111,16 @@
         }
       }
     },
+    "Hoy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
     "Igual que la anterior": {
       "localizations": {
         "en": {
@@ -1431,12 +1471,42 @@
         }
       }
     },
+    "Muy bien": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very good"
+          }
+        }
+      }
+    },
     "Máximo a la vez: %lld": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Most at once: %lld"
+          }
+        }
+      }
+    },
+    "Nada resta puntos: temperatura, espacio, memoria, reinicio y descarga están bien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing takes points away: temperature, storage, memory, restarts and battery drain are all fine."
+          }
+        }
+      }
+    },
+    "Necesita atención": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs attention"
           }
         }
       }
@@ -1541,6 +1611,26 @@
         }
       }
     },
+    "Nota del iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone score"
+          }
+        }
+      }
+    },
+    "Nota del iPhone: %lld de 100. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone score: %1$lld out of 100. %2$@"
+          }
+        }
+      }
+    },
     "Núcleo": {
       "localizations": {
         "en": {
@@ -1597,16 +1687,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optimize"
-          }
-        }
-      }
-    },
-    "Panel": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dashboard"
           }
         }
       }
@@ -1877,6 +1957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collecting data…"
+          }
+        }
+      }
+    },
+    "Revisa esto ya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check this now"
           }
         }
       }
