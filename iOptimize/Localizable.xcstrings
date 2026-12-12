@@ -61,6 +61,16 @@
         }
       }
     },
+    "%@, último minuto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, last minute"
+          }
+        }
+      }
+    },
     "%lld cosas por revisar": {
       "localizations": {
         "en": {
@@ -197,6 +207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "7 days"
+          }
+        }
+      }
+    },
+    "Abre Consejos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Tips"
           }
         }
       }
@@ -387,6 +407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turn it on in Settings › iOptimize › Location for this test."
+          }
+        }
+      }
+    },
+    "Ahora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
           }
         }
       }
@@ -1101,6 +1131,16 @@
         }
       }
     },
+    "Consejo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip"
+          }
+        }
+      }
+    },
     "Consejos": {
       "localizations": {
         "en": {
@@ -1167,6 +1207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Frames per second compared to the maximum"
+          }
+        }
+      }
+    },
+    "Cuadros por segundo y memoria de la GPU mientras miras": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames per second and GPU memory while you watch"
           }
         }
       }
@@ -1541,12 +1591,32 @@
         }
       }
     },
+    "Estado de iOS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS state"
+          }
+        }
+      }
+    },
     "Estado del iPhone": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iPhone status"
+          }
+        }
+      }
+    },
+    "Estado térmico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thermal state"
           }
         }
       }
@@ -1801,6 +1871,16 @@
         }
       }
     },
+    "GPU en vivo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live GPU"
+          }
+        }
+      }
+    },
     "GPU no disponible": {
       "localizations": {
         "en": {
@@ -1947,16 +2027,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "History"
-          }
-        }
-      }
-    },
-    "Historial de %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ history"
           }
         }
       }
@@ -4061,6 +4131,16 @@
         }
       }
     },
+    "Todo en orden por ahora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All good for now"
+          }
+        }
+      }
+    },
     "Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet o activas la copia en iCloud.": {
       "localizations": {
         "en": {
@@ -4331,6 +4411,16 @@
         }
       }
     },
+    "de 100": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "out of 100"
+          }
+        }
+      }
+    },
     "espacio_libre_bytes": {
       "localizations": {
         "en": {
@@ -4387,6 +4477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS slowed down to cool off. That's normal under long loads; heat, a case or charging make it drop more."
+          }
+        }
+      }
+    },
+    "iOS no deja a las apps leer grados: solo dice si el iPhone está normal, tibio, caliente o en estado crítico. Cuando se calienta, baja la velocidad del chip para protegerse.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS doesn't let apps read degrees: it only says whether the iPhone is normal, warm, hot or critical. When it heats up, it slows the chip down to protect itself."
           }
         }
       }

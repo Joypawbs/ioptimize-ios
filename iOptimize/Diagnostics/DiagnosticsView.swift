@@ -20,6 +20,8 @@ struct TestsView: View {
                         Divider()
                         testLink("Calor sostenido", detail: "5 minutos de GPU para ver si el iPhone se frena al calentarse", icon: "thermometer.sun", tint: Theme.temperature) { SustainedTestView() }
                         Divider()
+                        testLink("GPU en vivo", detail: "Cuadros por segundo y memoria de la GPU mientras miras", icon: "square.stack.3d.up.fill", tint: Theme.gpu) { MetricDetailView(kind: .gpu) }
+                        Divider()
                         testLink("Internet", detail: "Latencia, descarga y subida; solo si la inicias", icon: "network", tint: Theme.memory) { InternetTestView() }
                     }
                     .glassCard()

@@ -114,6 +114,8 @@ struct Sparkline: View {
     var label: LocalizedStringKey
     var unit: String = "%"
     var maxValue: Double? = 100
+    /// Resumen para VoiceOver cuando la serie no es un número con unidad (la temperatura).
+    var summary: String? = nil
 
     var body: some View {
         Chart(samples) { s in
@@ -130,7 +132,7 @@ struct Sparkline: View {
         // En la tarjeta basta con un resumen: un punto por punto sería eterno con VoiceOver.
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
-        .accessibilityValue(historySummary(samples, unit: unit))
+        .accessibilityValue(summary ?? historySummary(samples, unit: unit))
     }
 }
 

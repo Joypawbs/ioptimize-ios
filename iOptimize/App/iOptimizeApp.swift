@@ -47,7 +47,7 @@ struct RootView: View {
         // El TabView de iOS 26+ ya trae la barra de pestañas de cristal líquido flotante.
         TabView(selection: $tab) {
             Tab("Hoy", systemImage: "gauge.with.dots.needle.67percent", value: AppTab.hoy) {
-                DashboardView()
+                DashboardView { tab = .consejos }
             }
             Tab("Pruebas", systemImage: "checklist", value: AppTab.pruebas) {
                 TestsView()

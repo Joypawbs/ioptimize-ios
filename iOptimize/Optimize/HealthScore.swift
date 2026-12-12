@@ -97,30 +97,39 @@ extension Advisor {
 /// Tarjeta de la nota en Hoy.
 struct HealthScoreCard: View {
     let score: HealthScore
+    @ScaledMetric(relativeTo: .largeTitle) private var ringSize: CGFloat = 150
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .center, spacing: 16) {
-                ZStack {
-                    Circle().stroke(score.tint.opacity(0.25), lineWidth: 10)
-                    Circle().trim(from: 0, to: Double(score.value) / 100)
-                        .stroke(score.tint, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
+        VStack(alignment: .leading, spacing: 14) {
+        VStack(spacing: 14) {
+            ZStack {
+                Circle().stroke(score.tint.opacity(0.2), lineWidth: 16)
+                Circle().trim(from: 0, to: Double(score.value) / 100)
+                    .stroke(score.tint.gradient, style: StrokeStyle(lineWidth: 16, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(.smooth(duration: 0.6), value: score.value)
+                VStack(spacing: 0) {
                     Text("\(score.value)")
-                        .font(.system(.title, design: .rounded, weight: .bold))
+                        .font(.system(size: 56, weight: .bold, design: .rounded))
                         .monospacedDigit()
+                        .contentTransition(.numericText())
                         .minimumScaleFactor(0.5)
+                    Text("de 100").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
                 }
-                .frame(width: 84, height: 84)
-                .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Nota del iPhone").font(.headline)
-                    Text(score.verdict).font(.title3.weight(.semibold)).foregroundStyle(score.tint)
-                }
+                .padding(20)
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("Nota del iPhone: \(score.value) de 100. \(score.verdict)"))
+            .frame(width: min(ringSize, 220), height: min(ringSize, 220))
+            .frame(maxWidth: .infinity)
+            VStack(spacing: 2) {
+                Text("Nota del iPhone").font(.subheadline).foregroundStyle(.secondary)
+                Text(score.verdict).font(.title3.weight(.semibold)).foregroundStyle(score.tint)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Nota del iPhone: \(score.value) de 100. \(score.verdict)"))
 
+        VStack(alignment: .leading, spacing: 10) {
             if score.topReasons.isEmpty {
                 Text("Nada resta puntos: temperatura, espacio, memoria, reinicio y descarga están bien.")
                     .font(.footnote).foregroundStyle(.secondary)
@@ -130,12 +139,14 @@ struct HealthScoreCard: View {
                         Label(factor.title, systemImage: factor.icon)
                         Spacer()
                         Text(factor.detail).foregroundStyle(.secondary)
-                        Text("−\(factor.points)").fontWeight(.semibold).monospacedDigit()
+                        Text("−\(factor.points)").font(.metric(.subheadline, weight: .semibold))
                     }
                     .font(.subheadline)
                     .accessibilityElement(children: .combine)
                 }
             }
+        }
+        .padding(.top, 4)
         }
         .glassCard(tint: score.tint)
     }

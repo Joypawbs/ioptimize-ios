@@ -12,6 +12,7 @@ struct MetricDetailView: View {
                 case .gpu: GPUDetail()
                 case .battery: BatteryDetail()
                 case .memory: MemoryDetail()
+                case .temperature: TemperatureDetail()
                 }
             }
             .padding()
@@ -201,5 +202,43 @@ private struct MemoryDetail: View {
 
         Text("Es normal que iOS use casi toda la memoria: guarda apps abiertas para volver a ellas rápido y la libera sola cuando hace falta.")
             .font(.footnote).foregroundStyle(.secondary)
+    }
+}
+
+// MARK: - Temperatura
+
+/// iOS no da grados: da un estado de 4 niveles. Se dibuja en escalones, sin inventar °C.
+private struct TemperatureDetail: View {
+    @Environment(Monitor.self) private var monitor
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Estado térmico").font(.headline)
+            Chart(monitor.thermalHistory) { s in
+                LineMark(x: .value("Hora", s.date), y: .value("Temperatura", s.value))
+                    .foregroundStyle(Theme.temperature)
+                    .lineStyle(StrokeStyle(lineWidth: 2.5))
+                    .interpolationMethod(.stepEnd)
+                    .accessibilityLabel(s.date.formatted(date: .omitted, time: .standard))
+                    .accessibilityValue((ProcessInfo.ThermalState(rawValue: Int(s.value)) ?? .nominal).label)
+            }
+            .chartYScale(domain: 0...3)
+            .chartYAxis {
+                AxisMarks(values: [0, 1, 2, 3]) { mark in
+                    AxisGridLine()
+                    AxisValueLabel { Text((ProcessInfo.ThermalState(rawValue: mark.as(Int.self) ?? 0) ?? .nominal).label) }
+                }
+            }
+            .frame(height: 180)
+            .accessibilityLabel("Estado térmico")
+        }
+        .glassCard(tint: Theme.temperature)
+
+        VStack(alignment: .leading, spacing: 12) {
+            StatRow(label: "Ahora", value: monitor.battery.thermal.label, icon: "thermometer.medium")
+            Text("iOS no deja a las apps leer grados: solo dice si el iPhone está normal, tibio, caliente o en estado crítico. Cuando se calienta, baja la velocidad del chip para protegerse.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .glassCard()
     }
 }

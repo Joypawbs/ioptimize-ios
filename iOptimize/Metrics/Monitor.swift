@@ -42,6 +42,8 @@ final class Monitor {
     private(set) var memoryHistory: [Sample] = []
     private(set) var gpuMemoryHistory: [Sample] = []
     private(set) var batteryHistory: [Sample] = []
+    /// Estado térmico de iOS (0 normal … 3 crítico) en cada lectura: la línea de la tarjeta de temperatura.
+    private(set) var thermalHistory: [Sample] = []
 
     var speed: SamplingSpeed = .normal {
         didSet { if loop != nil { start() } }
@@ -109,6 +111,7 @@ final class Monitor {
         uptime = timeSinceBoot()
         battery = batteryTracker.read()
         if let level = battery.level { append(&batteryHistory, now, level * 100) }
+        append(&thermalHistory, now, Double(battery.thermal.rawValue))
         gpu = probe.info
         if let gpu { append(&gpuMemoryHistory, now, Double(gpu.allocatedBytes) / 1_048_576) }
         history?.recordIfDue(battery: battery, memory: memory, storage: storage, now: now)
