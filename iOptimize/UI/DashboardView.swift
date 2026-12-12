@@ -50,6 +50,7 @@ struct DashboardView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     header
                     HealthScoreCard(score: Advisor.healthScore(for: monitor))
+                    AnomalyCard()
                     // Un solo contenedor para todas las tarjetas: SwiftUI dibuja el cristal en
                     // una pasada (menos trabajo de GPU) y las formas se funden al acercarse.
                     GlassEffectContainer(spacing: 14) {

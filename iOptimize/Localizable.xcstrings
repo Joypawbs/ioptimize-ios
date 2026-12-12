@@ -461,6 +461,16 @@
         }
       }
     },
+    "Algo fuera de lo normal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something unusual"
+          }
+        }
+      }
+    },
     "Alguna medida no se pudo hacer (sin GPU, o menos de 2 GB libres para el archivo de prueba). Sin las seis no hay puntuación, para no comparar cosas distintas.": {
       "localizations": {
         "en": {
@@ -1517,6 +1527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This iPhone"
+          }
+        }
+      }
+    },
+    "Está %@, más caliente de lo que suele estar en los últimos 30 días. Quítale la funda y déjalo descansar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's %@, hotter than it usually is over the last 30 days. Take off the case and let it rest."
           }
         }
       }
@@ -3307,6 +3327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exit"
+          }
+        }
+      }
+    },
+    "Se descarga a %@ %%/h y lo normal en tu iPhone es %@ %%/h. Mira qué app gasta más en Ajustes › Batería.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's draining at %1$@ %%/h and the usual for your iPhone is %2$@ %%/h. Check which app uses the most in Settings › Battery."
           }
         }
       }
