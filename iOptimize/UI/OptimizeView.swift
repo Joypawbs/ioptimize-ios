@@ -68,6 +68,8 @@ struct OptimizeView: View {
                         Divider()
                         RestartReminderSettings()
                         Divider()
+                        ICloudSettings()
+                        Divider()
                         Button {
                             let freed = Advisor.clearOwnCaches()
                             let size = ByteCountFormatter.string(fromByteCount: freed, countStyle: .file)
@@ -83,7 +85,7 @@ struct OptimizeView: View {
                     }
                     .glassCard()
 
-                    Label("Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet.", systemImage: "hand.raised.fill")
+                    Label("Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet o activas la copia en iCloud.", systemImage: "hand.raised.fill")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
 

@@ -34,6 +34,11 @@ targets:
       properties:
         # App Group: la app deja ahí la última medición y el widget la lee
         com.apple.security.application-groups: [group.com.joypawbs.ioptimize]
+        # Copia opcional en iCloud (CloudKit privado). Solo funciona en compilaciones firmadas con un
+        # equipo de Apple; la IPA sin firmar del CI no lleva estas claves (ver ios.yml).
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.joypawbs.ioptimize]
+        com.apple.developer.icloud-services: [CloudKit]
+        aps-environment: development
     info:
       path: iOptimize/Info.plist
       properties:
@@ -41,6 +46,8 @@ targets:
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [es, en]
         NSSupportsLiveActivities: true
+        # CloudKit avisa con notificaciones silenciosas cuando hay cambios de otro dispositivo
+        UIBackgroundModes: [remote-notification]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

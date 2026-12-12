@@ -36,6 +36,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Batería por hora | Swift Charts con la descarga media a cada hora del día, desde el historial | Horas con menos de 15 min medidos no se muestran |
 | Avisos | Descarga o temperatura fuera de tu promedio de 30 días (media + 2 desviaciones) | Compara solo con tu propio historial |
 | Comprar o vender | Hardware, sensores y rendimiento seguidos, y un PDF con el informe más esos resultados | Lo de hardware y sensores lo marca quien hace la prueba |
+| iCloud | SwiftData con CloudKit privado; opcional y apagado por defecto | Solo en compilaciones firmadas con un equipo de Apple |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».
@@ -52,8 +53,8 @@ El logo «Pulso»: un chip con una línea de pulso, en versiones clara, oscura y
 
 ## Privacidad
 
-Todo se mide y se queda en el teléfono. La única excepción es opcional: la **prueba de internet**, que solo corre si la inicias y descarga y sube bytes de relleno a speed.cloudflare.com (Cloudflare ve tu IP, como cualquier web; no se manda ningún dato tuyo). `iOptimize/PrivacyInfo.xcprivacy`
-declara que no se rastrea ni se recopila ningún dato, y los motivos de las APIs que lo piden (espacio en disco,
+Todo se mide y se queda en el teléfono. Hay dos excepciones, las dos opcionales. Una es la **prueba de internet**, que solo corre si la inicias y descarga y sube bytes de relleno a speed.cloudflare.com (Cloudflare ve tu IP, como cualquier web; no se manda ningún dato tuyo). La otra es la **copia en iCloud**, apagada por defecto: si la activas, el historial y las pruebas se copian a tu base privada de CloudKit, que solo tú puedes ver. El manifiesto la declara como datos de rendimiento no vinculados a ti, solo para que la app funcione. La IPA sin firmar no puede usar iCloud (hace falta firmarla con un equipo de Apple). `iOptimize/PrivacyInfo.xcprivacy`
+declara que no se rastrea, lo que copia la opción de iCloud, y los motivos de las APIs que lo piden (espacio en disco,
 hora de arranque y UserDefaults).
 
 ## Estructura

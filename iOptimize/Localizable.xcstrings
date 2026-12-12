@@ -301,6 +301,16 @@
         }
       }
     },
+    "Activa en esta apertura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active in this session"
+          }
+        }
+      }
+    },
     "Activado": {
       "localizations": {
         "en": {
@@ -1087,6 +1097,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duplicate contacts"
+          }
+        }
+      }
+    },
+    "Copia en iCloud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud copy"
           }
         }
       }
@@ -2871,6 +2891,16 @@
         }
       }
     },
+    "Opcional. Copia el historial y las pruebas a tu iCloud privado para verlos en tus otros iPhone con iOptimize. Solo tú puedes verlos; el desarrollador no tiene acceso. Se aplica al volver a abrir la app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Copies your history and tests to your private iCloud so you can see them on your other iPhones with iOptimize. Only you can see them; the developer has no access. Takes effect the next time you open the app."
+          }
+        }
+      }
+    },
     "Optic ID": {
       "localizations": {
         "en": {
@@ -4001,12 +4031,12 @@
         }
       }
     },
-    "Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet.": {
+    "Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet o activas la copia en iCloud.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Everything is measured and stays on your iPhone. Something only leaves it if you start the internet test."
+            "value": "Everything is measured and stays on your iPhone. Something only leaves it if you start the internet test or turn on the iCloud copy."
           }
         }
       }
@@ -4297,6 +4327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "date"
+          }
+        }
+      }
+    },
+    "iCloud no está disponible: revisa tu cuenta en Ajustes, o esta instalación no tiene permiso de iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud isn't available: check your account in Settings, or this installation doesn't have iCloud permission."
           }
         }
       }

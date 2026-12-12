@@ -6,11 +6,11 @@ import SwiftData
 /// cualquier lectura puede faltar (la batería en el simulador, por ejemplo): se guarda nil, no 0.
 @Model
 final class SessionSample {
-    var date: Date
+    var date: Date = Date.distantPast
     /// 0…100
     var batteryLevel: Double?
     /// `ProcessInfo.ThermalState.rawValue`: 0 normal, 1 tibio, 2 caliente, 3 crítico.
-    var thermal: Int
+    var thermal: Int = 0
     /// 0…100
     var memoryPercent: Double?
     var storageFreeBytes: Int64?
