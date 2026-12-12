@@ -29,6 +29,24 @@ enum HardwareTest: String, CaseIterable, Identifiable {
         }
     }
 
+    /// El mismo título como texto (para el informe en PDF).
+    var plainTitle: String {
+        switch self {
+        case .pixels: String(localized: "Píxeles de la pantalla")
+        case .multitouch: String(localized: "Multitáctil")
+        case .speakers: String(localized: "Altavoces y micrófono")
+        case .vibration: String(localized: "Vibración")
+        case .cameras: String(localized: "Cámaras")
+        case .accelerometer: String(localized: "Acelerómetro")
+        case .gyroscope: String(localized: "Giroscopio")
+        case .compass: String(localized: "Brújula")
+        case .barometer: String(localized: "Barómetro")
+        case .gps: "GPS"
+        case .microphone: String(localized: "Micrófono")
+        case .faceID: "Face ID"
+        }
+    }
+
     var icon: String {
         switch self {
         case .pixels: "square.grid.3x3.fill"

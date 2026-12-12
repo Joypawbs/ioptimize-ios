@@ -781,6 +781,16 @@
         }
       }
     },
+    "CPU · todos los núcleos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU · all cores"
+          }
+        }
+      }
+    },
     "CPU · un núcleo": {
       "localizations": {
         "en": {
@@ -861,6 +871,16 @@
         }
       }
     },
+    "Cancelar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
     "Capturas de más de 30 días": {
       "localizations": {
         "en": {
@@ -931,12 +951,32 @@
         }
       }
     },
+    "Cerrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
     "Chip": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Chip"
+          }
+        }
+      }
+    },
+    "Compartir PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share PDF"
           }
         }
       }
@@ -967,6 +1007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share report"
+          }
+        }
+      }
+    },
+    "Comprar o vender": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buying or selling"
           }
         }
       }
@@ -1316,7 +1366,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Get started"
+            "value": "Start"
           }
         }
       }
@@ -1327,6 +1377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start check"
+          }
+        }
+      }
+    },
+    "Empezar modo comprar o vender": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start buying or selling mode"
           }
         }
       }
@@ -1821,6 +1881,26 @@
         }
       }
     },
+    "Hardware (marcado por quien hizo la prueba)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware (marked by the person who ran the test)"
+          }
+        }
+      }
+    },
+    "Hardware, sensores y rendimiento seguidos, con un PDF al final para enseñar el estado del iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware, sensors and performance in a row, with a PDF at the end to show the iPhone's condition."
+          }
+        }
+      }
+    },
     "Historial": {
       "localizations": {
         "en": {
@@ -2307,6 +2387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "It measures your current connection to Cloudflare: on another network, at another time or with another server the result may differ."
+          }
+        }
+      }
+    },
+    "Midiendo CPU, GPU y almacenamiento…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring CPU, GPU and storage…"
           }
         }
       }
@@ -3461,6 +3551,16 @@
         }
       }
     },
+    "Sensores (marcado por quien hizo la prueba)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensors (marked by the person who ran the test)"
+          }
+        }
+      }
+    },
     "Si algo falla, prueba otra vez tras reiniciar el iPhone. Si sigue fallando, consulta con Apple o un servicio técnico autorizado.": {
       "localizations": {
         "en": {
@@ -3937,6 +4037,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        }
+      }
+    },
+    "Tres partes seguidas: el chequeo de hardware, el de sensores y la prueba de rendimiento. Al final tendrás un PDF con todo para compartir. Tarda unos 5 minutos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three parts in a row: the hardware check, the sensor check and the performance test. At the end you'll get a PDF with everything to share. It takes about 5 minutes."
           }
         }
       }

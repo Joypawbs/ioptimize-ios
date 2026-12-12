@@ -35,6 +35,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Antes y después de actualizar | Guarda la versión de iOS en cada muestra y prueba; compara descarga, temperatura media y puntuación de la versión anterior y la actual | Solo con datos de los últimos 30 días |
 | Batería por hora | Swift Charts con la descarga media a cada hora del día, desde el historial | Horas con menos de 15 min medidos no se muestran |
 | Avisos | Descarga o temperatura fuera de tu promedio de 30 días (media + 2 desviaciones) | Compara solo con tu propio historial |
+| Comprar o vender | Hardware, sensores y rendimiento seguidos, y un PDF con el informe más esos resultados | Lo de hardware y sensores lo marca quien hace la prueba |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

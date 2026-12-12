@@ -13,6 +13,13 @@ struct ReportData: Sendable {
     var system: String
     var lines: [(label: String, value: String)]
     var recommendations: [Item]
+    /// Secciones extra (el modo comprar o vender añade diagnóstico, sensores y rendimiento).
+    var sections: [Section] = []
+
+    struct Section: Sendable {
+        var title: String
+        var rows: [(label: String, value: String)]
+    }
 
     @MainActor
     init(monitor m: Monitor) {
@@ -42,6 +49,10 @@ struct ReportData: Sendable {
         var out = "\(title)\n\(date.formatted(date: .long, time: .shortened))\n\n"
         out += "\(String(localized: "Modelo")): \(model)\n\(String(localized: "Chip")): \(chip)\n\(String(localized: "Sistema")): \(system)\n\n"
         for line in lines { out += "\(line.label): \(line.value)\n" }
+        for section in sections {
+            out += "\n\(section.title):\n"
+            for row in section.rows { out += "\(row.label): \(row.value)\n" }
+        }
         out += "\n\(String(localized: "Recomendaciones")):\n"
         for item in recommendations {
             out += "• \(item.title). \(item.detail)"
@@ -56,18 +67,20 @@ struct ReportData: Sendable {
     @MainActor
     func makePDF() throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("iOptimize-\(Int(date.timeIntervalSince1970)).pdf")
-        let renderer = ImageRenderer(content: ReportPage(data: self).frame(width: 612, height: 792))
-        var box = CGRect(x: 0, y: 0, width: 612, height: 792)
-        guard let consumer = CGDataConsumer(url: url as CFURL),
-              let pdf = CGContext(consumer: consumer, mediaBox: &box, nil) else {
-            throw CocoaError(.fileWriteUnknown)
-        }
-        renderer.render { _, draw in
+        // Ancho de carta; el alto crece con el contenido (con secciones extra no cabe en una carta)
+        let renderer = ImageRenderer(content: ReportPage(data: self).frame(width: 612).frame(minHeight: 792))
+        guard let consumer = CGDataConsumer(url: url as CFURL) else { throw CocoaError(.fileWriteUnknown) }
+        var written = false
+        renderer.render { size, draw in
+            var box = CGRect(x: 0, y: 0, width: 612, height: max(792, size.height))
+            guard let pdf = CGContext(consumer: consumer, mediaBox: &box, nil) else { return }
             pdf.beginPDFPage(nil)
             draw(pdf)
             pdf.endPDFPage()
             pdf.closePDF()
+            written = true
         }
+        guard written else { throw CocoaError(.fileWriteUnknown) }
         return url
     }
 }
@@ -100,6 +113,11 @@ struct ReportPage: View {
             Divider()
             ForEach(Array(data.lines.enumerated()), id: \.offset) { _, line in row(line.label, line.value) }
             Divider()
+            ForEach(Array(data.sections.enumerated()), id: \.offset) { _, section in
+                Text(section.title).font(.system(size: 15, weight: .semibold))
+                ForEach(Array(section.rows.enumerated()), id: \.offset) { _, line in row(line.label, line.value) }
+                Divider()
+            }
             Text(String(localized: "Recomendaciones")).font(.system(size: 15, weight: .semibold))
             ForEach(Array(data.recommendations.enumerated()), id: \.offset) { _, item in
                 VStack(alignment: .leading, spacing: 2) {

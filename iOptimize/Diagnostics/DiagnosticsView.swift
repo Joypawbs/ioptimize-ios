@@ -7,6 +7,7 @@ struct DiagnosticsView: View {
     @State private var hardware = DiagnosticsModel()
     @State private var sensors = DiagnosticsModel()
     @State private var running: [HardwareTest]?
+    @State private var saleCheck = false
 
     var body: some View {
         NavigationStack {
@@ -24,6 +25,17 @@ struct DiagnosticsView: View {
                     if !sensors.results.isEmpty {
                         DiagnosticsSummary(model: sensors, tests: HardwareTest.sensors)
                     }
+                    VStack(alignment: .leading, spacing: 12) {
+                        Label("Comprar o vender", systemImage: "arrow.left.arrow.right.circle").font(.headline)
+                        Text("Hardware, sensores y rendimiento seguidos, con un PDF al final para enseñar el estado del iPhone.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        Button { saleCheck = true } label: {
+                            Label("Empezar modo comprar o vender", systemImage: "checklist").frame(maxWidth: .infinity).padding(.vertical, 4)
+                        }
+                        .buttonStyle(.glass)
+                    }
+                    .glassCard()
+                    .fullScreenCover(isPresented: $saleCheck) { SaleCheckView { saleCheck = false } }
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 24)
@@ -97,6 +109,12 @@ struct GuidedChecklist: View {
     var tests: [HardwareTest] = HardwareTest.hardware
     var onClose: () -> Void
     @State private var step = 0
+
+    init(model: DiagnosticsModel, tests: [HardwareTest] = HardwareTest.hardware, onClose: @escaping () -> Void) {
+        self.model = model
+        self.tests = tests
+        self.onClose = onClose
+    }
 
     var body: some View {
         if step < tests.count {
