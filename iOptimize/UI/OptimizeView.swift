@@ -20,6 +20,17 @@ struct OptimizeView: View {
                     }
                     .animation(.smooth, value: items.map(\.id))
 
+                    NavigationLink { PhotoReviewView() } label: {
+                        HStack {
+                            Label("Fotos que podrías borrar", systemImage: "photo.stack").font(.headline)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                        }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .glassCard()
+
                     SecurityCard()
 
                     NavigationLink {

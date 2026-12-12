@@ -55,6 +55,7 @@ targets:
         NSLocationWhenInUseUsageDescription: "iOptimize usa la ubicación solo en Diagnóstico › Sensores, para comprobar que el GPS encuentra tu posición. La posición se muestra en pantalla y no se guarda ni sale del iPhone."
         NSMotionUsageDescription: "iOptimize usa el sensor de movimiento solo en Diagnóstico › Sensores, para comprobar que el barómetro mide la presión y la altura. No se guarda nada."
         NSFaceIDUsageDescription: "iOptimize usa Face ID solo en Diagnóstico › Sensores, para comprobar que el sensor te reconoce. No guarda ni ve tu cara."
+        NSPhotoLibraryUsageDescription: "iOptimize revisa tus fotos solo cuando tú lo pides, para encontrar duplicadas, capturas viejas y videos pesados. Se analizan en el iPhone y nada se borra sin que iOS te pida confirmarlo."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joypawbs.ioptimize

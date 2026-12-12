@@ -108,6 +108,24 @@
           }
         }
       }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "comment": "Texto del permiso de Fotos",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize reviews your photos only when you ask, to find duplicates, old screenshots and large videos. They are analyzed on your iPhone and nothing is deleted without iOS asking you to confirm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize revisa tus fotos solo cuando tú lo pides, para encontrar duplicadas, capturas viejas y videos pesados. Se analizan en el iPhone y nada se borra sin que iOS te pida confirmarlo."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

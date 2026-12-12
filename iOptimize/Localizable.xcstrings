@@ -311,6 +311,16 @@
         }
       }
     },
+    "Actívalo en Ajustes › iOptimize › Fotos para revisar tus fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Photos to review your photos."
+          }
+        }
+      }
+    },
     "Actívalo en Ajustes › iOptimize › Micrófono para esta prueba.": {
       "localizations": {
         "en": {
@@ -621,6 +631,16 @@
         }
       }
     },
+    "Borrar %lld seleccionadas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %lld selected"
+          }
+        }
+      }
+    },
     "Borrar todas las pruebas": {
       "localizations": {
         "en": {
@@ -637,6 +657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compass"
+          }
+        }
+      }
+    },
+    "Busca fotos duplicadas (entre las %lld más recientes), capturas de pantalla de hace más de 30 días y videos de más de 100 MB guardados en el iPhone. Tú eliges qué borrar e iOS siempre te pide confirmarlo; lo borrado queda 30 días en «Eliminados recientemente».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finds duplicate photos (among the %lld most recent), screenshots older than 30 days and videos over 100 MB stored on your iPhone. You choose what to delete and iOS always asks you to confirm; deleted items stay in “Recently Deleted” for 30 days."
           }
         }
       }
@@ -757,6 +787,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sustained heat"
+          }
+        }
+      }
+    },
+    "Capturas de más de 30 días": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots older than 30 days"
           }
         }
       }
@@ -1077,6 +1117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diagnostics"
+          }
+        }
+      }
+    },
+    "Duplicadas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicates"
           }
         }
       }
@@ -1447,6 +1497,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Date"
+          }
+        }
+      }
+    },
+    "Foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "Fotos que podrías borrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos you could delete"
           }
         }
       }
@@ -2391,12 +2471,42 @@
         }
       }
     },
+    "No hay capturas de pantalla viejas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No old screenshots."
+          }
+        }
+      }
+    },
     "No hay cámaras": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No cameras"
+          }
+        }
+      }
+    },
+    "No hay videos de más de 100 MB en el iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No videos over 100 MB on your iPhone."
+          }
+        }
+      }
+    },
+    "No se encontraron fotos duplicadas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No duplicate photos found."
           }
         }
       }
@@ -2791,6 +2901,16 @@
         }
       }
     },
+    "Quitar selección": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deselect all"
+          }
+        }
+      }
+    },
     "Qué mide iOptimize": {
       "localizations": {
         "en": {
@@ -2971,6 +3091,36 @@
         }
       }
     },
+    "Revisando fotos…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviewing photos…"
+          }
+        }
+      }
+    },
+    "Revisar mis fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review my photos"
+          }
+        }
+      }
+    },
+    "Revisar otra vez": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review again"
+          }
+        }
+      }
+    },
     "Rindió el %lld %% del inicio": {
       "localizations": {
         "en": {
@@ -3101,6 +3251,16 @@
         }
       }
     },
+    "Seleccionar todas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select all"
+          }
+        }
+      }
+    },
     "Sensores": {
       "localizations": {
         "en": {
@@ -3137,6 +3297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next camera (%1$lld of %2$lld)"
+          }
+        }
+      }
+    },
+    "Sin acceso a Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to Photos"
           }
         }
       }
@@ -3637,6 +3807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vibrate"
+          }
+        }
+      }
+    },
+    "Videos pesados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large videos"
           }
         }
       }

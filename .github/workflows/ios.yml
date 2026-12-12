@@ -33,7 +33,7 @@ jobs:
           ls build/device/Build/Products/Release-iphoneos/iOptimize.app/Assets.car >/dev/null || { echo "::error::Falta el catálogo de recursos (ícono) en la app"; exit 1; }
           APP=build/device/Build/Products/Release-iphoneos/iOptimize.app
           plutil -lint "$APP/PrivacyInfo.xcprivacy" || { echo "::error::Falta el manifiesto de privacidad en la app"; exit 1; }
-          for K in NSCameraUsageDescription NSMicrophoneUsageDescription NSLocationWhenInUseUsageDescription NSMotionUsageDescription NSFaceIDUsageDescription; do
+          for K in NSCameraUsageDescription NSMicrophoneUsageDescription NSLocationWhenInUseUsageDescription NSMotionUsageDescription NSFaceIDUsageDescription NSPhotoLibraryUsageDescription; do
             /usr/libexec/PlistBuddy -c "Print :$K" "$APP/Info.plist" >/dev/null || { echo "::error::Falta el texto del permiso $K"; exit 1; }
           done
           ls "$APP/en.lproj/InfoPlist.strings" >/dev/null || { echo "::error::Faltan los textos de permisos en inglés"; exit 1; }
