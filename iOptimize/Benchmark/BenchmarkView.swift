@@ -106,7 +106,7 @@ struct BenchmarkView: View {
                     Text(run.date.formatted(date: .abbreviated, time: .shortened))
                     Spacer()
                     if let score = run.score {
-                        Text(String(format: "%.0f", score)).fontWeight(.semibold).monospacedDigit()
+                        Text(String(format: "%.0f", score)).fontWeight(.semibold).fontDesign(.rounded).monospacedDigit()
                     } else {
                         Text("Incompleta").foregroundStyle(.secondary)
                     }
@@ -138,8 +138,7 @@ private struct ResultCard: View {
             HStack(alignment: .firstTextBaseline) {
                 if let score = run.score {
                     Text(String(format: "%.0f", score))
-                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                        .monospacedDigit()
+                        .font(.metric(.title))
                     Text("puntos").foregroundStyle(.secondary)
                     Spacer()
                     if let old = previous?.score { DeltaBadge(now: score, before: old) }
@@ -179,7 +178,7 @@ private struct ResultCard: View {
             Text(label).foregroundStyle(.secondary)
             Spacer()
             if let value {
-                Text("\(String(format: "%.\(decimals)f", value)) \(unit)").fontWeight(.semibold).monospacedDigit()
+                Text("\(String(format: "%.\(decimals)f", value)) \(unit)").fontWeight(.semibold).fontDesign(.rounded).monospacedDigit()
                 if let old { DeltaBadge(now: value, before: old) }
             } else {
                 Text(Fmt.unavailable).foregroundStyle(.secondary)

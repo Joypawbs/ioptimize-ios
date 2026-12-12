@@ -95,7 +95,7 @@ struct OptimizeView: View {
         let issues = items.filter { $0.severity >= .warning }.count
         return HStack(spacing: 16) {
             Image(systemName: worst >= .warning ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
-                .font(.largeTitle)
+                .font(.title)
                 .imageScale(.large)
                 .accessibilityHidden(true)
                 .foregroundStyle(worst.tint)

@@ -105,7 +105,7 @@ private struct GPUDetail: View {
             Label("Prueba de rendimiento", systemImage: "flame").font(.headline)
             if let result = monitor.benchmark {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(String(format: "%.0f", result.mops)).font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    Text(String(format: "%.0f", result.mops)).font(.metric(.title))
                     Text("millones de op/s").foregroundStyle(.secondary)
                 }
                 Text("Mediana de \(result.runs.count) pasadas: \(String(format: "%.1f", result.medianMs)) ms")

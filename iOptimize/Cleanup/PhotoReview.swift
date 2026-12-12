@@ -264,7 +264,7 @@ struct PhotoReviewView: View {
             HStack {
                 Text(title).font(.headline)
                 Spacer()
-                Text("\(count)").foregroundStyle(.secondary).monospacedDigit()
+                Text("\(count)").foregroundStyle(.secondary).fontDesign(.rounded).monospacedDigit()
             }
             if count == 0 {
                 Text(empty).font(.footnote).foregroundStyle(.secondary)

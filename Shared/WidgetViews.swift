@@ -95,7 +95,7 @@ private struct BatteryRing: View {
             VStack(spacing: 0) {
                 Image(systemName: "battery.75percent").font(.caption2)
                 Text(level.map { String(format: "%.0f%%", $0 * 100) } ?? "—")
-                    .font(.caption.weight(.bold)).monospacedDigit()
+                    .font(.metric(.caption))
             }
         }
         .accessibilityElement()

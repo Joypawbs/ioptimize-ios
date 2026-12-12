@@ -32,7 +32,7 @@ struct TestLiveActivity: Widget {
             } compactLeading: {
                 Image(systemName: context.state.finished ? "checkmark.circle.fill" : "speedometer")
             } compactTrailing: {
-                Text("\(Int((context.state.progress * 100).rounded())) %").monospacedDigit()
+                Text("\(Int((context.state.progress * 100).rounded())) %").font(.metric(.body, weight: .semibold))
             } minimal: {
                 ProgressRing(progress: context.state.progress, finished: context.state.finished)
             }

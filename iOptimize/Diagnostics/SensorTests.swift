@@ -16,7 +16,7 @@ private struct LiveValue: View {
         HStack {
             Text(label).foregroundStyle(.secondary)
             Spacer()
-            Text(value).font(.body.monospacedDigit().weight(.semibold))
+            Text(value).font(.metric(.body, weight: .semibold))
         }
         .accessibilityElement(children: .combine)
     }

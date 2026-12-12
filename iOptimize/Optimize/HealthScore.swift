@@ -98,6 +98,8 @@ extension Advisor {
 struct HealthScoreCard: View {
     let score: HealthScore
     @ScaledMetric(relativeTo: .largeTitle) private var ringSize: CGFloat = 150
+    /// La cifra crece con Dynamic Type, con tope para que quepa dentro del anillo.
+    @ScaledMetric(relativeTo: .largeTitle) private var scoreSize: CGFloat = 56
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -110,7 +112,7 @@ struct HealthScoreCard: View {
                     .animation(.smooth(duration: 0.6), value: score.value)
                 VStack(spacing: 0) {
                     Text("\(score.value)")
-                        .font(.system(size: 56, weight: .bold, design: .rounded))
+                        .font(.system(size: min(scoreSize, 84), weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .contentTransition(.numericText())
                         .minimumScaleFactor(0.5)

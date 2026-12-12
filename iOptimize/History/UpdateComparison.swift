@@ -37,8 +37,8 @@ struct UpdateComparisonCard: View {
         HStack {
             Text(label).foregroundStyle(.secondary)
             Spacer()
-            Text(before ?? "—").frame(width: 90).monospacedDigit()
-            Text(after ?? "—").frame(width: 90).monospacedDigit().fontWeight(.semibold)
+            Text(before ?? "—").frame(width: 90).fontDesign(.rounded).monospacedDigit()
+            Text(after ?? "—").frame(width: 90).fontDesign(.rounded).monospacedDigit().fontWeight(.semibold)
         }
         .font(.subheadline)
         .accessibilityElement(children: .combine)

@@ -187,7 +187,7 @@ struct StatRow: View {
         layout {
             Label(label, systemImage: icon).foregroundStyle(.secondary)
             if !typeSize.isAccessibilitySize { Spacer() }
-            Text(value).fontWeight(.semibold).monospacedDigit().contentTransition(.numericText())
+            Text(value).fontWeight(.semibold).fontDesign(.rounded).monospacedDigit().contentTransition(.numericText())
         }
         .font(.subheadline)
         .accessibilityElement(children: .combine)
