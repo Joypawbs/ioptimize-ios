@@ -13,12 +13,27 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Cuadros por segundo | `CADisplayLink` | Solo en la pantalla de GPU |
 | Batería | `UIDevice` + `ProcessInfo` (nivel, estado, bajo consumo, temperatura) | Ritmo calculado con cambios reales del nivel |
 | Almacenamiento | `volumeAvailableCapacityForImportantUsage` | |
+| Tiempo sin reiniciar | `sysctl kern.boottime` (respaldo: `ProcessInfo.systemUptime`) | systemUptime no cuenta el tiempo dormido |
+| Ficha del dispositivo | `utsname`, Metal, `UIDevice` | El modelo se muestra como identificador («iPhone17,1») |
+
+La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
+Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».
 
 ## Qué NO puede hacer (límites de iOS)
 
 Ninguna app de la App Store puede ver el consumo por app, el % de GPU del sistema, la salud o los ciclos de la batería,
 ni cerrar apps, liberar su RAM o activar el Modo de bajo consumo. Por eso **Optimizar** revisa los datos y te dice
 qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay botones de «acelerar» falsos.
+
+## Ícono
+
+Sale de `ioptimize-logo-medidor.svg`, con variantes oscura y tintada de iOS 26 (ver `diseno/LEEME.md`).
+
+## Privacidad
+
+Ningún dato sale del teléfono: la app no usa la red ni guarda nada fuera del iPhone. `iOptimize/PrivacyInfo.xcprivacy`
+declara que no se rastrea ni se recopila ningún dato, y los motivos de las APIs que lo piden (espacio en disco,
+hora de arranque y UserDefaults).
 
 ## Estructura
 

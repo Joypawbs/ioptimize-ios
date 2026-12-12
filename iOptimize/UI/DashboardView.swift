@@ -35,8 +35,14 @@ enum MetricKind: String, Hashable, CaseIterable {
 struct DashboardView: View {
     @Environment(Monitor.self) private var monitor
     @Namespace private var zoom
+    private let model = modelIdentifier()
 
-    private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Con letra de accesibilidad las tarjetas van de a una por fila para que quepa el texto.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 14), count: typeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         NavigationStack {
@@ -56,7 +62,9 @@ struct DashboardView: View {
                             }
                         }
                     }
+                    uptimeCard
                     storageCard
+                    deviceCard
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 24)
@@ -72,17 +80,44 @@ struct DashboardView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Label(UIDevice.current.model + " · iOS " + UIDevice.current.systemVersion, systemImage: "iphone")
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 14).padding(.vertical, 8)
-                .glassEffect()
             Spacer()
             let thermal = monitor.battery.thermal
             Label(thermal.label, systemImage: "thermometer.medium")
                 .font(.subheadline.weight(.semibold))
                 .padding(.horizontal, 14).padding(.vertical, 8)
-                .glassEffect(.regular.tint(thermalTint(thermal).opacity(0.35)))
+                .adaptiveGlass(tint: thermalTint(thermal))
+                .accessibilityLabel("Temperatura: \(thermal.label)")
         }
+    }
+
+    private var uptimeCard: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "power.circle.fill")
+                .font(.title)
+                .foregroundStyle(monitor.uptime >= 7 * 86_400 ? Color.orange : Color.teal)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Sin reiniciar").font(.headline)
+                Text("Desde el último encendido").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(Fmt.uptime(monitor.uptime))
+                .font(.title3.weight(.bold)).monospacedDigit()
+                .contentTransition(.numericText())
+        }
+        .glassCard()
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Ficha fija del dispositivo: no cambia mientras la app está abierta.
+    private var deviceCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Este iPhone", systemImage: "iphone").font(.headline)
+            StatRow(label: "Modelo", value: model, icon: "number")
+            StatRow(label: "Chip", value: monitor.gpu?.name ?? "No disponible", icon: "cpu")
+            StatRow(label: "Sistema", value: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)", icon: "apple.logo")
+            StatRow(label: "Espacio total", value: monitor.storage.map { Fmt.bytes(UInt64(max($0.total, 0))) } ?? "No disponible", icon: "internaldrive")
+        }
+        .glassCard()
     }
 
     private var storageCard: some View {
@@ -91,7 +126,7 @@ struct DashboardView: View {
             Label("Almacenamiento", systemImage: "internaldrive").font(.headline)
             if let storage {
                 ProgressView(value: 1 - storage.freeFraction)
-                    .tint(storage.freeFraction < 0.12 ? .orange : .teal)
+                    .tint(storage.freeFraction < 0.12 ? Color.orange : Color.teal)
                 Text("\(Fmt.bytes(UInt64(max(storage.available, 0)))) libres de \(Fmt.bytes(UInt64(max(storage.total, 0))))")
                     .font(.footnote).foregroundStyle(.secondary)
             } else {
@@ -115,6 +150,16 @@ func thermalTint(_ state: ProcessInfo.ThermalState) -> Color {
 struct MetricCard: View {
     @Environment(Monitor.self) private var monitor
     let kind: MetricKind
+    @ScaledMetric(relativeTo: .title2) private var ringSize: CGFloat = 52
+
+    private var ringLabel: String {
+        switch kind {
+        case .cpu: "Uso de CPU"
+        case .gpu: "Cuadros por segundo respecto al máximo"
+        case .battery: "Nivel de batería"
+        case .memory: "Memoria en uso"
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -124,21 +169,24 @@ struct MetricCard: View {
                 Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
             }
             HStack(spacing: 12) {
-                RingGauge(value: fraction, tint: kind.tint)
-                    .frame(width: 52, height: 52)
+                RingGauge(value: fraction, tint: kind.tint, label: ringLabel)
+                    .frame(width: ringSize, height: ringSize)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(value)
                         .font(.title2.weight(.bold)).monospacedDigit()
                         .contentTransition(.numericText())
                         .minimumScaleFactor(0.6).lineLimit(1)
-                    Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 }
             }
-            Sparkline(samples: history, tint: kind.tint, maxValue: 100)
+            Sparkline(samples: history, tint: kind.tint, label: "Historial de \(kind.title)")
                 .frame(height: 34)
                 .opacity(kind == .gpu ? 0 : 1)
+                .accessibilityHidden(kind == .gpu)
         }
         .glassCard(tint: kind.tint, interactive: true)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Abre el detalle de \(kind.title)")
     }
 
     private var fraction: Double? {

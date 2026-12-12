@@ -142,3 +142,21 @@ func readStorage() -> StorageReading? {
           let total = values.volumeTotalCapacity else { return nil }
     return StorageReading(available: available, total: Int64(total))
 }
+
+// MARK: - Tiempo encendido
+
+/// Segundos desde el último arranque del iPhone.
+/// `ProcessInfo.systemUptime` solo cuenta el tiempo DESPIERTO (se detiene mientras el iPhone duerme
+/// con la pantalla apagada), así que se quedaría corto. La hora real de arranque está en la
+/// variable del kernel `kern.boottime`; systemUptime queda como respaldo si no se puede leer.
+func timeSinceBoot() -> TimeInterval {
+    var boot = timeval()
+    var size = MemoryLayout<timeval>.size
+    var mib: [Int32] = [CTL_KERN, KERN_BOOTTIME]
+    if sysctl(&mib, 2, &boot, &size, nil, 0) == 0, boot.tv_sec > 0 {
+        let bootDate = Date(timeIntervalSince1970: TimeInterval(boot.tv_sec) + TimeInterval(boot.tv_usec) / 1_000_000)
+        let elapsed = Date().timeIntervalSince(bootDate)
+        if elapsed > 0 { return elapsed }
+    }
+    return ProcessInfo.processInfo.systemUptime
+}

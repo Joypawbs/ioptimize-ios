@@ -82,6 +82,14 @@ enum Advisor {
                 severity: .info))
         }
 
+        let days = m.uptime / 86_400
+        if days >= 7 {
+            list.append(.init(
+                id: "reinicio", icon: "power.circle.fill", title: "Lleva \(Int(days)) días sin reiniciar",
+                detail: "Reiniciar el iPhone cada semana o dos vacía la memoria y cierra procesos que se quedaron trabados. Si notas el iPhone lento o con poca batería, empieza por aquí.",
+                severity: .info, path: "Ajustes › General › Apagar"))
+        }
+
         if let storage = m.storage {
             let freeGB = Double(storage.available) / 1_000_000_000
             if storage.freeFraction < 0.05 || freeGB < 3 {
