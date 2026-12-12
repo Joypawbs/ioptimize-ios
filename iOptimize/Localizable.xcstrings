@@ -531,6 +531,16 @@
         }
       }
     },
+    "Antes y después de actualizar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before and after updating"
+          }
+        }
+      }
+    },
     "Apple 9 o superior": {
       "localizations": {
         "en": {
@@ -1027,6 +1037,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Frames per second compared to the maximum"
+          }
+        }
+      }
+    },
+    "Cuando actualices iOS, aquí verás la descarga, la temperatura y la prueba de rendimiento con la versión anterior y con la nueva. Ahora: iOS %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you update iOS, you'll see battery drain, temperature and the performance test here for the previous version and the new one. Now: iOS %@."
           }
         }
       }
@@ -3651,6 +3671,26 @@
         }
       }
     },
+    "Temperatura media": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average temperature"
+          }
+        }
+      }
+    },
+    "Temperatura media: 0 es normal y 3 crítica. La descarga solo cuenta ratos sin cargador con la app abierta. Tras actualizar, iOS reindexa unos días y puede gastar más; el historial dura 30 días.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average temperature: 0 is normal and 3 is critical. Drain only counts time unplugged with the app open. After an update, iOS re-indexes for a few days and may use more battery; history lasts 30 days."
+          }
+        }
+      }
+    },
     "Temperatura: %@": {
       "localizations": {
         "en": {
@@ -4051,12 +4091,32 @@
         }
       }
     },
+    "estado_bateria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "battery_state"
+          }
+        }
+      }
+    },
     "fecha": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "date"
+          }
+        }
+      }
+    },
+    "iOS %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@"
           }
         }
       }
@@ -4147,6 +4207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "thermal_state"
+          }
+        }
+      }
+    },
+    "version_ios": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ios_version"
           }
         }
       }

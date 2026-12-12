@@ -32,6 +32,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Seguridad | LAContext: si hay código de bloqueo y Face ID o Touch ID configurado, con enlace a Ajustes | Solo consulta; no pide autenticarse |
 | Fotos | PhotoKit: duplicadas (dHash entre las 2.000 más recientes), capturas de más de 30 días y videos de más de 100 MB | Borrar siempre pasa por la confirmación de iOS |
 | Contactos | Contacts: duplicados de la misma cuenta por nombre, teléfono o correo | Se unen solo si confirmas cada grupo |
+| Antes y después de actualizar | Guarda la versión de iOS en cada muestra y prueba; compara descarga, temperatura media y puntuación de la versión anterior y la actual | Solo con datos de los últimos 30 días |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

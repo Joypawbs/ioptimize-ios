@@ -9,7 +9,7 @@ struct HistoryCSVTests {
         ])
         let lines = csv.split(separator: "\n")
         #expect(lines.count == 2)
-        #expect(lines[0].split(separator: ",").count == 5)
+        #expect(lines[0].split(separator: ",").count == 7)
         let fields = lines[1].split(separator: ",", omittingEmptySubsequences: false).map(String.init)
         #expect(fields[1] == "81.2" || fields[1] == "81.3")
         #expect(fields[2] == "1")

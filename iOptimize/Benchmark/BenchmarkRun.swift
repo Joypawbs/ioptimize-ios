@@ -21,6 +21,8 @@ final class BenchmarkRun {
     var thermal: Int
     var lowPowerMode: Bool
     var appVersion: String
+    /// Versión de iOS con la que se hizo la prueba.
+    var osVersion: String?
 
     init(date: Date = Date(), cpuSingle: Double, cpuMulti: Double, cores: Int,
          gpuCompute: Double?, gpuBandwidth: Double?, storageWrite: Double?, storageRead: Double?,

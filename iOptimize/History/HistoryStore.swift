@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import SwiftData
 
 /// Una muestra por minuto mientras la app está abierta. Los campos son opcionales porque
@@ -13,8 +14,15 @@ final class SessionSample {
     /// 0…100
     var memoryPercent: Double?
     var storageFreeBytes: Int64?
+    /// Versión de iOS de esa sesión, para comparar antes y después de una actualización.
+    var osVersion: String?
+    /// `UIDevice.BatteryState.rawValue`: 1 sin cargar, 2 cargando, 3 llena. Para calcular la descarga.
+    var batteryState: Int?
 
-    init(date: Date, batteryLevel: Double?, thermal: Int, memoryPercent: Double?, storageFreeBytes: Int64?) {
+    init(date: Date, batteryLevel: Double?, thermal: Int, memoryPercent: Double?, storageFreeBytes: Int64?,
+         osVersion: String? = nil, batteryState: Int? = nil) {
+        self.osVersion = osVersion
+        self.batteryState = batteryState
         self.date = date
         self.batteryLevel = batteryLevel
         self.thermal = thermal
@@ -47,7 +55,9 @@ final class HistoryStore {
             batteryLevel: battery.level.map { $0 * 100 },
             thermal: battery.thermal.rawValue,
             memoryPercent: memory.map { $0.fraction * 100 },
-            storageFreeBytes: storage?.available))
+            storageFreeBytes: storage?.available,
+            osVersion: UIDevice.current.systemVersion,
+            batteryState: battery.state.rawValue))
         purgeIfDue(now: now)
         try? context.save()
     }

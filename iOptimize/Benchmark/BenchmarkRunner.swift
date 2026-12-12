@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import UIKit
 
 /// Corre las tres pruebas en orden (CPU, GPU, almacenamiento) y guarda el resultado.
 @MainActor
@@ -36,6 +37,7 @@ final class BenchmarkRunner {
                                gpuCompute: gpu?.mops, gpuBandwidth: gpu?.bandwidthGBs,
                                storageWrite: storage?.writeMBs, storageRead: storage?.readMBs,
                                thermal: thermal, lowPowerMode: lowPower, appVersion: version)
+        run.osVersion = UIDevice.current.systemVersion
         live.end(summary: run.score.map { String(localized: "Listo: \(Int($0.rounded())) puntos") } ?? String(localized: "Listo"))
         context.insert(run)
         try? context.save()
