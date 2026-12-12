@@ -33,7 +33,7 @@ qué está frenando el iPhone y en qué parte de Ajustes se arregla. No hay boto
 
 ## Ícono
 
-Sale de `ioptimize-logo-medidor.svg`, con variantes oscura y tintada de iOS 26 (ver `diseno/LEEME.md`).
+El logo «Pulso»: un chip con una línea de pulso, en versiones clara, oscura y tintada (SVG en `diseno/`, ver `diseno/LEEME.md`).
 
 ## Privacidad
 
