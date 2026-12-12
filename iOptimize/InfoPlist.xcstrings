@@ -1,30 +1,114 @@
 {
-  "sourceLanguage" : "es",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Nombre de la app en la pantalla de inicio",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize" } }
+  "sourceLanguage": "es",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Nombre de la app en la pantalla de inicio",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize"
+          }
+        }
       }
     },
-    "NSCameraUsageDescription" : {
-      "comment" : "Texto del permiso de cámara",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize uses the camera only in Diagnostics, so you can see the image from each camera and check that it works. Nothing is recorded or saved." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize usa la cámara solo en Diagnóstico, para que veas la imagen de cada cámara y compruebes que funciona. No se graba ni se guarda nada." } }
+    "NSCameraUsageDescription": {
+      "comment": "Texto del permiso de cámara",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize uses the camera only in Diagnostics, so you can see the image from each camera and check that it works. Nothing is recorded or saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize usa la cámara solo en Diagnóstico, para que veas la imagen de cada cámara y compruebes que funciona. No se graba ni se guarda nada."
+          }
+        }
       }
     },
-    "NSMicrophoneUsageDescription" : {
-      "comment" : "Texto del permiso de micrófono",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize uses the microphone only in Diagnostics: it records 3 seconds, plays them back to you and deletes them, so you can check that it works." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "iOptimize usa el micrófono solo en Diagnóstico: graba 3 segundos, te los reproduce y los borra, para que compruebes que funciona." } }
+    "NSMicrophoneUsageDescription": {
+      "comment": "Texto del permiso de micrófono",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize uses the microphone only in Diagnostics: it records 3 seconds, plays them back to you and deletes them, so you can check that it works."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize usa el micrófono solo en Diagnóstico: graba 3 segundos, te los reproduce y los borra, para que compruebes que funciona."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "Texto del permiso de ubicación",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize uses your location only in Diagnostics › Sensors, to check that GPS can find your position. The position is shown on screen and is never saved or sent off your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize usa la ubicación solo en Diagnóstico › Sensores, para comprobar que el GPS encuentra tu posición. La posición se muestra en pantalla y no se guarda ni sale del iPhone."
+          }
+        }
+      }
+    },
+    "NSMotionUsageDescription": {
+      "comment": "Texto del permiso de movimiento",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize uses motion data only in Diagnostics › Sensors, to check that the barometer measures pressure and altitude. Nothing is saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize usa el sensor de movimiento solo en Diagnóstico › Sensores, para comprobar que el barómetro mide la presión y la altura. No se guarda nada."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "comment": "Texto del permiso de Face ID",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize uses Face ID only in Diagnostics › Sensors, to check that the sensor recognizes you. It never stores or sees your face."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize usa Face ID solo en Diagnóstico › Sensores, para comprobar que el sensor te reconoce. No guarda ni ve tu cara."
+          }
+        }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

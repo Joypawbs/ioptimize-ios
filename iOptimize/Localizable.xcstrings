@@ -251,6 +251,26 @@
         }
       }
     },
+    "Acelerómetro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accelerometer"
+          }
+        }
+      }
+    },
+    "Acelerómetro, giroscopio, brújula, barómetro, GPS, micrófono y Face ID. Los permisos se piden solo al llegar a cada prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accelerometer, gyroscope, compass, barometer, GPS, microphone and Face ID. Permissions are only requested when you reach each test."
+          }
+        }
+      }
+    },
     "Activa el Modo de bajo consumo para que dure más. También está en el Centro de control.": {
       "localizations": {
         "en": {
@@ -277,6 +297,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turn it on in Settings › iOptimize › Camera for this test."
+          }
+        }
+      }
+    },
+    "Actívalo en Ajustes › iOptimize › Micrófono para esta prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Microphone for this test."
+          }
+        }
+      }
+    },
+    "Actívalo en Ajustes › iOptimize › Movimiento y forma física para esta prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Motion & Fitness for this test."
+          }
+        }
+      }
+    },
+    "Actívalo en Ajustes › iOptimize › Ubicación para esta prueba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Location for this test."
           }
         }
       }
@@ -411,6 +461,26 @@
         }
       }
     },
+    "Altitud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altitude"
+          }
+        }
+      }
+    },
+    "Altura relativa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relative altitude"
+          }
+        }
+      }
+    },
     "Ambos": {
       "localizations": {
         "en": {
@@ -437,6 +507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remind after"
+          }
+        }
+      }
+    },
+    "Barómetro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barometer"
           }
         }
       }
@@ -527,6 +607,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete all tests"
+          }
+        }
+      }
+    },
+    "Brújula": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compass"
+          }
+        }
+      }
+    },
+    "Buscando…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching…"
           }
         }
       }
@@ -737,6 +837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share report"
+          }
+        }
+      }
+    },
+    "Comprobar que el sensor te reconoce": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that the sensor recognizes you"
           }
         }
       }
@@ -1151,12 +1261,52 @@
         }
       }
     },
+    "Este dispositivo no tiene acelerómetro (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no accelerometer (for example, the simulator)."
+          }
+        }
+      }
+    },
+    "Este dispositivo no tiene barómetro (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no barometer (for example, the simulator)."
+          }
+        }
+      }
+    },
+    "Este dispositivo no tiene brújula (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no compass (for example, the simulator)."
+          }
+        }
+      }
+    },
     "Este dispositivo no tiene cámaras que probar (por ejemplo, el simulador).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This device has no cameras to test (for example, the simulator)."
+          }
+        }
+      }
+    },
+    "Este dispositivo no tiene giroscopio (por ejemplo, el simulador).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no gyroscope (for example, the simulator)."
           }
         }
       }
@@ -1187,6 +1337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export CSV"
+          }
+        }
+      }
+    },
+    "Face ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID"
           }
         }
       }
@@ -1251,6 +1411,16 @@
         }
       }
     },
+    "GPS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS"
+          }
+        }
+      }
+    },
     "GPU": {
       "localizations": {
         "en": {
@@ -1291,12 +1461,42 @@
         }
       }
     },
+    "Gira despacio sobre ti mismo: el rumbo debe cambiar de forma pareja. Si salta, aléjate de imanes o metal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn around slowly: the heading should change evenly. If it jumps, move away from magnets or metal."
+          }
+        }
+      }
+    },
     "Gira el iPhone en horizontal para distinguir los dos altavoces.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Turn your iPhone sideways to tell the two speakers apart."
+          }
+        }
+      }
+    },
+    "Gira el iPhone sobre sí mismo: los valores de giro deben subir al moverlo y volver a cerca de 0 al parar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate your iPhone: the rotation values should rise while it moves and return close to 0 when it stops."
+          }
+        }
+      }
+    },
+    "Giroscopio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gyroscope"
           }
         }
       }
@@ -1327,6 +1527,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chart of performance during the test"
+          }
+        }
+      }
+    },
+    "Habla o aplaude cerca del iPhone: la barra debe subir con el sonido. No se graba nada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk or clap near your iPhone: the bar should rise with the sound. Nothing is recorded."
+          }
+        }
+      }
+    },
+    "Hardware": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware"
           }
         }
       }
@@ -1431,6 +1651,16 @@
         }
       }
     },
+    "Inclina el iPhone hacia los lados: la burbuja y los valores deben moverse con suavidad. Quieto y plano, Z debe marcar cerca de −1 g.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilt your iPhone side to side: the bubble and the values should move smoothly. Lying still and flat, Z should read close to −1 g."
+          }
+        }
+      }
+    },
     "Incompleta": {
       "localizations": {
         "en": {
@@ -1471,6 +1701,16 @@
         }
       }
     },
+    "La posición solo se muestra aquí: no se guarda ni sale del iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your position is only shown here: it isn't saved or sent off your iPhone."
+          }
+        }
+      }
+    },
     "La puntuación junta las seis medidas en un número (media geométrica). No se compara con otros modelos de iPhone ni usa cifras de referencia: sirve para ver si este iPhone rinde más o menos que antes, por ejemplo con calor, con poca batería o tras una actualización.": {
       "localizations": {
         "en": {
@@ -1507,6 +1747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Latency"
+          }
+        }
+      }
+    },
+    "Latitud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude"
           }
         }
       }
@@ -1581,6 +1831,16 @@
         }
       }
     },
+    "Longitud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitude"
+          }
+        }
+      }
+    },
     "Límite recomendado": {
       "localizations": {
         "en": {
@@ -1651,6 +1911,16 @@
         }
       }
     },
+    "Mejor al aire libre. Debe aparecer tu posición y la precisión bajar a unas decenas de metros o menos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best outdoors. Your position should appear and the accuracy should drop to a few tens of meters or less."
+          }
+        }
+      }
+    },
     "Memoria": {
       "localizations": {
         "en": {
@@ -1717,6 +1987,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Memory and storage"
+          }
+        }
+      }
+    },
+    "Micrófono": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone"
           }
         }
       }
@@ -1827,6 +2107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Look at the image from each camera. It should be sharp, with no spots or black areas."
+          }
+        }
+      }
+    },
+    "Mira la presión del aire. Sube o baja unas escaleras: la altura relativa debe cambiar unos metros.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at the air pressure. Go up or down some stairs: the relative altitude should change by a few meters."
           }
         }
       }
@@ -1981,6 +2271,16 @@
         }
       }
     },
+    "Nivel de sonido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound level"
+          }
+        }
+      }
+    },
     "Nivel, ritmo de descarga, tiempo restante y temperatura.": {
       "localizations": {
         "en": {
@@ -2011,6 +2311,16 @@
         }
       }
     },
+    "No hay Face ID ni Touch ID configurado en este dispositivo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's no Face ID or Touch ID set up on this device."
+          }
+        }
+      }
+    },
     "No hay cámaras": {
       "localizations": {
         "en": {
@@ -2037,6 +2347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing seems to be slowing your iPhone down right now."
+          }
+        }
+      }
+    },
+    "No te reconoció o se canceló. Puedes intentarlo otra vez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It didn't recognize you or it was canceled. You can try again."
           }
         }
       }
@@ -2207,6 +2527,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per core"
+          }
+        }
+      }
+    },
+    "Precisión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accuracy"
+          }
+        }
+      }
+    },
+    "Presión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure"
+          }
+        }
+      }
+    },
+    "Probar Face ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Face ID"
+          }
+        }
+      }
+    },
+    "Probar Touch ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Touch ID"
           }
         }
       }
@@ -2551,6 +2911,16 @@
         }
       }
     },
+    "Rumbo magnético": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnetic heading"
+          }
+        }
+      }
+    },
     "Rápida": {
       "localizations": {
         "en": {
@@ -2641,6 +3011,16 @@
         }
       }
     },
+    "Sensores": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensors"
+          }
+        }
+      }
+    },
     "Si algo falla, prueba otra vez tras reiniciar el iPhone. Si sigue fallando, consulta con Apple o un servicio técnico autorizado.": {
       "localizations": {
         "en": {
@@ -2711,6 +3091,16 @@
         }
       }
     },
+    "Sin permiso de micrófono": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No microphone permission"
+          }
+        }
+      }
+    },
     "Sin permiso de micrófono: actívalo en Ajustes › iOptimize › Micrófono para esta prueba.": {
       "localizations": {
         "en": {
@@ -2721,12 +3111,32 @@
         }
       }
     },
+    "Sin permiso de movimiento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No motion permission"
+          }
+        }
+      }
+    },
     "Sin permiso de notificaciones: actívalo en Ajustes › Notificaciones › iOptimize.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No notification permission: turn it on in Settings › Notifications › iOptimize."
+          }
+        }
+      }
+    },
+    "Sin permiso de ubicación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No location permission"
           }
         }
       }
@@ -2821,6 +3231,16 @@
         }
       }
     },
+    "Te reconoció.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It recognized you."
+          }
+        }
+      }
+    },
     "Temperatura": {
       "localizations": {
         "en": {
@@ -2897,6 +3317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap the button and check that your iPhone vibrates each time."
+          }
+        }
+      }
+    },
+    "Toca el botón y mira al iPhone (o usa Touch ID). Debe reconocerte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the button and look at your iPhone (or use Touch ID). It should recognize you."
           }
         }
       }
@@ -3117,6 +3547,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Widget"
+          }
+        }
+      }
+    },
+    "X": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X"
+          }
+        }
+      }
+    },
+    "Y": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Y"
+          }
+        }
+      }
+    },
+    "Z": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z"
           }
         }
       }

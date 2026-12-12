@@ -1,31 +1,28 @@
 import SwiftUI
 import UIKit
 
-/// Pestaña Diagnóstico: lista de pruebas, un recorrido guiado (una prueba por pantalla) y el resumen.
+/// Pestaña Diagnóstico: dos recorridos guiados (hardware y sensores), una prueba por pantalla,
+/// con el resumen al final. La persona marca cada prueba; la app no adivina.
 struct DiagnosticsView: View {
-    @State private var model = DiagnosticsModel()
-    @State private var running = false
+    @State private var hardware = DiagnosticsModel()
+    @State private var sensors = DiagnosticsModel()
+    @State private var running: [HardwareTest]?
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Revisa pantalla, multitáctil, altavoces, micrófono, vibración y cámaras. En cada prueba tú decides si funciona o falla.")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                        Button {
-                            model.reset()
-                            running = true
-                        } label: {
-                            Label(model.results.isEmpty ? String(localized: "Empezar chequeo") : String(localized: "Repetir chequeo"), systemImage: "stethoscope")
-                                .frame(maxWidth: .infinity).padding(.vertical, 4)
-                        }
-                        .buttonStyle(.glassProminent)
+                    section(title: "Hardware", icon: "iphone",
+                            text: "Revisa pantalla, multitáctil, altavoces, micrófono, vibración y cámaras. En cada prueba tú decides si funciona o falla.",
+                            model: hardware, tests: HardwareTest.hardware)
+                    if !hardware.results.isEmpty {
+                        DiagnosticsSummary(model: hardware, tests: HardwareTest.hardware)
                     }
-                    .glassCard()
-
-                    if !model.results.isEmpty {
-                        DiagnosticsSummary(model: model)
+                    section(title: "Sensores", icon: "sensor.fill",
+                            text: "Acelerómetro, giroscopio, brújula, barómetro, GPS, micrófono y Face ID. Los permisos se piden solo al llegar a cada prueba.",
+                            model: sensors, tests: HardwareTest.sensors)
+                    if !sensors.results.isEmpty {
+                        DiagnosticsSummary(model: sensors, tests: HardwareTest.sensors)
                     }
                 }
                 .padding(.horizontal)
@@ -33,15 +30,35 @@ struct DiagnosticsView: View {
             }
             .background { AppBackground() }
             .navigationTitle("Diagnóstico")
-            .fullScreenCover(isPresented: $running) {
-                GuidedChecklist(model: model) { running = false }
+            .fullScreenCover(isPresented: Binding(get: { running != nil }, set: { if !$0 { running = nil } })) {
+                if let tests = running {
+                    GuidedChecklist(model: tests == HardwareTest.sensors ? sensors : hardware, tests: tests) { running = nil }
+                }
             }
         }
+    }
+
+    private func section(title: LocalizedStringKey, icon: String, text: LocalizedStringKey,
+                         model: DiagnosticsModel, tests: [HardwareTest]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(title, systemImage: icon).font(.headline)
+            Text(text).font(.subheadline).foregroundStyle(.secondary)
+            Button {
+                model.reset()
+                running = tests
+            } label: {
+                Label(model.results.isEmpty ? String(localized: "Empezar chequeo") : String(localized: "Repetir chequeo"), systemImage: "stethoscope")
+                    .frame(maxWidth: .infinity).padding(.vertical, 4)
+            }
+            .buttonStyle(.glassProminent)
+        }
+        .glassCard()
     }
 }
 
 struct DiagnosticsSummary: View {
     let model: DiagnosticsModel
+    var tests: [HardwareTest] = HardwareTest.hardware
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -49,7 +66,7 @@ struct DiagnosticsSummary: View {
             if let date = model.lastRun {
                 Text(date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
             }
-            ForEach(HardwareTest.allCases) { test in
+            ForEach(tests) { test in
                 HStack {
                     Label(test.title, systemImage: test.icon)
                     Spacer()
@@ -75,12 +92,11 @@ struct DiagnosticsSummary: View {
 }
 
 /// Recorrido de pantalla completa: una prueba por pantalla y el resumen al final.
-private struct GuidedChecklist: View {
+struct GuidedChecklist: View {
     let model: DiagnosticsModel
+    var tests: [HardwareTest] = HardwareTest.hardware
     var onClose: () -> Void
     @State private var step = 0
-
-    private var tests: [HardwareTest] { HardwareTest.allCases }
 
     var body: some View {
         if step < tests.count {
@@ -92,7 +108,7 @@ private struct GuidedChecklist: View {
             .id(test)
         } else {
             NavigationStack {
-                ScrollView { DiagnosticsSummary(model: model).padding() }
+                ScrollView { DiagnosticsSummary(model: model, tests: tests).padding() }
                     .background { AppBackground() }
                     .navigationTitle("Resumen")
                     .toolbar {
@@ -125,6 +141,13 @@ private struct TestScreen: View {
                 case .speakers: SpeakersTest()
                 case .vibration: VibrationTest()
                 case .cameras: CamerasTest()
+                case .accelerometer: AccelerometerTest()
+                case .gyroscope: GyroscopeTest()
+                case .compass: CompassTest()
+                case .barometer: BarometerTest()
+                case .gps: GPSTest()
+                case .microphone: MicLevelTest()
+                case .faceID: BiometricTest()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

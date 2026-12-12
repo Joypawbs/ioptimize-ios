@@ -19,7 +19,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Widget | Pequeño y mediano (también en StandBy), y círculo y rectángulo en la pantalla bloqueada: batería, espacio libre y temperatura de la última medición (App Group) | El widget no mide: muestra cuándo se midió |
 | Siri y Atajos | App Intent «Estado del iPhone» con el resumen del Advisor; frases en español e inglés | Sin historial de CPU, esa regla no aplica |
 | Informe | Texto y PDF (ImageRenderer) con el estado y las recomendaciones, por ShareLink | Solo sale del iPhone si tú lo envías |
-| Diagnóstico | Pruebas guiadas de píxeles, multitáctil, altavoces y micrófono, vibración y cámaras; tú marcas «funciona» o «falla» | Cámara y micrófono se piden solo al abrir esa prueba |
+| Diagnóstico | Hardware (píxeles, multitáctil, altavoces y micrófono, vibración, cámaras) y Sensores (acelerómetro, giroscopio, brújula, barómetro, GPS, micrófono, Face ID), una prueba por pantalla; tú marcas «funciona» o «falla» | Cada permiso se pide solo al abrir su prueba |
 | Rendimiento | CPU (un núcleo y todos), GPU (cálculo y memoria) y almacenamiento (archivo de 512 MB); puntuación por media geométrica guardada en SwiftData | Solo compara con pruebas anteriores de este iPhone; sin cifras de otros modelos |
 | Nota del iPhone | 0 a 100 en Hoy: resta por temperatura, espacio, memoria, días sin reiniciar y descarga, con los umbrales del Advisor | Muestra las tres razones que más pesan |
 | Centro de control | Dos controles (ControlWidget): abrir Hoy o empezar la prueba de rendimiento, con un App Intent | El destino pasa por el App Group |
