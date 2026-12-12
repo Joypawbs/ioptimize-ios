@@ -601,6 +601,16 @@
         }
       }
     },
+    "Carga lenta: puede ser un cargador de poca potencia, un cable o puerto con problemas, calor, o usar el iPhone mientras carga.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow charging: it may be a low-power charger, a faulty cable or port, heat, or using your iPhone while it charges."
+          }
+        }
+      }
+    },
     "Cargando": {
       "localizations": {
         "en": {
@@ -1287,6 +1297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The arrows compare with the previous test on this same iPhone."
+          }
+        }
+      }
+    },
+    "Lenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow"
           }
         }
       }
@@ -2121,6 +2141,16 @@
         }
       }
     },
+    "Rápida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast"
+          }
+        }
+      }
+    },
     "Salir": {
       "localizations": {
         "en": {
@@ -2287,6 +2317,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "System"
+          }
+        }
+      }
+    },
+    "Sobre 80 %%: iOS la frena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above 80 %%: iOS slows it down"
+          }
+        }
+      }
+    },
+    "Sobre 80 %: iOS la frena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above 80 %: iOS slows it down"
+          }
+        }
+      }
+    },
+    "Solo al cargar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only while charging"
           }
         }
       }
@@ -2537,6 +2597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Value"
+          }
+        }
+      }
+    },
+    "Velocidad de carga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charging speed"
           }
         }
       }

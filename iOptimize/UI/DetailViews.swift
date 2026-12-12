@@ -137,6 +137,13 @@ private struct GPUDetail: View {
 private struct BatteryDetail: View {
     @Environment(Monitor.self) private var monitor
 
+    private func chargeText(_ b: BatteryReading) -> String {
+        guard b.state == .charging else { return String(localized: "Solo al cargar") }
+        guard let level = b.level, level < 0.8 else { return String(localized: "Sobre 80 %: iOS la frena") }
+        guard let rate = b.chargePerMinute, let speed = b.chargeSpeed else { return String(localized: "Calculando…") }
+        return String(format: "%.1f %%/min · ", rate) + speed.label
+    }
+
     var body: some View {
         let b = monitor.battery
         if b.level == nil {
@@ -157,10 +164,16 @@ private struct BatteryDetail: View {
                     value: b.state != .unplugged ? String(localized: "Solo sin cargador") : b.drainPerHour.map { String(format: "%.1f %%/h", $0) } ?? String(localized: "Calculando…"),
                     icon: "chart.line.downtrend.xyaxis")
             StatRow(label: "Tiempo restante", value: b.state != .unplugged ? "—" : Fmt.hours(b.hoursLeft), icon: "hourglass")
+            StatRow(label: "Velocidad de carga", value: chargeText(b), icon: "bolt.batteryblock")
             StatRow(label: "Modo de bajo consumo", value: b.lowPowerMode ? String(localized: "Activado") : String(localized: "Desactivado"), icon: "leaf")
             StatRow(label: "Temperatura", value: b.thermal.label, icon: "thermometer.medium")
         }
         .glassCard()
+
+        if b.chargeSpeed == .slow {
+            Label("Carga lenta: puede ser un cargador de poca potencia, un cable o puerto con problemas, calor, o usar el iPhone mientras carga.", systemImage: "tortoise.fill")
+                .font(.footnote).foregroundStyle(.orange)
+        }
 
         Text("El ritmo se calcula con los cambios reales del nivel mientras la app está abierta; tarda unos minutos. iOS no deja ver la salud de la batería ni sus ciclos desde una app: están en Ajustes › Batería › Salud.")
             .font(.footnote).foregroundStyle(.secondary)
