@@ -65,6 +65,7 @@ struct DashboardView: View {
                     }
                     uptimeCard
                     storageCard
+                    NetworkCard()
                     deviceCard
                 }
                 .padding(.horizontal)

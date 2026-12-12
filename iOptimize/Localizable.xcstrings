@@ -551,6 +551,16 @@
         }
       }
     },
+    "Cable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wired"
+          }
+        }
+      }
+    },
     "Cada 1 s": {
       "localizations": {
         "en": {
@@ -681,6 +691,26 @@
         }
       }
     },
+    "Con datos reducidos iOS pausa descargas y actualizaciones en segundo plano: es normal que algunas cosas tarden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Low Data Mode iOS pauses background downloads and updates: it's normal for some things to take longer."
+          }
+        }
+      }
+    },
+    "Conexión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection"
+          }
+        }
+      }
+    },
     "Crítico": {
       "localizations": {
         "en": {
@@ -727,6 +757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cameras"
+          }
+        }
+      }
+    },
+    "Datos móviles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cellular"
           }
         }
       }
@@ -1311,6 +1351,16 @@
         }
       }
     },
+    "Leyendo la red": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the network"
+          }
+        }
+      }
+    },
     "Listo": {
       "localizations": {
         "en": {
@@ -1581,6 +1631,16 @@
         }
       }
     },
+    "Modo de datos reducidos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low Data Mode"
+          }
+        }
+      }
+    },
     "Muestra de color": {
       "localizations": {
         "en": {
@@ -1701,6 +1761,16 @@
         }
       }
     },
+    "No": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
     "No disponible": {
       "localizations": {
         "en": {
@@ -1817,6 +1887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optimize"
+          }
+        }
+      }
+    },
+    "Otra conexión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other connection"
           }
         }
       }
@@ -2017,6 +2097,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remind me to restart"
+          }
+        }
+      }
+    },
+    "Red": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network"
+          }
+        }
+      }
+    },
+    "Red costosa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expensive network"
           }
         }
       }
@@ -2251,6 +2351,16 @@
         }
       }
     },
+    "Sin conexión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection"
+          }
+        }
+      }
+    },
     "Sin datos todavía": {
       "localizations": {
         "en": {
@@ -2367,6 +2477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only when unplugged"
+          }
+        }
+      }
+    },
+    "Sí": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
           }
         }
       }
