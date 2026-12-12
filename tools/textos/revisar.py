@@ -27,8 +27,10 @@ failed = False
 for table, found in sorted(keys.items()):
     catalog_path = os.path.join(catalog_dir, f"{table}.xcstrings")
     catalog = json.load(open(catalog_path, encoding="utf-8"))["strings"] if os.path.exists(catalog_path) else {}
-    # Claves sin letras ("%@", "—") no necesitan traducción
-    needed = {k: src for k, src in found.items() if re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]", k)}
+    # Claves sin letras («%@», «%lld», «−%lld», «—») no necesitan traducción: los marcadores de
+    # formato se quitan antes de buscar letras, porque «lld» o «@» no son texto
+    PLACEHOLDER = r"%(?:\d+\$)?[-+#0 ]*\d*(?:\.\d+)?(?:ll|l|h|q|z|t|j)?[@dDiuUxXoOfFeEgGcCsSpaA%]"
+    needed = {k: src for k, src in found.items() if re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]", re.sub(PLACEHOLDER, "", k))}
     missing = sorted(k for k in needed if not catalog.get(k, {}).get("localizations", {}).get("en"))
     print(f"{table}: {len(needed)} claves en el código · {len(catalog)} en el catálogo")
     # En AppShortcuts el compilador solo anota la primera frase de cada atajo: ahí no se avisa de sobrantes
