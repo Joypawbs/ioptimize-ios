@@ -61,5 +61,6 @@ struct iOptimizeWidgetBundle: WidgetBundle {
         StatusWidget()
         OpenTodayControl()
         StartBenchmarkControl()
+        TestLiveActivity()
     }
 }

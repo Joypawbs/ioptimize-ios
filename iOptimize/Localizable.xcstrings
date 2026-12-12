@@ -671,6 +671,16 @@
         }
       }
     },
+    "Cargando la GPU…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading the GPU…"
+          }
+        }
+      }
+    },
     "Casi no bajó: el iPhone aguanta bien esta carga.": {
       "localizations": {
         "en": {
@@ -887,6 +897,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop"
+          }
+        }
+      }
+    },
+    "Detenida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
           }
         }
       }
@@ -1467,6 +1487,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "Listo: %lld puntos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done: %lld points"
           }
         }
       }
@@ -2071,6 +2101,16 @@
         }
       }
     },
+    "Progreso: %lld %%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress: %lld %%"
+          }
+        }
+      }
+    },
     "Promedio de %@ en el último rato. Alguna app trabaja en segundo plano: desactiva la Actualización en segundo plano en las que no necesites.": {
       "localizations": {
         "en": {
@@ -2357,6 +2397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check the display, multi-touch, speakers, microphone, vibration and cameras. In each test, you decide whether it works or fails."
+          }
+        }
+      }
+    },
+    "Rindió el %lld %% del inicio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performed at %lld %% of the start"
           }
         }
       }

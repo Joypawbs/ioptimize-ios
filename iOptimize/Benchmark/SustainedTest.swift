@@ -27,6 +27,7 @@ final class SustainedTest {
     private(set) var elapsed = 0
     private var task: Task<Void, Never>?
     private let probe = GPUProbe()
+    private let live = LiveActivityController()
 
     var progress: Double { Double(elapsed) / Double(duration) }
 
@@ -42,6 +43,7 @@ final class SustainedTest {
         elapsed = 0
         running = true
         UIApplication.shared.isIdleTimerDisabled = true // que no se apague la pantalla a mitad
+        live.start(name: String(localized: "Calor sostenido"), phase: String(localized: "Cargando la GPU…"))
         task = Task {
             let start = ContinuousClock.now
             while !Task.isCancelled, elapsed < duration {
@@ -59,6 +61,9 @@ final class SustainedTest {
                     break // sin GPU no hay prueba
                 }
                 onProgress?(progress)
+                if let last = samples.last {
+                    live.update(progress: progress, phase: "\(String(format: "%.0f", last.mops)) Mop/s · \(last.thermal.label)")
+                }
             }
             finish()
         }
@@ -71,6 +76,7 @@ final class SustainedTest {
 
     private func finish() {
         running = false
+        live.end(summary: sustainedPercent.map { String(localized: "Rindió el \(Int($0.rounded())) % del inicio") } ?? String(localized: "Detenida"))
         UIApplication.shared.isIdleTimerDisabled = false
     }
 }

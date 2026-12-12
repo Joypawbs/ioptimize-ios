@@ -27,6 +27,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Velocidad de carga | % por minuto entre cambios reales del nivel al cargar, por debajo del 80 % | Lenta < 0,4 %/min, rápida ≥ 1 %/min (umbrales de la app) |
 | Red | NWPathMonitor: Wi-Fi, datos móviles o cable; red costosa; modo de datos reducidos | Solo lee el estado; no manda nada |
 | Calor sostenido | 5 min de carga en la GPU; cada 10 s anota thermalState y Mop/s, y compara el final con el inicio | Pantalla encendida durante la prueba |
+| Actividad en vivo | ActivityKit en la pantalla bloqueada y la Dynamic Island mientras corren la prueba de rendimiento o la de calor | Local, sin push; se apaga en Ajustes › iOptimize |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

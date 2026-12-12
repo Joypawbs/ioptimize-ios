@@ -10,6 +10,7 @@ final class BenchmarkRunner {
     var running: Bool { phase != .idle }
 
     private let probe = GPUProbe()
+    private let live = LiveActivityController()
 
     func run(in context: ModelContext) async {
         guard !running else { return }
@@ -17,13 +18,16 @@ final class BenchmarkRunner {
         let lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
         let cores = ProcessInfo.processInfo.activeProcessorCount
 
+        live.start(name: String(localized: "Prueba de rendimiento"), phase: String(localized: "Midiendo la CPU…"))
         phase = .cpu
         let single = await Task.detached(priority: .userInitiated) { CPUBench.single() }.value
         let multi = await CPUBench.multi(cores: cores)
 
+        live.update(progress: 0.35, phase: String(localized: "Midiendo la GPU…"))
         phase = .gpu
         let gpu = await probe.benchmark()
 
+        live.update(progress: 0.65, phase: String(localized: "Midiendo el almacenamiento…"))
         phase = .storage
         let storage = await Task.detached(priority: .userInitiated) { StorageBench.run() }.value
 
@@ -32,6 +36,7 @@ final class BenchmarkRunner {
                                gpuCompute: gpu?.mops, gpuBandwidth: gpu?.bandwidthGBs,
                                storageWrite: storage?.writeMBs, storageRead: storage?.readMBs,
                                thermal: thermal, lowPowerMode: lowPower, appVersion: version)
+        live.end(summary: run.score.map { String(localized: "Listo: \(Int($0.rounded())) puntos") } ?? String(localized: "Listo"))
         context.insert(run)
         try? context.save()
         phase = .idle
