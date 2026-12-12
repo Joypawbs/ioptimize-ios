@@ -15,7 +15,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Almacenamiento | `volumeAvailableCapacityForImportantUsage` | |
 | Tiempo sin reiniciar | `sysctl kern.boottime` (respaldo: `ProcessInfo.systemUptime`) | systemUptime no cuenta el tiempo dormido |
 | Ficha del dispositivo | `utsname`, Metal, `UIDevice` | El modelo se muestra como identificador («iPhone17,1») |
-| Historial | SwiftData: una muestra por minuto con la app abierta (batería, temperatura, memoria, espacio) | Se borra sola a los 30 días |
+| Historial | SwiftData: una muestra por minuto con la app abierta (batería, temperatura, memoria, espacio); exportable en CSV | Se borra sola a los 30 días |
 | Widget | Pequeño y mediano (también en StandBy), y círculo y rectángulo en la pantalla bloqueada: batería, espacio libre y temperatura de la última medición (App Group) | El widget no mide: muestra cuándo se midió |
 | Siri y Atajos | App Intent «Estado del iPhone» con el resumen del Advisor; frases en español e inglés | Sin historial de CPU, esa regla no aplica |
 | Informe | Texto y PDF (ImageRenderer) con el estado y las recomendaciones, por ShareLink | Solo sale del iPhone si tú lo envías |

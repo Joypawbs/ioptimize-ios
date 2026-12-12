@@ -1061,6 +1061,16 @@
         }
       }
     },
+    "Exportar CSV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export CSV"
+          }
+        }
+      }
+    },
     "Falla": {
       "localizations": {
         "en": {
@@ -1207,6 +1217,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ history"
+          }
+        }
+      }
+    },
+    "Historial de iOptimize (CSV)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize history (CSV)"
           }
         }
       }
@@ -2781,12 +2801,42 @@
         }
       }
     },
+    "bateria_pct": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "battery_pct"
+          }
+        }
+      }
+    },
     "de %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "of %@"
+          }
+        }
+      }
+    },
+    "espacio_libre_bytes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "free_space_bytes"
+          }
+        }
+      }
+    },
+    "fecha": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "date"
           }
         }
       }
@@ -2831,6 +2881,16 @@
         }
       }
     },
+    "memoria_pct": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "memory_pct"
+          }
+        }
+      }
+    },
     "millones de op/s": {
       "localizations": {
         "en": {
@@ -2847,6 +2907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "points"
+          }
+        }
+      }
+    },
+    "temperatura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "thermal_state"
           }
         }
       }

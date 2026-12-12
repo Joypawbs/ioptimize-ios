@@ -17,6 +17,7 @@ struct HistoryView: View {
     }
 
     @Query(sort: \SessionSample.date) private var all: [SessionSample]
+    @Environment(\.modelContext) private var context
     @State private var range: Range = .day
 
     /// Muestras del periodo, reducidas a ~300 puntos: una gráfica no gana nada con miles.
@@ -55,6 +56,15 @@ struct HistoryView: View {
         }
         .background { AppBackground() }
         .navigationTitle("Historial")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareLink(item: HistoryExport(container: context.container),
+                          preview: SharePreview(String(localized: "Historial de iOptimize (CSV)"), image: Image(systemName: "tablecells"))) {
+                    Label("Exportar CSV", systemImage: "square.and.arrow.up")
+                }
+                .disabled(all.isEmpty)
+            }
+        }
     }
 
     private func chart(_ title: LocalizedStringKey, tint: Color, unit: String, maxValue: Double?,
