@@ -24,10 +24,10 @@ enum MetricKind: String, Hashable, CaseIterable {
 
     var tint: Color {
         switch self {
-        case .cpu: .blue
-        case .gpu: .purple
-        case .battery: .green
-        case .memory: .orange
+        case .cpu: Theme.cpu
+        case .gpu: Theme.gpu
+        case .battery: Theme.battery
+        case .memory: Theme.memory
         }
     }
 }
@@ -149,8 +149,8 @@ struct DashboardView: View {
 
 func thermalTint(_ state: ProcessInfo.ThermalState) -> Color {
     switch state {
-    case .nominal: .green
-    case .fair: .yellow
+    case .nominal: Theme.temperature
+    case .fair: Theme.temperature
     case .serious: .orange
     default: .red
     }

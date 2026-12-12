@@ -138,7 +138,7 @@ struct SustainedTestView: View {
             Text("Rendimiento cada 10 s").font(.headline)
             Chart(test.samples) { sample in
                 LineMark(x: .value("Segundos", sample.seconds), y: .value("Mop/s", sample.mops))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.gpu)
                 PointMark(x: .value("Segundos", sample.seconds), y: .value("Mop/s", sample.mops))
                     .foregroundStyle(by: .value("Temperatura", sample.thermal.label))
             }

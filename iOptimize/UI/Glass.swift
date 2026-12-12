@@ -20,11 +20,8 @@ struct AppBackground: View {
         .ignoresSafeArea()
     }
 
-    private var colors: [Color] {
-        scheme == .dark
-            ? [.indigo, .purple, .blue, .black, .indigo.opacity(0.7), .teal.opacity(0.6), .black, .blue.opacity(0.6), .purple.opacity(0.7)]
-            : [.cyan, .mint, .blue.opacity(0.6), .indigo.opacity(0.5), .white, .teal, .purple.opacity(0.5), .pink.opacity(0.4), .orange.opacity(0.5)]
-    }
+    // Claro: menta, azul y lila. Oscuro: verde noche, azul y violeta (ver Theme).
+    private var colors: [Color] { scheme == .dark ? Theme.meshDark : Theme.meshLight }
 }
 
 extension View {

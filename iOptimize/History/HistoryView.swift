@@ -41,8 +41,8 @@ struct HistoryView: View {
                         "Todavía no hay historial", systemImage: "clock.arrow.circlepath",
                         description: Text("Se guarda una muestra por minuto mientras la app está abierta. Vuelve en un rato."))
                 } else {
-                    chart("Batería", tint: .green, unit: "%", maxValue: 100) { $0.batteryLevel }
-                    chart("Memoria en uso", tint: .orange, unit: "%", maxValue: 100) { $0.memoryPercent }
+                    chart("Batería", tint: Theme.battery, unit: "%", maxValue: 100) { $0.batteryLevel }
+                    chart("Memoria en uso", tint: Theme.memory, unit: "%", maxValue: 100) { $0.memoryPercent }
                     chart("Espacio libre", tint: .teal, unit: "GB", maxValue: nil) { s in
                         s.storageFreeBytes.map { Double($0) / 1_000_000_000 }
                     }
@@ -100,7 +100,7 @@ struct HistoryView: View {
             Text("Temperatura").font(.headline)
             Chart(samples) { s in
                 LineMark(x: .value("Hora", s.date), y: .value("Temperatura", s.thermal))
-                    .foregroundStyle(.red)
+                    .foregroundStyle(Theme.temperature)
                     .interpolationMethod(.stepEnd)
                     .accessibilityLabel(s.date.formatted(date: .abbreviated, time: .shortened))
                     .accessibilityValue(thermalName(s.thermal))
@@ -115,7 +115,7 @@ struct HistoryView: View {
             .frame(height: 140)
             .accessibilityLabel("Temperatura")
         }
-        .glassCard(tint: .red)
+        .glassCard(tint: Theme.temperature)
     }
 
     private func thermalName(_ raw: Int) -> String {

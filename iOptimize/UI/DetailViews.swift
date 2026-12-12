@@ -30,16 +30,16 @@ private struct CPUDetail: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Uso total").font(.headline)
-            HistoryChart(samples: monitor.cpuHistory, tint: .blue, unit: "%", label: "Historial de uso de CPU")
+            HistoryChart(samples: monitor.cpuHistory, tint: Theme.cpu, unit: "%", label: "Historial de uso de CPU")
         }
-        .glassCard(tint: .blue)
+        .glassCard(tint: Theme.cpu)
 
         if let cores = monitor.cpu?.cores, !cores.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Por núcleo").font(.headline)
                 Chart(Array(cores.enumerated()), id: \.offset) { item in
                     BarMark(x: .value("Núcleo", "\(item.offset + 1)"), y: .value("%", item.element))
-                        .foregroundStyle(Color.blue.gradient)
+                        .foregroundStyle(Theme.cpu.gradient)
                         .cornerRadius(6)
                         .accessibilityLabel("Núcleo \(item.offset + 1)")
                         .accessibilityValue(Fmt.percent(item.element))
@@ -75,9 +75,9 @@ private struct GPUDetail: View {
         } else {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Memoria de GPU de esta app").font(.headline)
-                HistoryChart(samples: monitor.gpuMemoryHistory, tint: .purple, unit: "MB", label: "Historial de memoria de GPU", maxValue: nil)
+                HistoryChart(samples: monitor.gpuMemoryHistory, tint: Theme.gpu, unit: "MB", label: "Historial de memoria de GPU", maxValue: nil)
             }
-            .glassCard(tint: .purple)
+            .glassCard(tint: Theme.gpu)
 
             VStack(spacing: 12) {
                 StatRow(label: "Chip", value: monitor.gpu?.name ?? "—", icon: "square.stack.3d.up")
@@ -125,7 +125,7 @@ private struct GPUDetail: View {
             .tint(.purple)
             .disabled(monitor.benchmarkRunning)
         }
-        .glassCard(tint: .purple)
+        .glassCard(tint: Theme.gpu)
         // El contador de cuadros fuerza la pantalla a su máximo: solo mientras se ve esta pantalla.
         .onAppear { monitor.setFrameMeter(true) }
         .onDisappear { monitor.setFrameMeter(false) }
@@ -152,9 +152,9 @@ private struct BatteryDetail: View {
         } else {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Nivel").font(.headline)
-                HistoryChart(samples: monitor.batteryHistory, tint: .green, unit: "%", label: "Historial del nivel de batería")
+                HistoryChart(samples: monitor.batteryHistory, tint: Theme.battery, unit: "%", label: "Historial del nivel de batería")
             }
-            .glassCard(tint: .green)
+            .glassCard(tint: Theme.battery)
         }
 
         VStack(spacing: 12) {
@@ -188,9 +188,9 @@ private struct MemoryDetail: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Memoria en uso").font(.headline)
-            HistoryChart(samples: monitor.memoryHistory, tint: .orange, unit: "%", label: "Historial de memoria en uso")
+            HistoryChart(samples: monitor.memoryHistory, tint: Theme.memory, unit: "%", label: "Historial de memoria en uso")
         }
-        .glassCard(tint: .orange)
+        .glassCard(tint: Theme.memory)
 
         VStack(spacing: 12) {
             StatRow(label: "En uso", value: Fmt.bytes(monitor.memory?.used), icon: "memorychip")

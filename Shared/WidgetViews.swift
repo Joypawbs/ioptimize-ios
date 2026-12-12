@@ -43,7 +43,7 @@ struct WidgetMediumView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         row("Espacio libre", freeText(snapshot), icon: "internaldrive", tint: .teal)
                         row("Temperatura", thermalText(snapshot), icon: "thermometer.medium", tint: thermalColor(snapshot))
-                        row("Batería", batteryStateText(snapshot), icon: "bolt", tint: .green)
+                        row("Batería", batteryStateText(snapshot), icon: "bolt", tint: Theme.battery)
                     }
                 }
                 HStack(spacing: 4) {
@@ -89,7 +89,7 @@ private struct BatteryRing: View {
             if let level {
                 Circle()
                     .trim(from: 0, to: min(max(level, 0), 1))
-                    .stroke(level <= 0.2 ? Color.orange : Color.green, style: StrokeStyle(lineWidth: 7, lineCap: .round))
+                    .stroke(level <= 0.2 ? Color.orange : Theme.battery, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                     .rotationEffect(.degrees(-90))
             }
             VStack(spacing: 0) {
@@ -115,8 +115,8 @@ private func thermalText(_ s: SharedSnapshot) -> String {
 
 private func thermalColor(_ s: SharedSnapshot) -> Color {
     switch ProcessInfo.ThermalState(rawValue: s.thermal) ?? .nominal {
-    case .nominal: .green
-    case .fair: .yellow
+    case .nominal: Theme.temperature
+    case .fair: Theme.temperature
     case .serious: .orange
     default: .red
     }

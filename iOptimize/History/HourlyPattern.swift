@@ -31,6 +31,6 @@ struct HourlyPatternCard: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }
-        .glassCard(tint: .green)
+        .glassCard(tint: Theme.battery)
     }
 }

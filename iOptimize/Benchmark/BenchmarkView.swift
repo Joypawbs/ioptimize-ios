@@ -72,7 +72,7 @@ struct BenchmarkView: View {
             .tint(.purple)
             .disabled(runner.running)
         }
-        .glassCard(tint: .purple)
+        .glassCard(tint: Theme.gpu)
     }
 
     private var phaseLabel: String {
@@ -92,7 +92,7 @@ struct BenchmarkView: View {
                     .interpolationMethod(.monotone)
                 PointMark(x: .value("Fecha", run.date), y: .value("Puntuación", run.score ?? 0))
             }
-            .foregroundStyle(.purple)
+            .foregroundStyle(Theme.gpu)
             .frame(height: 160)
         }
         .glassCard()
