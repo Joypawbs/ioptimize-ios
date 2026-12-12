@@ -79,6 +79,11 @@ struct NetworkCard: View {
             } else {
                 ProgressView().accessibilityLabel(Text("Leyendo la red"))
             }
+            NavigationLink { InternetTestView() } label: {
+                Label("Prueba de internet (opcional)", systemImage: "speedometer")
+                    .frame(maxWidth: .infinity).padding(.vertical, 4)
+            }
+            .buttonStyle(.glass)
         }
         .glassCard(tint: .blue)
         .onAppear { network.start() }

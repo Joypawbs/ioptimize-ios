@@ -861,6 +861,16 @@
         }
       }
     },
+    "Descarga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
     "Desconocido": {
       "localizations": {
         "en": {
@@ -1021,6 +1031,16 @@
         }
       }
     },
+    "Empezar prueba de internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start internet test"
+          }
+        }
+      }
+    },
     "En uso": {
       "localizations": {
         "en": {
@@ -1147,6 +1167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This iPhone"
+          }
+        }
+      }
+    },
+    "Estás en datos móviles: la prueba gasta unos 35 MB.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're on cellular data: the test uses about 35 MB."
           }
         }
       }
@@ -1421,6 +1451,16 @@
         }
       }
     },
+    "Internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet"
+          }
+        }
+      }
+    },
     "Izquierda": {
       "localizations": {
         "en": {
@@ -1457,6 +1497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The arrows compare with the previous test on this same iPhone."
+          }
+        }
+      }
+    },
+    "Latencia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latency"
           }
         }
       }
@@ -1681,6 +1731,26 @@
         }
       }
     },
+    "Mide latencia, descarga y subida con los servidores de prueba de Cloudflare (speed.cloudflare.com). Es lo único de iOptimize que sale del iPhone y solo corre cuando tú la inicias: Cloudflare ve tu dirección IP, como cualquier web. No se manda ningún dato tuyo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measures latency, download and upload using Cloudflare's test servers (speed.cloudflare.com). It's the only part of iOptimize that leaves your iPhone, and it only runs when you start it: Cloudflare sees your IP address, like any website. None of your data is sent."
+          }
+        }
+      }
+    },
+    "Mide tu conexión de ahora hasta Cloudflare: con otra red, otra hora u otro servidor puede salir distinto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It measures your current connection to Cloudflare: on another network, at another time or with another server the result may differ."
+          }
+        }
+      }
+    },
     "Midiendo el almacenamiento…": {
       "localizations": {
         "en": {
@@ -1707,6 +1777,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Measuring the GPU…"
+          }
+        }
+      }
+    },
+    "Midiendo la descarga…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring download…"
+          }
+        }
+      }
+    },
+    "Midiendo la latencia…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring latency…"
+          }
+        }
+      }
+    },
+    "Midiendo la subida…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring upload…"
           }
         }
       }
@@ -1861,16 +1961,6 @@
         }
       }
     },
-    "Ningún dato sale de tu iPhone: todo se mide y se queda aquí.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No data leaves your iPhone: everything is measured and stays here."
-          }
-        }
-      }
-    },
     "Nivel": {
       "localizations": {
         "en": {
@@ -1927,6 +2017,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No cameras"
+          }
+        }
+      }
+    },
+    "No se pudo completar: revisa la conexión e inténtalo otra vez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't finish: check your connection and try again."
           }
         }
       }
@@ -2051,6 +2151,16 @@
         }
       }
     },
+    "Permitir la prueba de internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow the internet test"
+          }
+        }
+      }
+    },
     "Pierde %@ por hora. Mira qué app gasta más en la lista de Ajustes › Batería y baja el brillo o desactiva la Actualización en segundo plano.": {
       "localizations": {
         "en": {
@@ -2137,6 +2247,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sustained heat test"
+          }
+        }
+      }
+    },
+    "Prueba de internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet test"
+          }
+        }
+      }
+    },
+    "Prueba de internet (opcional)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet test (optional)"
           }
         }
       }
@@ -2671,6 +2801,16 @@
         }
       }
     },
+    "Subida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload"
+          }
+        }
+      }
+    },
     "Sí": {
       "localizations": {
         "en": {
@@ -2817,6 +2957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "All good"
+          }
+        }
+      }
+    },
+    "Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is measured and stays on your iPhone. Something only leaves it if you start the internet test."
           }
         }
       }

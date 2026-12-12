@@ -59,7 +59,7 @@ struct OptimizeView: View {
                     }
                     .glassCard()
 
-                    Label("Ningún dato sale de tu iPhone: todo se mide y se queda aquí.", systemImage: "hand.raised.fill")
+                    Label("Todo se mide y se queda en tu iPhone. Solo sale algo si tú inicias la prueba de internet.", systemImage: "hand.raised.fill")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
 

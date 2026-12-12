@@ -28,6 +28,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Red | NWPathMonitor: Wi-Fi, datos móviles o cable; red costosa; modo de datos reducidos | Solo lee el estado; no manda nada |
 | Calor sostenido | 5 min de carga en la GPU; cada 10 s anota thermalState y Mop/s, y compara el final con el inicio | Pantalla encendida durante la prueba |
 | Actividad en vivo | ActivityKit en la pantalla bloqueada y la Dynamic Island mientras corren la prueba de rendimiento o la de calor | Local, sin push; se apaga en Ajustes › iOptimize |
+| Prueba de internet | Latencia, descarga y subida con URLSession contra speed.cloudflare.com | Opcional y desactivada hasta que la inicias; único uso de la red junto con iCloud |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».
@@ -44,7 +45,7 @@ El logo «Pulso»: un chip con una línea de pulso, en versiones clara, oscura y
 
 ## Privacidad
 
-Ningún dato sale del teléfono: la app no usa la red ni guarda nada fuera del iPhone. `iOptimize/PrivacyInfo.xcprivacy`
+Todo se mide y se queda en el teléfono. La única excepción es opcional: la **prueba de internet**, que solo corre si la inicias y descarga y sube bytes de relleno a speed.cloudflare.com (Cloudflare ve tu IP, como cualquier web; no se manda ningún dato tuyo). `iOptimize/PrivacyInfo.xcprivacy`
 declara que no se rastrea ni se recopila ningún dato, y los motivos de las APIs que lo piden (espacio en disco,
 hora de arranque y UserDefaults).
 
