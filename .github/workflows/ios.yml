@@ -77,6 +77,11 @@ jobs:
             sleep 6
             xcrun simctl io "$SIM" screenshot "capturas/$P.png" || xcrun simctl io "$SIM" screenshot --display=1 "capturas/$P.png"
           done
+          # Prueba de rendimiento real en el simulador (no son cifras inventadas): necesita más tiempo
+          xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true
+          xcrun simctl launch "$SIM" com.joypawbs.ioptimize -bienvenidaVista YES -abrir rendimiento -correrPrueba YES -AppleLanguages "(es)" -AppleLocale es_DO
+          sleep 45
+          xcrun simctl io "$SIM" screenshot capturas/rendimiento.png || xcrun simctl io "$SIM" screenshot --display=1 capturas/rendimiento.png
           # Versión en inglés
           xcrun simctl ui "$SIM" appearance light
           xcrun simctl terminate "$SIM" com.joypawbs.ioptimize || true

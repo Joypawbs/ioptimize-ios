@@ -20,6 +20,19 @@ struct OptimizeView: View {
                     }
                     .animation(.smooth, value: items.map(\.id))
 
+                    NavigationLink {
+                        BenchmarkView()
+                    } label: {
+                        HStack {
+                            Label("Prueba de rendimiento", systemImage: "speedometer").font(.headline)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                        }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .glassCard(tint: .purple)
+
                     VStack(alignment: .leading, spacing: 14) {
                         Label("Esta app", systemImage: "app.badge").font(.headline)
                         Picker("Frecuencia de medición", selection: $monitor.speed) {

@@ -109,6 +109,10 @@ private struct GPUDetail: View {
                 }
                 Text("Mediana de \(result.runs.count) pasadas: \(String(format: "%.1f", result.medianMs)) ms")
                     .font(.footnote).foregroundStyle(.secondary)
+                if let bandwidth = result.bandwidthGBs {
+                    Text("Memoria de la GPU: \(String(format: "%.1f", bandwidth)) GB/s")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
             }
             Button {
                 Task { await monitor.runBenchmark() }

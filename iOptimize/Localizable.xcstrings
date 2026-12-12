@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "es",
   "strings": {
+    "%@ %% frente a la anterior": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %% compared with the previous one"
+          }
+        }
+      }
+    },
     "%@ (simulador)": {
       "localizations": {
         "en": {
@@ -261,12 +271,42 @@
         }
       }
     },
+    "Alguna medida no se pudo hacer (sin GPU, o menos de 2 GB libres para el archivo de prueba). Sin las seis no hay puntuación, para no comparar cosas distintas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some measurements couldn't be taken (no GPU, or less than 2 GB free for the test file). Without all six there's no score, so different things aren't compared."
+          }
+        }
+      }
+    },
     "Almacenamiento": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Storage"
+          }
+        }
+      }
+    },
+    "Almacenamiento · escritura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage · write"
+          }
+        }
+      }
+    },
+    "Almacenamiento · lectura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage · read"
           }
         }
       }
@@ -351,6 +391,26 @@
         }
       }
     },
+    "Borrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Borrar todas las pruebas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all tests"
+          }
+        }
+      }
+    },
     "CPU": {
       "localizations": {
         "en": {
@@ -367,6 +427,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "System CPU"
+          }
+        }
+      }
+    },
+    "CPU · %lld núcleos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU · %lld cores"
+          }
+        }
+      }
+    },
+    "CPU · un núcleo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU · one core"
           }
         }
       }
@@ -621,6 +701,16 @@
         }
       }
     },
+    "El iPhone está caliente o en Modo de bajo consumo: el resultado saldrá más bajo de lo normal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iPhone is hot or in Low Power Mode: the result will be lower than usual."
+          }
+        }
+      }
+    },
     "El procesador está muy ocupado": {
       "localizations": {
         "en": {
@@ -657,6 +747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start check"
+          }
+        }
+      }
+    },
+    "Empezar prueba": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start test"
           }
         }
       }
@@ -801,6 +901,16 @@
         }
       }
     },
+    "Fecha": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
     "Frecuencia de medición": {
       "localizations": {
         "en": {
@@ -847,6 +957,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "GPU unavailable"
+          }
+        }
+      }
+    },
+    "GPU · cálculo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPU · compute"
+          }
+        }
+      }
+    },
+    "GPU · memoria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPU · memory"
           }
         }
       }
@@ -951,6 +1081,26 @@
         }
       }
     },
+    "Igual que la anterior": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as the previous one"
+          }
+        }
+      }
+    },
+    "Incompleta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incomplete"
+          }
+        }
+      }
+    },
     "Informe de iOptimize": {
       "localizations": {
         "en": {
@@ -971,12 +1121,32 @@
         }
       }
     },
+    "La puntuación junta las seis medidas en un número (media geométrica). No se compara con otros modelos de iPhone ni usa cifras de referencia: sirve para ver si este iPhone rinde más o menos que antes, por ejemplo con calor, con poca batería o tras una actualización.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The score combines the six measurements into one number (geometric mean). It isn't compared with other iPhone models and uses no reference figures: it shows whether this iPhone performs better or worse than before, for example when hot, low on battery or after an update."
+          }
+        }
+      }
+    },
     "Las apps se recargarán al volver a ellas. Reiniciar el iPhone de vez en cuando vacía la memoria por completo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Apps will reload when you go back to them. Restarting your iPhone now and then clears memory completely."
+          }
+        }
+      }
+    },
+    "Las flechas comparan con la prueba anterior de este mismo iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The arrows compare with the previous test on this same iPhone."
           }
         }
       }
@@ -1111,6 +1281,16 @@
         }
       }
     },
+    "Memoria de la GPU: %@ GB/s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPU memory: %@ GB/s"
+          }
+        }
+      }
+    },
     "Memoria en uso": {
       "localizations": {
         "en": {
@@ -1137,6 +1317,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Memory and storage"
+          }
+        }
+      }
+    },
+    "Mide la CPU (un núcleo y todos), la GPU (cálculo y memoria) y el almacenamiento (escribe y lee un archivo de 512 MB que se borra al terminar). Tarda unos segundos y calienta un poco el iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measures the CPU (one core and all of them), the GPU (compute and memory) and storage (writes and reads a 512 MB file that's deleted afterwards). It takes a few seconds and warms up your iPhone a little."
+          }
+        }
+      }
+    },
+    "Midiendo el almacenamiento…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring storage…"
+          }
+        }
+      }
+    },
+    "Midiendo la CPU…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring the CPU…"
+          }
+        }
+      }
+    },
+    "Midiendo la GPU…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring the GPU…"
           }
         }
       }
@@ -1461,12 +1681,62 @@
         }
       }
     },
+    "Prueba completa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full test"
+          }
+        }
+      }
+    },
     "Prueba de rendimiento": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Performance test"
+          }
+        }
+      }
+    },
+    "Prueba incompleta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incomplete test"
+          }
+        }
+      }
+    },
+    "Pruebas anteriores": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous tests"
+          }
+        }
+      }
+    },
+    "Puntuación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score"
+          }
+        }
+      }
+    },
+    "Puntuación en el tiempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score over time"
           }
         }
       }
@@ -1537,6 +1807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restarting your iPhone every week or two clears memory and ends stuck processes. If your iPhone feels slow or the battery drains fast, start here."
+          }
+        }
+      }
+    },
+    "Rendimiento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance"
           }
         }
       }
@@ -1677,6 +1957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Freed %@ from iOptimize."
+          }
+        }
+      }
+    },
+    "Se midió con el iPhone caliente o en Modo de bajo consumo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measured while your iPhone was hot or in Low Power Mode."
           }
         }
       }
@@ -2127,6 +2417,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "million ops/s"
+          }
+        }
+      }
+    },
+    "puntos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "points"
+          }
+        }
+      }
+    },
+    "¿Borrar todas las pruebas guardadas?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all saved tests?"
           }
         }
       }

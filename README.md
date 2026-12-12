@@ -20,6 +20,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Siri y Atajos | App Intent «Estado del iPhone» con el resumen del Advisor; frases en español e inglés | Sin historial de CPU, esa regla no aplica |
 | Informe | Texto y PDF (ImageRenderer) con el estado y las recomendaciones, por ShareLink | Solo sale del iPhone si tú lo envías |
 | Diagnóstico | Pruebas guiadas de píxeles, multitáctil, altavoces y micrófono, vibración y cámaras; tú marcas «funciona» o «falla» | Cámara y micrófono se piden solo al abrir esa prueba |
+| Rendimiento | CPU (un núcleo y todos), GPU (cálculo y memoria) y almacenamiento (archivo de 512 MB); puntuación por media geométrica guardada en SwiftData | Solo compara con pruebas anteriores de este iPhone; sin cifras de otros modelos |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».
