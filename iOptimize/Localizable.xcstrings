@@ -641,6 +641,16 @@
         }
       }
     },
+    "Hora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
     "Las apps se recargarán al volver a ellas. Reiniciar el iPhone de vez en cuando vacía la memoria por completo.": {
       "localizations": {
         "en": {
@@ -907,6 +917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
+          }
+        }
+      }
+    },
+    "Núcleo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core"
           }
         }
       }
@@ -1327,6 +1347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear iOptimize's cache"
+          }
+        }
+      }
+    },
+    "Valor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value"
           }
         }
       }
