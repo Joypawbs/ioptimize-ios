@@ -6,7 +6,8 @@ struct ChargeSpeedTests {
     @Test func ritmoConTresCambios() {
         let t0 = Date(timeIntervalSince1970: 0)
         let changes = [(t0, 0.40), (t0.addingTimeInterval(300), 0.45), (t0.addingTimeInterval(600), 0.50)]
-        #expect(BatteryTracker.chargeRate(changes.map { (date: $0.0, level: $0.1) }) == 1.0) // 10 % en 10 min
+        let rate = BatteryTracker.chargeRate(changes.map { (date: $0.0, level: $0.1) })
+        #expect(rate.map { abs($0 - 1.0) < 1e-9 } == true) // 10 % en 10 min (con margen por la coma flotante)
     }
 
     @Test func conMenosDeTresNoHayRitmo() {
