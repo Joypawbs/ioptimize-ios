@@ -31,6 +31,17 @@ struct OptimizeView: View {
                     .buttonStyle(.plain)
                     .glassCard()
 
+                    NavigationLink { ContactDuplicatesView() } label: {
+                        HStack {
+                            Label("Contactos duplicados", systemImage: "person.2.badge.gearshape").font(.headline)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                        }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .glassCard()
+
                     SecurityCard()
 
                     NavigationLink {

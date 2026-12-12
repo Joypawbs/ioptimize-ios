@@ -31,6 +31,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Prueba de internet | Latencia, descarga y subida con URLSession contra speed.cloudflare.com | Opcional y desactivada hasta que la inicias; único uso de la red junto con iCloud |
 | Seguridad | LAContext: si hay código de bloqueo y Face ID o Touch ID configurado, con enlace a Ajustes | Solo consulta; no pide autenticarse |
 | Fotos | PhotoKit: duplicadas (dHash entre las 2.000 más recientes), capturas de más de 30 días y videos de más de 100 MB | Borrar siempre pasa por la confirmación de iOS |
+| Contactos | Contacts: duplicados de la misma cuenta por nombre, teléfono o correo | Se unen solo si confirmas cada grupo |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

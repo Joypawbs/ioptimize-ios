@@ -126,6 +126,24 @@
           }
         }
       }
+    },
+    "NSContactsUsageDescription": {
+      "comment": "Texto del permiso de Contactos",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize reads your contacts only when you look for duplicates, to compare them by name, phone and email. They never leave your iPhone and are only merged if you confirm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOptimize lee tus contactos solo cuando buscas duplicados, para compararlos por nombre, teléfono y correo. No salen del iPhone y solo se unen si lo confirmas."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

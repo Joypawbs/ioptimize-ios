@@ -301,6 +301,16 @@
         }
       }
     },
+    "Actívalo en Ajustes › iOptimize › Contactos para buscar duplicados.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings › iOptimize › Contacts to find duplicates."
+          }
+        }
+      }
+    },
     "Actívalo en Ajustes › iOptimize › Cámara para esta prueba.": {
       "localizations": {
         "en": {
@@ -661,6 +671,16 @@
         }
       }
     },
+    "Busca contactos de la misma cuenta que comparten nombre, teléfono o correo. Nada se une sin que lo confirmes en cada grupo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finds contacts in the same account that share a name, phone number or email. Nothing is merged unless you confirm each group."
+          }
+        }
+      }
+    },
     "Busca fotos duplicadas (entre las %lld más recientes), capturas de pantalla de hace más de 30 días y videos de más de 100 MB guardados en el iPhone. Tú eliges qué borrar e iOS siempre te pide confirmarlo; lo borrado queda 30 días en «Eliminados recientemente».": {
       "localizations": {
         "en": {
@@ -677,6 +697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Searching…"
+          }
+        }
+      }
+    },
+    "Buscar duplicados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find duplicates"
           }
         }
       }
@@ -947,6 +977,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set up %@ to unlock faster without lowering security."
+          }
+        }
+      }
+    },
+    "Contactos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacts"
+          }
+        }
+      }
+    },
+    "Contactos duplicados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate contacts"
           }
         }
       }
@@ -1851,6 +1901,16 @@
         }
       }
     },
+    "La app Contactos de iOS también detecta duplicados (arriba en la lista, «Duplicados encontrados»).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iOS Contacts app also detects duplicates (at the top of the list, “Duplicates Found”)."
+          }
+        }
+      }
+    },
     "La posición solo se muestra aquí: no se guarda ni sale del iPhone.": {
       "localizations": {
         "en": {
@@ -2501,6 +2561,16 @@
         }
       }
     },
+    "No se encontraron contactos duplicados.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No duplicate contacts found."
+          }
+        }
+      }
+    },
     "No se encontraron fotos duplicadas.": {
       "localizations": {
         "en": {
@@ -2511,12 +2581,32 @@
         }
       }
     },
+    "No se pudieron leer los contactos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read your contacts."
+          }
+        }
+      }
+    },
     "No se pudo completar: revisa la conexión e inténtalo otra vez.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't finish: check your connection and try again."
+          }
+        }
+      }
+    },
+    "No se pudo unir: puede que la cuenta de ese contacto no permita cambios.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't merge: that contact's account may not allow changes."
           }
         }
       }
@@ -3221,6 +3311,16 @@
         }
       }
     },
+    "Se quedará el primero con todos los teléfonos, correos, direcciones y webs; los demás se borran. Las notas de los que se borran no se pueden copiar, porque iOS no deja leerlas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first one is kept with all the phone numbers, emails, addresses and websites; the others are deleted. Notes from the deleted ones can't be copied, because iOS doesn't allow reading them."
+          }
+        }
+      }
+    },
     "Se revisa solo con cada medición.": {
       "localizations": {
         "en": {
@@ -3301,6 +3401,16 @@
         }
       }
     },
+    "Sin acceso a Contactos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to Contacts"
+          }
+        }
+      }
+    },
     "Sin acceso a Fotos": {
       "localizations": {
         "en": {
@@ -3347,6 +3457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not done"
+          }
+        }
+      }
+    },
+    "Sin nombre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No name"
           }
         }
       }
@@ -3711,6 +3831,26 @@
         }
       }
     },
+    "Unir %lld contactos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge %lld contacts"
+          }
+        }
+      }
+    },
+    "Unir %lld en uno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge %lld into one"
+          }
+        }
+      }
+    },
     "Uso de CPU": {
       "localizations": {
         "en": {
@@ -4017,6 +4157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete all saved tests?"
+          }
+        }
+      }
+    },
+    "¿Unir estos contactos?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge these contacts?"
           }
         }
       }
