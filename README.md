@@ -33,6 +33,7 @@ Monitor de rendimiento para iPhone hecho en **Swift + SwiftUI** con el diseño *
 | Fotos | PhotoKit: duplicadas (dHash entre las 2.000 más recientes), capturas de más de 30 días y videos de más de 100 MB | Borrar siempre pasa por la confirmación de iOS |
 | Contactos | Contacts: duplicados de la misma cuenta por nombre, teléfono o correo | Se unen solo si confirmas cada grupo |
 | Antes y después de actualizar | Guarda la versión de iOS en cada muestra y prueba; compara descarga, temperatura media y puntuación de la versión anterior y la actual | Solo con datos de los últimos 30 días |
+| Batería por hora | Swift Charts con la descarga media a cada hora del día, desde el historial | Horas con menos de 15 min medidos no se muestran |
 
 La primera vez sale una bienvenida de 2 pantallas. La app tiene etiquetas de VoiceOver en anillos y gráficas, se adapta a
 Dynamic Type y usa superficies sólidas cuando está activo «Reducir transparencia».

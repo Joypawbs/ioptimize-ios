@@ -29,3 +29,18 @@ struct TrendsTests {
         #expect(stats[1].benchmarkScore == 420)
     }
 }
+
+struct HourlyPatternTests {
+    @Test func agrupaPorHoraYOmiteHorasSinDatos() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        // 20 min a las 03:00 UTC bajando 1 % cada 2 min = 30 %/h
+        let points = (0...10).map {
+            Trends.Point(date: Date(timeIntervalSince1970: 3 * 3600 + Double($0) * 120), level: 100 - Double($0), state: 1, thermal: 0, os: nil)
+        }
+        let hours = Trends.hourlyDrain(points, calendar: calendar)
+        #expect(hours.count == 1)
+        #expect(hours.first?.hour == 3)
+        #expect(hours.first.map { abs($0.perHour - 30) < 0.001 } == true)
+    }
+}

@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "es",
   "strings": {
+    "%/h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%/h"
+          }
+        }
+      }
+    },
     "%@ %% frente a la anterior": {
       "localizations": {
         "en": {
@@ -557,6 +567,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remind after"
+          }
+        }
+      }
+    },
+    "Aún no hay suficientes datos: hace falta al menos un cuarto de hora sin cargador, con la app abierta, en alguna hora del día.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough data yet: it needs at least a quarter of an hour unplugged, with the app open, in some hour of the day."
           }
         }
       }
@@ -1127,6 +1147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Download"
+          }
+        }
+      }
+    },
+    "Descarga por hora del día": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery drain by hour of day"
           }
         }
       }
@@ -1846,7 +1876,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time"
+            "value": "Hour"
           }
         }
       }
@@ -3281,6 +3311,16 @@
         }
       }
     },
+    "Se descarga más hacia las %lld:00 (%@ %%/h).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It drains the most around %1$lld:00 (%2$@ %%/h)."
+          }
+        }
+      }
+    },
     "Se está descargando rápido": {
       "localizations": {
         "en": {
@@ -3597,6 +3637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only while charging"
+          }
+        }
+      }
+    },
+    "Solo cuentan los ratos sin cargador con iOptimize abierta, así que refleja cómo usas el iPhone a esas horas mientras la app mide.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only time unplugged with iOptimize open counts, so it reflects how you use your iPhone at those hours while the app measures."
           }
         }
       }

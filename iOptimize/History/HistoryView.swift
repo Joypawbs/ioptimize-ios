@@ -49,6 +49,7 @@ struct HistoryView: View {
                     thermalChart
                 }
 
+                HourlyPatternCard(samples: all)
                 UpdateComparisonCard(samples: all)
 
                 Text("Se guarda solo en este iPhone y se borra sola a los 30 días.")

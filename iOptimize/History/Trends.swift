@@ -38,6 +38,24 @@ enum Trends {
         return all.map(\.percent).reduce(0, +) / hours
     }
 
+    /// Descarga media por hora del día (0…23). Una hora sale solo si tiene al menos 15 minutos
+    /// medidos sin cargador; las demás se omiten en vez de rellenarlas.
+    struct HourDrain: Equatable, Identifiable {
+        var id: Int { hour }
+        let hour: Int
+        let perHour: Double
+    }
+
+    static func hourlyDrain(_ points: [Point], calendar: Calendar = .current, minimumHours: Double = 0.25) -> [HourDrain] {
+        let byHour = Dictionary(grouping: drops(points)) { calendar.component(.hour, from: $0.start) }
+        return byHour.compactMap { (hour, drops) -> HourDrain? in
+            let hours = drops.map(\.hours).reduce(0, +)
+            guard hours >= minimumHours else { return nil }
+            return HourDrain(hour: hour, perHour: drops.map(\.percent).reduce(0, +) / hours)
+        }
+        .sorted { $0.hour < $1.hour }
+    }
+
     static func averageThermal(_ points: [Point]) -> Double? {
         points.isEmpty ? nil : Double(points.map(\.thermal).reduce(0, +)) / Double(points.count)
     }
